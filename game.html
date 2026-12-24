@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #8fd0ff;outline-offset:2p
 #met{margin-left:auto;white-space:nowrap;font-size:.95rem}
 #snd{white-space:nowrap;min-width:44px;min-height:44px;border:0;background:none;padding:0 4px;font-size:.95rem;color:var(--mute)}
 @media(max-width:400px){#hud{padding-left:10px;padding-right:8px}#slots{gap:2px}#slots i{width:28px;height:28px}#met,#snd{font-size:.85rem}}
-#toast{position:fixed;top:calc(74px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--gold);color:#17202c;font-weight:700;padding:6px 14px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+#toast{width:max-content;max-width:calc(100% - 32px);text-wrap:balance;position:fixed;top:calc(74px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--gold);color:#17202c;font-weight:700;padding:6px 14px;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
 
 #act{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(32px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;border:3px solid var(--line);background:#15233acc;color:var(--mute);font-weight:700;touch-action:none}
@@ -153,11 +153,11 @@ const CAST={
  mama:{n:'馬馬',at:[23,9],perk:'開場 12 秒會指出最近的線索',say:['我只是負責張羅活動的啦～老闆是誰？我也不知道耶。','不過線索在哪個方向，我可以指給你看。'],again:'老闆？什麼老闆？',plea:'老闆的事……我是說，我不知道耶～'},
  gage:{n:'嘎哥',at:[12,14],perk:'專案小組早就成立了，多 10 秒',say:['針對這起突發事件，本席建議成立專案小組釐清責任歸屬……','以上是第一點。接下來是第二點……'],again:'第二次會議，擇日再行召開。',plea:'本席將依程序提出申訴。'},
  alu:{n:'阿嚕',at:[36,21],perk:'開場 12 秒看得到線索發光',say:['這組色調很不和諧，你的存在破壞了世界的構圖。','屋裡還有幾個地方特別礙眼，我標給你看。'],again:'你又站到構圖正中間了。',plea:'你的推理，構圖不太平衡。'},
- zirou:{n:'紫柔',at:[31,6],perk:'手電筒照得更遠',say:['妝容可以靠技術換一張臉，但說謊時的眼神可修不掉。','手電筒要這樣打光，才看得清楚。'],again:'光打好，什麼都藏不住。',plea:'你看著我的眼睛，再說一次？'},
+ zirou:{n:'紫柔',at:[31,6],perk:'手電筒更亮，照得更廣',say:['妝容可以靠技術換一張臉，但說謊時的眼神可修不掉。','手電筒要這樣打光，才看得清楚。'],again:'光打好，什麼都藏不住。',plea:'你看著我的眼睛，再說一次？'},
  ange:{n:'安哥',at:[4,5],perk:'吃飽了，跑得更快',say:['晚餐野菜根本沒吃飽！要不要先吃宵夜再查案？','你幫我找到宵夜，我就教你怎麼跑得快。'],again:'宵夜找到了嗎？我聞到了，就在這棟屋子裡。',plea:'要押我走可以，先讓我吃完宵夜。'},
  huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',say:['我們家的手工花生醬純天然又濃郁，要不要先來一口？','（你吃了一口，精神百倍。）'],again:'再吃就要收錢囉。',plea:'罐子是我們家的，但不是我舔的！'},
  lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',say:['大家冷靜！都別動！誰在亂動東西？！','（連時鐘都不敢動了。）'],again:'我盯著呢，你繼續查。',plea:'都別動！……咦，是在說我？'},
- guagua:{n:'呱呱',at:[6,23],perk:'衰運烏雲全程跟著你（困難）',say:['我看到了！剛剛有人拿著東西，跑進那個……','哇啊！（滑倒）……我剛剛說到哪了？'],again:'我還是先躺著，比較安全。',plea:'我就知道今天會很衰……'},
+ guagua:{n:'呱呱',at:[6,23],perk:'得了 A 型流感走得慢，烏雲還全程跟著（困難）',say:['我看到了！剛剛有人拿著東西，跑進那個……','哇啊！（滑倒）……我剛剛說到哪了？'],again:'我得了 A 型流感，先躺著，你別靠太近。',plea:'我就知道今天會很衰……'},
  jincheng:{n:'晉丞',at:[25,4],perk:'沒有特殊能力，但有專屬的動漫風主題曲',say:['不是我！真的不是我！','我會站在這裡，是因為……我們東部人都這樣啦！'],again:'你還在懷疑我對不對？',plea:'又是我？！我們東部人都這樣啦！'},
  afu:{n:'阿甫',at:[24,21],perk:'開場就有無人機平面圖',say:['這台 iPhone 18 Pro 2TB 土豪銀，頂規就是順手！','無人機升空，平面圖傳給你了。'],again:'平面圖上的金點，就是還沒聊過的人。',plea:'我的通聯紀錄有 2TB，你慢慢查。'}
 };
@@ -353,7 +353,7 @@ function newGame(day){
  const rand=day?seeded(day*7919):Math.random,one=a=>a[rand()*a.length|0];
  const loot={},bad=day?culprit(day,me):one(KEYS.filter(k=>k!==me));for(const k of CK)loot[one(CLUES[k].in)]=k;loot[one(['fridge','luggage','stove'])]='snack';
  S={day,bad,used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},loot,seen:new Set(),snack:false,fed:false,
-  flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
+  flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,wide:.62,halo:30,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
  save.add(me);perk(me,true);cam.x=S.x;cam.y=S.y;hud();
 }
@@ -364,11 +364,11 @@ function perk(k,self){
  if(k==='mama'){s.guide=12;toast('跟著金色箭頭走')}
  if(k==='gage'){if(self){s.t+=10;toast('時間多 10 秒')}else{s.t=Math.max(1,s.t-5);s.used+=5;toast('開會花掉 5 秒');beep(196,.35,'sawtooth',.25)}}
  if(k==='alu'){s.glow=12;toast('線索發光 12 秒')}
- if(k==='zirou'){s.range=150;toast('手電筒照得更遠了')}
+ if(k==='zirou'){s.range=165;s.wide=1.05;s.halo=58;toast('手電筒變得更亮、更廣')} /* 手機畫面窄，只加長看不出來 */
  if(k==='ange'&&(self||s.snack)&&!s.fed){s.fed=true;s.speed+=22;toast('跑得更快了')}
  if(k==='huajiang'){s.t+=10;toast('時間多 10 秒')}
  if(k==='lulu'){s.hold=8;if(self)s.speed=115;toast(self?'全場最快，時間定格 8 秒':'時間定格 8 秒')}
- if(k==='guagua'){s.cloud=self?1e9:10;toast('衰運烏雲跟上你了')}
+ if(k==='guagua'){s.cloud=self?1e9:10;if(self)s.speed=56;toast(self?'A 型流感發作，走路變慢':'衰運烏雲跟上你了')}
  if(k==='afu'){s.map=true;toast('取得平面圖')}
 }
 let toastT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -474,9 +474,9 @@ function person(g,k,x,y,dir,f){g.fillStyle='#00000055';g.fillRect(x-7,y-1,14,3);
 function water(g,r,cx,cy,t){for(let y=23;y<MH;y++)for(let x=28;x<MW;x++){const X=x*T-cx,Y=y*T-cy;if(X<-T||Y<-T||X>VW||Y>VH)continue;r(X,Y,T,T,y%2?'#1c3a5e':'#1a3557');const o=(Math.sin(t*1.2+x*1.7+y*2.3)*5+5)|0;r(X+o,Y+4,5,1,'#34608c');r(X+10-o,Y+11,4,1,'#28507a')}
  for(let i=0;i<7;i++){const w=6+Math.sin(t*2+i)*4|0;r(36*T-cx-w,(24+i*.8)*T-cy|0,w*2,1,'#e9dfae')}
  const bx=(31*T+Math.sin(t*.3)*8-cx)|0,by=(26*T+Math.sin(t)*1-cy)|0;r(bx,by,34,7,INK);r(bx+2,by+1,30,4,'#a5553c');r(bx+8,by-8,16,8,INK);r(bx+9,by-7,14,6,'#f0c96d')}
-function lightPath(g,cx,cy){const s=S,ox=s.x,oy=s.y-10,N=56,H=.62;g.beginPath();g.moveTo(ox-cx,oy-cy);
+function lightPath(g,cx,cy){const s=S,ox=s.x,oy=s.y-10,H=s.wide,N=H>.7?90:56;g.beginPath();g.moveTo(ox-cx,oy-cy);
  for(let i=0;i<=N;i++){const a=s.ang-H+2*H*i/N,c=Math.cos(a),q=Math.sin(a);let d=0,inside=0;while(d<s.range){d+=4;if(wallAt(ox+c*d,oy+q*d)){inside+=4;if(inside>16)break}else if(inside)break}g.lineTo(ox+c*d-cx,oy+q*d-cy)}g.closePath()}
-function steps(g,x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);[[0,1],[.6,1],[.6,.7],[.82,.7],[.82,.35],[1,.35]].forEach(([p,v])=>q.addColorStop(p,`rgba(0,0,0,${v*a})`));return q}
+function steps(g,x,y,r,a,hi){const q=g.createRadialGradient(x,y,0,x,y,r);(hi?[[0,1],[.8,1],[.8,.8],[.92,.8],[.92,.5],[1,.5]]:[[0,1],[.6,1],[.6,.7],[.82,.7],[.82,.35],[1,.35]]).forEach(([p,v])=>q.addColorStop(p,`rgba(0,0,0,${v*a})`));return q}
 function render(){
  const s=S,t=s.clock,g=cv,r=rect(g);let cx=Math.round(cam.x-VW/2),cy=Math.round(cam.y-12-VH/2);
  const top=Math.ceil(64/scale);cx=VW>MW*T?-(VW-MW*T>>1):clamp(cx,0,MW*T-VW);cy=VH>MH*T+top?-(VH-MH*T>>1):clamp(cy,-top,MH*T-VH+(touch?40:0));
@@ -490,7 +490,7 @@ function render(){
  if(dark>.01){dk.globalCompositeOperation='source-over';dk.clearRect(0,0,VW,VH);dk.fillStyle=`rgba(7,11,24,${dark})`;dk.fillRect(0,0,VW,VH);dk.globalCompositeOperation='destination-out';
   dk.fillStyle='rgba(0,0,0,.42)';dk.fillRect(28*T-cx,19*T-cy,14*T,11*T);
   const px=s.x-cx,py=s.y-10-cy,dim=s.cloud>0&&(t*1.3%1<.3)?.45:1;
-  dk.fillStyle=steps(dk,px,py,s.range,dim);lightPath(dk,cx,cy);dk.fill();dk.fillStyle=steps(dk,px,py+4,30,.8);dk.beginPath();dk.arc(px,py+4,30,0,7);dk.fill();
+  dk.fillStyle=steps(dk,px,py,s.range,dim,s.wide>.7);lightPath(dk,cx,cy);dk.fill();dk.fillStyle=steps(dk,px,py+4,s.halo,.8);dk.beginPath();dk.arc(px,py+4,s.halo,0,7);dk.fill();
   g.drawImage(dkC,0,0)}
  /* 黑暗中的小光點 */
  if(s.lit<.6){
