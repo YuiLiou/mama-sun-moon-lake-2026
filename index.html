@@ -65,6 +65,8 @@ section{padding:54px 0;scroll-margin-top:65px}.section-kicker{color:var(--gold);
 .dossier p{position:relative;margin:0 0 12px;line-height:2.05;font-size:1.02rem}.dossier strong{color:#7a1d14;background:linear-gradient(transparent 64%,#c9a24a70 0)}
 .dossier .sign{margin:20px 0 0;text-align:right;font:700 .72rem ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#7a6440}
 .mx-subhead{margin:38px 0 14px;color:var(--gold);font-weight:700;letter-spacing:.18em;font-size:.82rem}.mx-subhead{margin-top:52px}.mx-subhead h3{margin:2px 0 0;color:var(--text);font-size:clamp(1.35rem,3.4vw,1.8rem);letter-spacing:.04em}
+.game-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:22px 0 44px;padding:18px 22px;background:#0b1320;border:2px solid var(--gold);border-radius:14px;color:var(--text);text-decoration:none;transition:background .2s}.game-entry:hover{background:#142338}.game-entry:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.game-entry b{display:block;color:var(--gold);font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.4}.game-entry p{margin:0}.game-go{padding:10px 22px;border-radius:10px;background:var(--gold);color:#17202c;font-weight:700;white-space:nowrap}
+.game-cast{display:flex}.game-cast i{width:64px;height:64px;background-size:256px 256px;image-rendering:pixelated;animation:gameWalk .7s steps(4) infinite}@keyframes gameWalk{to{background-position-x:-256px}}@media(prefers-reduced-motion:reduce){.game-cast i{animation:none}}@media(max-width:560px){.game-go{width:100%;text-align:center}.game-cast{order:-1}}
 .warning.alert{border-color:#c0484f;background:#2c1a24;color:#ffc9c9;margin-top:20px}
 @media(max-width:520px){.dossier{transform:none}.dossier h3{padding-right:0;margin-top:14px}.seal{position:relative;top:auto;right:auto;display:inline-block;margin-top:16px;--rot:-5deg}.dossier p{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}.ww-fog{display:none}.flip-inner,.mug img,.face{transition:none}}body{overflow-x:clip}
@@ -90,7 +92,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
   </div>
  </div>
 </header>
-<nav><div class="wrap"><a href="#cast">超強卡司</a><a href="#countdown">跨年活動</a><a href="#mystery">劇本殺</a><a href="#transport">交通方案</a><a href="#stay">住宿資訊</a><a href="#newyear">元旦特別節目</a></div></nav>
+<nav><div class="wrap"><a href="#cast">超強卡司</a><a href="#countdown">跨年活動</a><a href="#mystery">劇本殺</a><a href="game.html">小遊戲</a><a href="#transport">交通方案</a><a href="#stay">住宿資訊</a><a href="#newyear">元旦特別節目</a></div></nav>
 <main class="wrap">
 <section id="cast">
  <div class="section-kicker">SPECIAL GUESTS · ALL-STAR LINEUP</div><h2 class="section-title">超強卡司</h2>
@@ -125,6 +127,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
  <div class="section-kicker">DEC 31 · 19:00 · PRIVATE CASE FILE</div><h2 class="section-title"><span class="nobr">湖畔劇本殺｜</span><span class="nobr">黃金底片失竊案</span></h2>
  <p class="ww-sub">三分鐘的黑暗，十一個不能說的秘密。</p>
  <p class="muted ww-intro" id="wwIntro"><span>2026 年的最後一夜，一張記憶卡在黑暗中消失。燈光重新亮起之前，在場的每一個人都有嫌疑。</span><br><b class="ww-night">案件調查中，請勿輕信任何人。</b></p>
+ <a class="game-entry" href="game.html"><span><b>小遊戲：三分鐘停電</b><span>拿起手電筒，在復電前找出四個線索。</span></span><span class="game-cast" aria-hidden="true"><i style="background-image:url(images/pixel/jincheng.png)"></i><i style="background-image:url(images/pixel/gage.png)"></i><i style="background-image:url(images/pixel/lulu.png)"></i><i style="background-image:url(images/pixel/guagua.png)"></i></span><span class="game-go">開始遊戲</span></a>
  <article class="dossier">
   <div class="dossier-tab">CASE FILE</div>
   <div class="case-meta"><span>CASE NO. 2026-1231</span><span>LOCATION：游ㄚ嬤的鄰家民宿</span><span class="unsolved">STATUS：UNSOLVED</span></div>
