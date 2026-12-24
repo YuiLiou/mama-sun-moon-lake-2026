@@ -134,7 +134,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
   <section>
   <h1>三分鐘停電</h1>
   <p class="lead">18:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
-  <ol class="how"><li>翻家具找線索，查出這個人的外型</li><li>找人聊天，4 份證詞裡有 1 份是謊話</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
+  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>找人聊天，4 份證詞裡有 1 份是謊話</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
   </section>
   <section>
   <h2>選角色</h2>
@@ -413,6 +413,8 @@ function wire(ac){OUT=ac.createGain();OUT.gain.value=sound?1:0;const c=ac.create
 const env=(g,v,t,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
 const beep=(f,d=.08,type='square',v=.25,when=0,at=0)=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=at||AC.currentTime+when;o.type=type;o.frequency.value=f;env(g,v,t,d);o.connect(g).connect(OUT);o.start(t);o.stop(t+d)};
 const hiss=(f,d,v,q=1,type='bandpass',at=0)=>{if(!sound||!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=at||AC.currentTime;s.buffer=NOISE;b.type=type;b.frequency.value=f;b.Q.value=q;env(g,v,t,d);s.connect(b).connect(g).connect(OUT);s.start(t,Math.random()*.5);s.stop(t+d)};
+/* 黑影的腳步聲：越近越大聲，並分左右聲道 */
+function footstep(h){const dx=h.x-S.x,d=Math.hypot(dx,h.y-S.y),v=clamp(1-d/520,.12,1);h.ring=.3;if(!sound||!AC)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),p=AC.createStereoPanner&&AC.createStereoPanner();o.type='triangle';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.09);env(g,v*.9,t,.12);o.connect(g);if(p){p.pan.value=clamp(dx/160,-.9,.9);g.connect(p).connect(OUT)}else g.connect(OUT);o.start(t);o.stop(t+.13);hiss(900,.05,v*.5)}
 const tune=(a,gap=.09)=>a.forEach((f,i)=>beep(f,.18,'square',.25,i*gap));
 /* 背景音樂：躡手躡腳的撥弦，最後 30 秒加快，時間定格時停下 */
 const BGM=[220,0,330,262,0,330,440,0, 175,0,262,220,0,262,349,0, 147,0,220,175,0,220,294,0, 165,0,247,208,0,247,330,311];let bgmAt=0,bgmI=0;
@@ -460,7 +462,7 @@ const suspects=()=>KEYS.filter(k=>k!==me&&S.clues.every(c=>LOOK[k][CLUES[c].f]==
 
 function newGame(){
  const loot={},bad=rnd(KEYS.filter(k=>k!==me));for(const k of CK)loot[rnd(CLUES[k].in)]=k;loot[rnd(['fridge','luggage','stove'])]='snack';
- S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,
+ S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,
   flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,wide:.62,halo:30,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
  save.add(me);perk(me,true);cam.x=S.x;cam.y=S.y;hud();
@@ -528,10 +530,49 @@ function reveal(o){
  if(got==='snack'){delete S.loot[o.id];S.snack=true;tune([523,784]);const mine=me==='ange';
   /* 安哥自己找到就直接吃掉；112 仍比 LuLu 的 115 慢，保留「全場最快」 */
   return talk(o.n,mine?['找到一碗宵夜泡麵！','吃飯比攪拌重要！呼嚕呼嚕……吃飽了，跑起來！']:['找到一碗宵夜泡麵！有人應該很需要它。'],mine?()=>{S.speed=112;toast('吃飽了，跑得更快了')}:null,'snack')}
- if(got){delete S.loot[o.id];S.clues.push(got);hud();news();tune([659,784,988]);
-  return talk('找到'+CLUES[got].n,CLUES[got].t(LOOK[S.bad][CLUES[got].f]),()=>toast(S.clues.length===4?'線索找齊了，去走廊的配電箱復電吧':`找到線索 ${S.clues.length}/4`),got)}
+ if(got){delete S.loot[o.id];return gain(got)}
  talk(o.n,[o.t||'指示燈還在閃，紀錄已經抄下來了。']);
 }
+function gain(got,intro=[]){S.clues.push(got);hud();news();tune([659,784,988]);
+ talk('找到'+CLUES[got].n,[...intro,...CLUES[got].t(LOOK[S.bad][CLUES[got].f])],()=>toast(S.clues.length===4?'線索找齊了，去走廊的配電箱復電吧':`找到線索 ${S.clues.length}/4`),got)}
+
+/* ───────── 黑影 ─────────
+   藏線索的人會趁玩家離得遠，把還沒找到的線索搬到另一件沒翻過的家具。
+   黑影沒有外型、本人也留在原位，所以逮到只會拿到線索，不會知道是誰。
+   速度要比玩家的上限快：LuLu 115，餵飽安哥再加 22，共 137。
+   dash 要夠快，從後面追才照不滿 hold 秒；從正面約 3 格內堵到、嚇愣 stun 秒，才逮得到 */
+const SHADOW={speed:150,dash:300,hold:.5,stun:.25,first:25,gap:32,max:3};
+const spots={};
+const spot=id=>spots[id]??=(()=>{const f=F[id],c=f.x+(f.w/2|0);for(const[a,b]of[[c,f.y+f.d],[f.x-1,f.y+f.d-1],[f.x+f.w,f.y+f.d-1],[c,f.y-1]])if(!solid[at(a,b)])return at(a,b)})();
+const mid=i=>[(i%MW+.5)*T,((i/MW|0)+.8)*T];
+function route(a,b){const from=new Map([[a,-1]]),q=[a];for(const c of q){if(c===b)break;for(const d of[1,-1,MW,-MW])if(!solid[c+d]&&!from.has(c+d)){from.set(c+d,c);q.push(c+d)}}
+ const r=[];for(let c=b;c!==a&&c!==undefined;c=from.get(c))r.unshift(c);return r}
+const hides=()=>FURN.map(f=>f.id).filter(id=>id!=='router'&&!S.seen.has(id)&&!S.loot[id]&&!(S.search&&S.search.o.id===id));
+const away=(x,y)=>Math.hypot(x-S.x,y-S.y);
+/* 手電筒有沒有照到（隔著牆不算） */
+function litUp(x,y){const ox=S.x,oy=S.y-10,dx=x-ox,dy=y-10-oy,d=Math.hypot(dx,dy);if(d>S.halo){if(d>S.range*.92)return false;const a=Math.atan2(dy,dx)-S.ang;if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>S.wide)return false}
+ for(let i=4;i<d;i+=4)if(wallAt(ox+dx*i/d,oy+dy*i/d+8))return false;return true}
+function prowl(dt){const s=S;let h=s.sh;
+ if(!h){if(s.caught||s.sneaks>=SHADOW.max||s.t<15||(s.next-=dt)>0)return;
+  const src=Object.keys(s.loot).filter(id=>id!=='router'&&s.loot[id]!=='snack'&&away(...mid(spot(id)))>150),id=rnd(src);
+  const to=id&&rnd(hides().filter(k=>route(spot(id),spot(k)).length>7));
+  if(!to){s.next=1;return}
+  const[x,y]=mid(spot(id));s.sneaks++;s.sh={id,to,x,y,got:s.loot[id],wait:1.6,path:route(spot(id),spot(to)),heat:0,step:0,ring:0,dir:1,spooked:false};toast('有腳步聲……');return}
+ const p=h.step;h.ring-=dt;
+ if(h.wait>0){h.wait-=dt;h.step+=dt*4;if((p|0)!==(h.step|0))footstep(h);if(h.wait<=0){if(s.loot[h.id]!==h.got){s.sh=null;s.next=SHADOW.gap;return}delete s.loot[h.id]}return}
+ const lit=litUp(h.x,h.y);h.lit=lit;h.heat=Math.max(0,h.heat+(lit?dt:-dt*.5));
+ if(h.heat>=SHADOW.hold){s.sh=null;s.caught=true;return gain(h.got,['逮到黑影了！它嚇得丟下一樣東西，一溜煙跑掉，沒看清楚是誰。'])}
+ /* 第一次被照到就改道，挑一條離玩家最遠的路 */
+ const here=at(h.x/T|0,h.y/T|0);
+ if(lit&&!h.spooked){h.spooked=true;const n=h.path[0]===undefined?[h.x,h.y]:mid(h.path[0]);if((n[0]-h.x)*(s.x-h.x)+(n[1]-h.y)*(s.y-h.y)>.3*away(h.x,h.y)*Math.hypot(n[0]-h.x,n[1]-h.y))h.stun=SHADOW.stun;tune([740,554],.07);toast(h.stun?'堵到黑影了！照住它':'黑影！從後面追不上，要繞到前面堵');let best=-1;
+  for(const k of hides()){const r=route(here,spot(k));if(r.length<4)continue;const m=Math.min(...r.slice(0,9).map((c,i)=>away(...mid(c))+i*2));if(m>best){best=m;h.to=k;h.path=r}}}
+ if(h.stun>0){h.stun-=dt;return}
+ let v=(h.spooked?SHADOW.dash:SHADOW.speed)*dt;h.step+=dt*7;if((p|0)!==(h.step|0))footstep(h);
+ while(v>0&&h.path.length){const[x,y]=mid(h.path[0]),d=Math.hypot(x-h.x,y-h.y);if(Math.abs(x-h.x)>1)h.dir=x<h.x?-1:1;if(d<=v){h.x=x;h.y=y;v-=d;h.path.shift()}else{h.x+=(x-h.x)*v/d;h.y+=(y-h.y)*v/d;v=0}}
+ if(h.path.length)return;
+ /* 到了才發現已經被翻過，就換一件；全部翻過時放回去讓玩家重翻，線索一定不會消失 */
+ if(s.seen.has(h.to)||s.loot[h.to]||s.search&&s.search.o.id===h.to){const k=rnd(hides());if(k){h.to=k;h.path=route(here,spot(k));return}h.to=Object.keys(F).find(id=>id!=='router'&&!s.loot[id]&&!(s.search&&s.search.o.id===id));s.seen.delete(h.to)}
+ s.loot[h.to]=h.got;s.sh=null;s.next=SHADOW.gap;if(h.spooked)toast(me==='lulu'?'連 LuLu 都追不上！':'黑影跑掉了，線索換了地方')}
 let asking=null;
 function ask(m,fn){asking=fn;$('askText').textContent=m;$('ask').hidden=false;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('no').focus()} /* 預設「再找一下」，連按空白鍵才不會誤觸復電 */
 function answer(ok){const fn=asking;asking=null;$('ask').hidden=true;touchUI();if(ok&&fn)fn()}
@@ -545,7 +586,7 @@ function notes(el){const q=c=>el.querySelector(c),f=q('.facts'),y=q('.says');f.t
 function memoOpen(){if(mode!=='play'||S.ending||asking||dlg||memo)return;memo=true;notes($('memo'));$('memoTitle').textContent=`筆記：線索 ${S.clues.length}/4、證詞 ${S.said.length}/4`;$('memoBtn').classList.remove('new');$('memo').hidden=false;$('memo').scrollTop=0;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('memoClose').focus()}
 function memoShut(){memo=false;$('memo').hidden=true;document.activeElement&&document.activeElement.blur();touchUI()}
 $('memoBtn').onclick=$('slots').onclick=memoOpen;$('memoClose').onclick=memoShut;
-function finish(){if(S.ending)return;S.search=null;S.ending=.001;S.left=Math.max(0,S.t);dlg=null;$('talk').hidden=true;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();tune([392,523,659,784],.12)}
+function finish(){if(S.ending)return;S.search=S.sh=null;S.ending=.001;S.left=Math.max(0,S.t);dlg=null;$('talk').hidden=true;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();tune([392,523,659,784],.12)}
 
 /* ───────── 操作 ───────── */
 const keys=new Set(),MAP={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
@@ -584,6 +625,7 @@ function update(dt){
   const w=s.walk;s.walk+=dt*8*(s.speed/78);if((w|0)!==(s.walk|0)&&(s.walk|0)%2)hiss(700,.05,.6)}else s.walk=0;
  for(const k of['flash','guide','glow','cloud'])s[k]=Math.max(0,s[k]-dt);
  if(s.hold>0)s.hold=Math.max(0,s.hold-dt);else{s.t-=dt;s.used+=dt}
+ prowl(dt);if(dlg)return;
  const c=Math.ceil(s.t);if(c!==s.tick){s.tick=c;const e=$('time');e.textContent=`${c/60|0}:${String(Math.max(0,c)%60).padStart(2,'0')}`;e.classList.toggle('low',c<=30);if(c<=10&&c>0)beep(880,.07)}
  $('time').classList.toggle('hold',s.hold>0);
  if(s.t<=0){toast('復電了！');return finish()}
@@ -603,6 +645,10 @@ function update(dt){
 
 /* ───────── 繪圖 ───────── */
 function person(g,k,x,y,dir,f){g.fillStyle='#00000055';g.fillRect(x-7,y-1,14,3);g.drawImage(IMG[k],f*32,dir*32,32,32,x-16,y-30,32,32)}
+/* 黑影：故意不畫臉、頭髮和衣服 */
+function shade(r,h,cx,cy){const x=Math.round(h.x-cx),y=Math.round(h.y-cy),k=(h.step*2|0)%2,l=h.dir;r(x-6,y-1,12,3,'#00000066');
+ for(const[e,c]of[[1,'#5b5478'],[0,'#0d0a16']]){r(x-4-e+l,y-25-e,8+e*2,8+e*2,c);r(x-5-e,y-18-e,10+e*2,12+e*2,c);r(x-4-e,y-7-e,3+e*2,(k?7:5)+e*2,c);r(x+1-e,y-7-e,3+e*2,(k?5:7)+e*2,c)}
+ r(x-l*7-1,y-17+k,3,8,'#0d0a16')}
 function water(g,r,cx,cy,t){for(let y=23;y<MH;y++)for(let x=28;x<MW;x++){const X=x*T-cx,Y=y*T-cy;if(X<-T||Y<-T||X>VW||Y>VH)continue;r(X,Y,T,T,y%2?'#1c3a5e':'#1a3557');const o=(Math.sin(t*1.2+x*1.7+y*2.3)*5+5)|0;r(X+o,Y+4,5,1,'#34608c');r(X+10-o,Y+11,4,1,'#28507a')}
  for(let i=0;i<7;i++){const w=6+Math.sin(t*2+i)*4|0;r(36*T-cx-w,(24+i*.8)*T-cy|0,w*2,1,'#e9dfae')}
  const bx=(31*T+Math.sin(t*.3)*8-cx)|0,by=(26*T+Math.sin(t)*1-cy)|0;r(bx,by,34,7,INK);r(bx+2,by+1,30,4,'#a5553c');r(bx+8,by-8,16,8,INK);r(bx+9,by-7,14,6,'#f0c96d')}
@@ -620,6 +666,7 @@ function render(){
  r(0,0,VW,VH,'#0a0f1a');g.drawImage(bgC,-cx,-cy);water(g,r,cx,cy,t);g.drawImage(bgC,28*T,22*T,12*T,T,28*T-cx,22*T-cy,12*T,T);
  const list=[...FURN.map(f=>({y:f.by-(f.d*T/2),d:()=>g.drawImage(f.img,f.x*T-cx,f.by-f.h-cy)})),
   ...s.npc.map(n=>({y:n.y,d:()=>{const x=Math.round(n.x-cx),y=Math.round(n.y-cy);if(n.down){g.save();g.translate(x+4,y-6);g.rotate(Math.PI/2);g.drawImage(IMG[n.k],0,0,32,32,-16,-16,32,32);g.restore()}else person(g,n.k,x,y,n.dir,0)}})),
+  ...(s.sh&&s.sh.wait<=0?[{y:s.sh.y,d:()=>shade(r,s.sh,cx,cy)}]:[]),
   {y:s.y,d:()=>person(g,me,Math.round(s.x-cx),Math.round(s.y-cy),s.dir,s.walk?(s.walk|0)%4:0)}].sort((a,b)=>a.y-b.y);
  list.forEach(o=>o.d());
  /* 黑暗 */
@@ -640,6 +687,9 @@ function render(){
  if(s.cloud>0){r(px-9,py-41,18,6,'#6b7486');r(px-5,py-44,10,4,'#7f899c');r(px-9,py-36,18,1,'#4d5567');for(let i=0;i<4;i++)r(px-7+i*5,py-34+((t*20+i*5)%8|0),1,3,'#8fd0ff')}
  if(s.guide>0&&!s.ending){let b=null,bd=1e9;if(s.clues.length===4)b=FUSE;else for(const id in s.loot)if(s.loot[id]!=='snack'){const d=Math.hypot(F[id].cx-s.x,F[id].by-s.y);if(d<bd){bd=d;b=F[id]}}
   if(b){const a=Math.atan2(b.by-8-s.y+12,b.cx-s.x),o=30+Math.sin(t*6)*2;g.save();g.translate(px+Math.cos(a)*o,py-12+Math.sin(a)*o);g.rotate(a);for(const[e,c]of[[2,INK],[0,'#f0c96d']]){g.fillStyle=c;g.beginPath();g.moveTo(7+e,0);g.lineTo(-4-e,-6-e);g.lineTo(-1-e/2,0);g.lineTo(-4-e,6+e);g.fill()}g.restore()}}
+ /* 腳步聲的方向（關掉聲音也看得到），以及照住黑影的進度 */
+ if(s.sh&&!s.ending){const h=s.sh,a=Math.atan2(h.y-s.y,h.x-s.x);if(h.ring>0&&!h.lit){for(let i=0;i<3;i++){const o=30+i*6,q=(i+1)*.12;for(const j of[-1,0,1])r(px+Math.cos(a+j*q)*o-1|0,py-12+Math.sin(a+j*q)*o-1|0,2,2,'#c3a1ff')}}
+  if(h.heat>0){const x=Math.round(h.x-cx),y=Math.round(h.y-cy);r(x-13,y-36,26,6,INK);r(x-11,y-34,22,2,'#3a4c66');r(x-11,y-34,22*Math.min(1,h.heat/SHADOW.hold)|0,2,'#c3a1ff')}}
  if(s.search){const w=22*Math.min(1,s.search.t/SEARCH)|0;r(px-13,py-39,26,6,INK);r(px-11,py-37,22,2,'#3a4c66');r(px-11,py-37,w,2,'#f0c96d')}
  else if(near&&!dlg&&!s.ending){const x=Math.round((near.k?near.x:clamp(s.x,near.cx-((near.w||1)*T/2-6),near.cx+((near.w||1)*T/2-6)))-cx),y=Math.round((near.k?near.y-34:near.by-(near.h||14))-cy)-9+(Math.sin(t*5)>0?1:0),done=near.k?S.talked[near.k]:S.seen.has(near.id);r(x-4,y-2,9,11,INK);r(x-3,y-1,7,9,done?'#8e98a8':'#f0c96d');r(x,y,1,4,INK);r(x,y+5,1,2,INK)}
  if(s.map&&!s.ending){const X=VW-MW-6,Y=top+6;r(X-2,Y-2,MW+4,MH+4,'#0b1320');r(X-1,Y-1,MW+2,MH+2,'#26364f');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const f=floor[at(x,y)];if(f)r(X+x,Y+y,1,1,f===6?'#23446c':'#8194ad')}for(const n of s.npc)if(!s.talked[n.k])r(X+(n.x/T|0),Y+(n.y/T|0)-1,2,2,'#f0c96d');r(X+27,Y+13,1,1,'#ff5a52');if(t%.6<.4)r(X+(s.x/T|0)-1,Y+(s.y/T|0)-1,3,3,'#fff')}
