@@ -175,8 +175,8 @@ const CAST={
  alu:{n:'阿嚕',at:[36,21],perk:'開場 12 秒看得到線索發光',tip:'屋裡還有幾個地方特別礙眼，我標給你看。'},
  zirou:{n:'紫柔',at:[31,6],perk:'手電筒更亮，照得更廣',tip:'手電筒要這樣打光，才看得清楚。'},
  ange:{n:'安哥',at:[4,5],perk:'吃飽了，跑得更快',tip:'你幫我找到宵夜，我就教你怎麼跑得快。'},
- huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',tip:'（你吃了一口，精神百倍。）'},
- lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',tip:'（連時鐘都不敢動了。）'},
+ huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',tip:'來，先吃一口再說。（你吃了一口，精神百倍。）'},
+ lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',tip:'總之，我說別動就別動！（連時鐘都不敢動了。）'},
  guagua:{n:'呱呱',at:[6,23],perk:'得了 A 型流感走得慢，烏雲還全程跟著（困難）',tip:'哇啊！（滑倒）……我剛剛說到哪了？'},
  jincheng:{n:'晉丞',at:[25,4],perk:'沒有特殊能力，但有專屬的動漫風主題曲',tip:'我會站在這裡，是因為……我們東部人都這樣啦！'},
  afu:{n:'阿甫',at:[24,21],perk:'開場就有無人機平面圖',tip:'無人機升空，平面圖傳給你了。'}
@@ -185,7 +185,7 @@ const KEYS=Object.keys(CAST);
 /* 外型：[頭髮, 戴眼鏡, 頭上有配件, 衣服顏色]，四項合起來每個人都不同 */
 const LOOK={kucha:['短',1,0,'深色'],mama:['短',0,0,'藍色'],gage:['長',0,0,'白色'],alu:['長',0,0,'深色'],zirou:['長',0,0,'藍色'],ange:['短',0,1,'紅色'],huajiang:['長',0,1,'白色'],lulu:['短',0,1,'深色'],guagua:['短',0,1,'綠色'],jincheng:['短',0,0,'深色'],afu:['短',1,1,'灰色']};
 const FACT=[v=>v+'髮',v=>v?'有戴眼鏡':'沒戴眼鏡',v=>v?'頭上有配件':'頭上沒配件',v=>v+'衣服'];
-/* 搞笑台詞：open 第一次聊天的開場、more 再聊時輪流出現、to 遇到特定角色才說、plea 被冤枉、own 認罪 */
+/* 搞笑台詞：open 和 more 都會隨機出現（more 的第一句不當開場）、to 遇到特定角色才說、plea 被冤枉、own 認罪 */
 const CHAT={
  kucha:{open:['我的記憶卡！那裡面可全是我親自掌鏡的……','記憶卡不見了！我連備份都沒有，因為備份也在那張卡裡。','誰拿了我的記憶卡？還我就好，但是不准看。'],
   more:['閃光燈還在回電，先用手電筒吧。','你剛剛那個表情很好，再驚慌一次，我拍一下。','下巴抬高一點。不是你，是你後面那張椅子。','未修圖原檔要是外流，在場每個人都要搬家。','這光線太暗了……等等，是停電，不是我技術不好。','我拍照都說「最後一張」，然後就天亮了。'],
@@ -454,10 +454,14 @@ function advance(){if(!dlg)return;const l=dlg.lines[dlg.i];if(dlg.n<l.length){dl
  const e=dlg.end;dlg=null;$('talk').hidden=true;touchUI();e&&e()}
 $('talk').onclick=advance;
 
-/* 再聊一次：先說給這個角色的專屬台詞，再輪流說其他句。安哥、阿甫的第一句是提示，固定先出現 */
-function nextLine(k){const c=CHAT[k];let q=S.chat[k];
- if(!q){q=c.more.slice(1).sort(()=>Math.random()-.5);q.splice(k==='ange'||k==='afu'?0:Math.random()*(q.length+1)|0,0,c.more[0]);if(c.to[me])q.unshift(c.to[me])}
- else if(!q.length){const last=q.last;do q=c.more.slice().sort(()=>Math.random()-.5);while(q[0]===last)}
+/* 從第一句就隨機：開場、閒聊、專屬吐槽混在一起輪流出現，說完一輪才重複。
+   more 的第一句要聊過才合理，不當第一句；安哥、阿甫的那句是提示，固定第二次聊就說 */
+const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},opened={};
+function nextLine(k){const c=CHAT[k],own=c.to[me]?[c.to[me]]:[];let q=S.chat[k];
+ if(!q){const rest=c.open.concat(c.more.slice(1));
+  do{q=mix(rest);if(own.length)q.splice(Math.random()*3|0,0,own[0])}while(q[0]===opened[k]); /* 專屬吐槽排在前三次；和上一局的第一句不同 */
+  opened[k]=q[0];q.splice(k==='ange'||k==='afu'?1:1+Math.random()*q.length|0,0,c.more[0])}
+ else if(!q.length){const last=q.last;do q=mix(c.open.concat(c.more,own));while(q[0]===last)}
  q.last=q.shift();S.chat[k]=q;return q.last}
 function interact(){
  if(mode!=='play'||S.ending||asking)return;if(dlg)return advance();if(!near)return;const o=near;
@@ -466,7 +470,7 @@ function interact(){
   if(first){S.met.add(k);save.add(k);hud()}
   if(k==='ange'&&S.snack&&!S.fed)return talk(k,['宵夜！吃飯比攪拌重要！','吃飽了，跑起來！'],()=>{perk(k);tune([523,659,784])});
   if(k==='guagua'&&first)o.down=1;
-  return talk(k,first?[rnd(CHAT[k].open),c.tip]:[nextLine(k)],()=>{if(first&&k!=='ange')perk(k)})}
+  return talk(k,first?[nextLine(k),c.tip]:[nextLine(k)],()=>{if(first&&k!=='ange')perk(k)})}
  if(o.id==='fuse'){
   const n=suspects().length;
   if(!S.clues.length)return talk('配電箱',['總開關跳掉了。現在一個線索都沒有，復電也只能亂猜。']);
