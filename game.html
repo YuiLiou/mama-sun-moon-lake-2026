@@ -657,8 +657,8 @@ faces($('pick'),pick);faces($('who'),aimAt);
 CK.forEach(k=>{const i=document.createElement('i');i.append(icon(k));$('slots').append(i)});
 $('start').onclick=begin;$('again').onclick=()=>show('title');$('back').onclick=()=>show('title');$('seeParty').onclick=$('party2').onclick=()=>show('party');
 function begin(){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;asking=null;memo=false;$('ask').hidden=$('memo').hidden=true;$('memoBtn').classList.remove('new');bgmI=0;newGame();show('play');touchUI();tune([330,262,196],.12);if(me==='guagua')witness()}
-/* 呱呱是目擊者：開場已知一個線索，原本藏著它的家具就變成空的 */
-function witness(){const c=rnd(CK),i=CLUES[c].f;for(const id in S.loot)if(S.loot[id]===c)delete S.loot[id];S.clues.push(c);hud();news();
+/* 呱呱是目擊者：開場已知頭髮長短，原本藏著這個線索的家具就變成空的 */
+function witness(){const c='wig',i=CLUES[c].f;for(const id in S.loot)if(S.loot[id]===c)delete S.loot[id];S.clues.push(c);hud();news();
  talk('guagua',[`我看到了！藏線索的人${SEEN[i](LOOK[S.bad][i])}，剛剛跑進那個……`,'哇啊！（滑倒）……我剛剛說到哪了？'],()=>toast('目擊到線索 1/4'))}
 function accuse(){const n=S.clues.length,m=S.said.length;$('found').textContent=n||m?`線索 ${n}/4、證詞 ${m}/4。`+(m?'誰在說謊？':''):'什麼都沒查到，只能憑直覺了。';notes($('accuse'));
  document.querySelectorAll('#who button').forEach(b=>b.hidden=b.dataset.k===me);aimAt(null);show('accuse')}
