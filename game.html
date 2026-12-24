@@ -99,6 +99,13 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
 @media(min-width:560px) and (max-width:680px) and (max-height:480px){
 #title>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}h1{font-size:1.6rem}#title .lead,.how,#title .keys,#perk{font-size:.8rem}.how li{gap:7px;margin:2px 0}
 .cast button{font-size:.75rem}#title h2{font-size:1.05rem}#title .go{min-height:44px}}
+/* 從主網頁打開時才有的關閉鈕 */
+#exit{position:fixed;z-index:5;top:calc(8px + env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;border:2px solid var(--line);background:#0b1320e6;font-size:1.1rem;line-height:1;padding:0}
+.in-site #hud{padding-right:calc(48px + max(8px,env(safe-area-inset-right)))}.in-site #accuse h2{padding:0 44px}
+@media(max-width:480px){.in-site #met{width:3.1em;white-space:normal;word-break:keep-all;text-align:center;line-height:1.25}}
+@media(max-width:350px){.in-site #hud{gap:4px;padding-left:8px;padding-right:50px}.in-site #time{font-size:1.35rem}.in-site #slots i{width:24px;height:24px}.in-site #slots canvas{width:18px;height:18px}.in-site #exit{right:4px}}
+@media(min-width:560px) and (max-height:480px){#exit{top:calc(2px + env(safe-area-inset-top))}.in-site #title h2+.keys{padding:0 48px;text-wrap:balance}.in-site #report section:first-child{padding:8px 44px 0}}
+@media(min-width:560px) and (max-width:680px) and (max-height:480px){.in-site #title h2+.keys{display:none}.in-site #title h2{min-height:44px;padding-top:8px}}
 </style>
 </head>
 <body>
@@ -110,6 +117,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
   <div id="met"></div>
   <button id="snd" type="button">聲音開</button>
 </div>
+<button id="exit" type="button" aria-label="關閉遊戲" hidden>✕</button>
 <div id="toast" role="status"></div>
 <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><p id="askText"></p><div class="row" style="margin:12px 0 0"><button class="go" id="yes" type="button">復電指認</button><button class="alt" id="no" type="button">再找一下</button></div></div>
 <div id="stick" class="idle" hidden><b></b></div>
@@ -407,11 +415,11 @@ const sndUI=()=>$('snd').textContent=sound?'聲音開':'聲音關';
 $('snd').onclick=()=>{sound=!sound;sndUI();try{localStorage.setItem('blackout-sound',sound?'on':'off')}catch{}audioOn();if(OUT)OUT.gain.value=sound?1:0;if(sound)beep(660,.12)};sndUI();
 /* 切走再回來時，手機會暫停音訊，下一次觸碰就恢復 */
 for(const e of['pointerdown','touchend','keydown'])addEventListener(e,()=>{if(AC&&AC.state!=='running')audioOn()},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():audioOn()});
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden||asleep?AC.suspend():audioOn()});
 
 /* ───────── 狀態 ───────── */
 const IMG={},FACE={};
-let S=null,me='mama',mode='title',dlg=null,near=null;
+let asleep=false,S=null,me='mama',mode='title',dlg=null,near=null;
 const save={get(){try{return JSON.parse(localStorage.getItem('blackout')||'[]').filter(k=>CAST[k])}catch{return[]}},add(k){try{localStorage.setItem('blackout',JSON.stringify([...new Set([...save.get(),k])]))}catch{}}};
 
 /* 依目前線索還剩哪些嫌疑人 */
@@ -496,7 +504,7 @@ function finish(){if(S.ending)return;S.search=null;S.ending=.001;S.left=Math.max
 /* ───────── 操作 ───────── */
 const keys=new Set(),MAP={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 let touch=matchMedia('(pointer: coarse)').matches,joy={x:0,y:0,id:null,bx:0,by:0};
-addEventListener('keydown',e=>{if(mode!=='play')return;if(asking){if(e.code==='Escape')answer(false);return}if(MAP[e.code]){keys.add(MAP[e.code]);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')){e.preventDefault();if(!e.repeat)interact()}});
+addEventListener('keydown',e=>{if(mode!=='play')return;if(asking){if(e.code==='Escape')answer(false);return}if(MAP[e.code]){keys.add(MAP[e.code]);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')&&e.target!==$('exit')){e.preventDefault();if(!e.repeat)interact()}});
 addEventListener('keyup',e=>keys.delete(MAP[e.code]));addEventListener('blur',()=>{keys.clear();stickOff()});
 function touchUI(){if(mode!=='play'||S.ending||asking)return;$('act').hidden=false;$('stick').hidden=!touch;if(touch&&joy.id===null)stickHome()}
 function stickHome(){const s=$('stick');s.classList.add('idle');s.style.left='calc(88px + env(safe-area-inset-left))';s.style.top=innerHeight-90+'px';s.firstElementChild.style.transform=''}
@@ -510,7 +518,7 @@ $('act').addEventListener('click',e=>{if(e.detail===0)interact()});
 
 /* ───────── 更新 ───────── */
 const cam={x:0,y:0};let VW=320,VH=200,scale=2,cv=view.getContext('2d'),[dkC,dk]=mk(1,1);
-function resize(){scale=clamp(Math.floor(Math.min(innerWidth,innerHeight)/225),2,6);VW=Math.ceil(innerWidth/scale);VH=Math.ceil(innerHeight/scale);view.width=dkC.width=VW;view.height=dkC.height=VH;view.style.width=VW*scale+'px';view.style.height=VH*scale+'px';cv.imageSmoothingEnabled=false;if(mode==='play'&&!dlg)touchUI()}
+function resize(){if(!innerWidth||!innerHeight)return;scale=clamp(Math.floor(Math.min(innerWidth,innerHeight)/225),2,6);VW=Math.ceil(innerWidth/scale);VH=Math.ceil(innerHeight/scale);view.width=dkC.width=VW;view.height=dkC.height=VH;view.style.width=VW*scale+'px';view.style.height=VH*scale+'px';cv.imageSmoothingEnabled=false;if(mode==='play'&&!dlg)touchUI()}
 addEventListener('resize',resize);
 const wallAt=(x,y)=>{const a=x/T|0,b=y/T|0;return x<0||y<0||a>=MW||b>=MH||!floor[at(a,b)]};
 const block=(x,y)=>{for(const[a,b]of[[-5,-6],[4,-6],[-5,0],[4,0]]){const i=(x+a)/T|0,j=(y+b)/T|0;if(solid[at(i,j)])return true}return S.npc.some(n=>Math.abs(n.x-x)<11&&Math.abs(n.y-y)<8)};
@@ -583,7 +591,7 @@ function render(){
  else if(near&&!dlg&&!s.ending){const x=Math.round((near.k?near.x:clamp(s.x,near.cx-((near.w||1)*T/2-6),near.cx+((near.w||1)*T/2-6)))-cx),y=Math.round((near.k?near.y-34:near.by-(near.h||14))-cy)-9+(Math.sin(t*5)>0?1:0),done=near.k?S.talked[near.k]:S.seen.has(near.id);r(x-4,y-2,9,11,INK);r(x-3,y-1,7,9,done?'#8e98a8':'#f0c96d');r(x,y,1,4,INK);r(x,y+5,1,2,INK)}
  if(s.map&&!s.ending){const X=VW-MW-6,Y=top+6;r(X-2,Y-2,MW+4,MH+4,'#0b1320');r(X-1,Y-1,MW+2,MH+2,'#26364f');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const f=floor[at(x,y)];if(f)r(X+x,Y+y,1,1,f===6?'#23446c':'#8194ad')}for(const n of s.npc)if(!s.talked[n.k])r(X+(n.x/T|0),Y+(n.y/T|0)-1,2,2,'#f0c96d');r(X+27,Y+13,1,1,'#ff5a52');if(t%.6<.4)r(X+(s.x/T|0)-1,Y+(s.y/T|0)-1,3,3,'#fff')}
 }
-let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(mode==='play'){update(dt);if(mode==='play')render()}else if(mode==='party')party(dt);requestAnimationFrame(loop)}
+let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(asleep){requestAnimationFrame(loop);return}if(mode==='play'){update(dt);if(mode==='play')render()}else if(mode==='party')party(dt);requestAnimationFrame(loop)}
 
 /* ───────── 畫面切換 ───────── */
 function show(m){mode=m;for(const id of['title','accuse','report','party'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m!=='play'){$('act').hidden=$('stick').hidden=$('talk').hidden=true;$('toast').classList.remove('on')}const e=$(m);if(e)e.scrollTop=0;if(m==='title'){pick(me);const n=save.get().length;$('seeParty').hidden=n<KEYS.length;$('seen').textContent=n<KEYS.length?`遇過 ${n}/${KEYS.length} 人，全部遇過就能看煙火大合照`:''}}
@@ -645,6 +653,12 @@ function party(dt){const g=fw,r=rect(g),W=360;ft+=dt;r(0,0,W,220,'#0a1226');for(
 $('keys').textContent=touch?'左邊拖曳移動，右邊按鈕調查':'方向鍵或 WASD 移動，空白鍵調查';
 Promise.all(KEYS.flatMap(k=>[[IMG,`images/pixel/${k}.png`],[FACE,`images/pixel/face/${k}.png`]].map(([o,u])=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(u);i.src=u;o[k]=i}))))
  .then(()=>{$('start').disabled=false;$('start').textContent='開始調查'},()=>{$('start').textContent='圖片載入失敗，請重新整理'});
+/* 嵌在主網頁時：關閉鈕和回網站的連結都交給主網頁；sleep 由主網頁呼叫，回傳這一局是否還沒玩完 */
+const site=(()=>{try{return parent!==window&&parent.closeGame||null}catch{return null}})();
+function sleep(v){asleep=v;keys.clear();stickOff();if(AC)v?AC.suspend():audioOn();if(!v)resize();return mode==='play'||mode==='accuse'}
+if(site){document.documentElement.classList.add('in-site');$('exit').hidden=false;$('exit').onclick=()=>site();
+ for(const a of document.querySelectorAll('a[href^="index.html"]'))a.onclick=e=>{e.preventDefault();site(a.hash.slice(1))};
+ addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.defaultPrevented&&!asking)site()},true)}
 resize();show('title');requestAnimationFrame(loop);
 </script>
 </body>

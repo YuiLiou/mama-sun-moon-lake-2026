@@ -67,6 +67,7 @@ section{padding:54px 0;scroll-margin-top:65px}.section-kicker{color:var(--gold);
 .mx-subhead{margin:38px 0 14px;color:var(--gold);font-weight:700;letter-spacing:.18em;font-size:.82rem}.mx-subhead{margin-top:52px}.mx-subhead h3{margin:2px 0 0;color:var(--text);font-size:clamp(1.35rem,3.4vw,1.8rem);letter-spacing:.04em}
 .game-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:22px 0 44px;padding:18px 22px;background:#0b1320;border:2px solid var(--gold);border-radius:14px;color:var(--text);text-decoration:none;transition:background .2s}.game-entry:hover{background:#142338}.game-entry:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.game-entry b{display:block;color:var(--gold);font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.4}.game-entry p{margin:0}.game-go{padding:10px 22px;border-radius:10px;background:var(--gold);color:#17202c;font-weight:700;white-space:nowrap}
 .game-cast{display:flex}.game-cast i{width:64px;height:64px;background-size:256px 256px;image-rendering:pixelated;animation:gameWalk .7s steps(4) infinite}@keyframes gameWalk{to{background-position-x:-256px}}@media(prefers-reduced-motion:reduce){.game-cast i{animation:none}}@media(max-width:560px){.game-go{width:100%;text-align:center}.game-cast{order:-1}}
+.game-box{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1320;color:var(--text);overflow:hidden}.game-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}.game-box.ready iframe{visibility:visible}.game-wait{height:100%;display:grid;place-content:center;justify-items:center;gap:16px}.game-wait p{margin:0}.game-wait button{min-height:44px;padding:8px 22px;border:2px solid var(--gold);border-radius:10px;background:none;color:var(--gold);font:inherit;cursor:pointer}html:has(.game-box[open]){overflow:hidden}
 .warning.alert{border-color:#c0484f;background:#2c1a24;color:#ffc9c9;margin-top:20px}
 @media(max-width:520px){.dossier{transform:none}.dossier h3{padding-right:0;margin-top:14px}.seal{position:relative;top:auto;right:auto;display:inline-block;margin-top:16px;--rot:-5deg}.dossier p{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}.ww-fog{display:none}.flip-inner,.mug img,.face{transition:none}}body{overflow-x:clip}
@@ -185,6 +186,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
  </div>
 </section>
 </main>
+<dialog class="game-box" id="gameBox" aria-label="小遊戲：三分鐘停電"><div class="game-wait"><p id="gameWait" role="status">遊戲載入中…</p><button type="button" id="gameQuit">關閉</button></div></dialog>
 <dialog class="lightbox" id="lightbox" aria-label="放大照片"><button type="button" class="lb-close" aria-label="關閉">✕</button><img id="lbImg" alt=""><div class="lb-name" id="lbName"></div></dialog>
 
 <footer><div class="wrap">馬馬娛樂公司 · 明潭跨年企劃<br>一起在日月潭，把 2026 的最後一夜變成回憶。</div></footer>
@@ -230,5 +232,23 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;dr
 document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{img.src=b.dataset.full;img.alt=b.dataset.name+' 的照片';nm.textContent=b.dataset.name;d.showModal()}));
 d.querySelector('.lb-close').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>img.removeAttribute('src'));})();
+</script>
+<script>
+/* 小遊戲在主網頁上全螢幕打開。返回鍵、Esc、遊戲裡的關閉鈕都走 dialog 的 close；玩到一半關掉會暫停，下次接著玩 */
+(()=>{const box=document.getElementById('gameBox'),wait=document.getElementById('gameWait'),go=document.querySelector('.game-go');if(!box.showModal)return;
+let frame=null,jump='';const playing=()=>!!(history.state&&history.state.game),call=v=>{try{return frame.contentWindow.sleep(v)}catch{return false}};
+const drop=()=>{if(frame)frame.remove();frame=null;box.classList.remove('ready')};
+function open(){if(box.open)return;box.showModal();
+ if(frame){call(false);frame.contentWindow.focus();return}
+ wait.textContent='遊戲載入中…';const f=frame=document.createElement('iframe');f.title='三分鐘停電';f.allow='autoplay; web-share; clipboard-write';
+ f.onload=()=>{if(f!==frame)return;if(typeof f.contentWindow.sleep!=='function'){wait.textContent='遊戲載入失敗，請關閉後再試一次。';return}box.classList.add('ready');f.contentWindow.focus()};
+ f.src='game.html';box.append(f)}
+const land=()=>{const e=jump&&document.getElementById(jump);jump='';if(e)requestAnimationFrame(()=>e.scrollIntoView({behavior:'instant'}))};
+box.addEventListener('close',()=>{const keep=call(true)===true;if(!keep)drop();go.textContent=keep?'繼續遊戲':'開始遊戲';if(playing())history.back();else land()});
+addEventListener('popstate',()=>{if(playing())open();else if(box.open)box.close();else land()});
+window.closeGame=id=>{jump=id||'';if(box.open)box.close()};
+document.getElementById('gameQuit').addEventListener('click',()=>closeGame());
+document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(!playing())history.pushState({game:1},'');open()}));
+if(playing())open()})();
 </script>
 </body></html>
