@@ -73,7 +73,7 @@ h2{margin:0 0 4px;font-size:1.6rem;line-height:1.3}
 .none{margin:0 0 12px;color:var(--mute);font-size:.95rem;text-wrap:balance}.none:empty{display:none}
 .how{counter-reset:n;list-style:none;margin:0 auto 22px;padding:0;width:fit-content;max-width:100%;text-align:left}
 .how li{counter-increment:n;display:flex;gap:10px;align-items:baseline;margin:6px 0}.how li::before{content:counter(n);flex:none;width:1.6em;line-height:1.6em;text-align:center;background:var(--gold);color:#17202c;font-weight:700}
-#perk{min-height:1.6em;margin:0 0 8px;color:var(--ink)}
+#perk{text-wrap:balance;min-height:1.6em;margin:0 0 8px;color:var(--ink)}
 .go{min-height:52px;padding:0 28px;border:0;background:var(--gold);color:#17202c;font-weight:700;font-size:1.1rem}
 .go:disabled{opacity:.45;cursor:default}
 .alt{min-height:48px;padding:0 18px;border:2px solid var(--line);background:none}
@@ -191,7 +191,7 @@ const CAST={
  ange:{n:'安哥',at:[4,5],perk:'跑得快，找到宵夜泡麵會跑得更快',tip:'你幫我找到宵夜，我就教你怎麼跑得快。'},
  huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',tip:'來，先吃一口再說。（你吃了一口，精神百倍。）'},
  lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',tip:'總之，我說別動就別動！（連時鐘都不敢動了。）'},
- guagua:{n:'呱呱',at:[6,23],perk:'得了 A 型流感走得慢，烏雲還全程跟著（困難）',tip:'哇啊！（滑倒）……我剛剛說到哪了？'},
+ guagua:{n:'呱呱',at:[6,23],perk:'開場就目擊一個線索，但 A\u00a0型\u2060流\u2060感走得慢，烏雲也全程跟著',tip:'哇啊！（滑倒）……我剛剛說到哪了？'},
  jincheng:{n:'晉丞',at:[25,4],perk:'沒有特殊能力，但有專屬的動漫風主題曲',tip:'我會站在這裡，是因為……我們東部人都這樣啦！'},
  afu:{n:'阿甫',at:[24,21],perk:'開場就有平面圖，標出還沒聊過的人',tip:'無人機升空，平面圖傳給你了。'}
 };
@@ -656,7 +656,10 @@ function pick(k){me=k;document.querySelectorAll('#pick button').forEach(b=>b.set
 faces($('pick'),pick);faces($('who'),aimAt);
 CK.forEach(k=>{const i=document.createElement('i');i.append(icon(k));$('slots').append(i)});
 $('start').onclick=begin;$('again').onclick=()=>show('title');$('back').onclick=()=>show('title');$('seeParty').onclick=$('party2').onclick=()=>show('party');
-function begin(){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;asking=null;memo=false;$('ask').hidden=$('memo').hidden=true;$('memoBtn').classList.remove('new');bgmI=0;newGame();show('play');touchUI();tune([330,262,196],.12)}
+function begin(){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;asking=null;memo=false;$('ask').hidden=$('memo').hidden=true;$('memoBtn').classList.remove('new');bgmI=0;newGame();show('play');touchUI();tune([330,262,196],.12);if(me==='guagua')witness()}
+/* 呱呱是目擊者：開場已知一個線索，原本藏著它的家具就變成空的 */
+function witness(){const c=rnd(CK),i=CLUES[c].f;for(const id in S.loot)if(S.loot[id]===c)delete S.loot[id];S.clues.push(c);hud();news();
+ talk('guagua',[`我看到了！藏線索的人${SEEN[i](LOOK[S.bad][i])}，剛剛跑進那個……`,'哇啊！（滑倒）……我剛剛說到哪了？'],()=>toast('目擊到線索 1/4'))}
 function accuse(){const n=S.clues.length,m=S.said.length;$('found').textContent=n||m?`線索 ${n}/4、證詞 ${m}/4。`+(m?'誰在說謊？':''):'什麼都沒查到，只能憑直覺了。';notes($('accuse'));
  document.querySelectorAll('#who button').forEach(b=>b.hidden=b.dataset.k===me);aimAt(null);show('accuse')}
 /* 查到只剩一位才算推理成功，否則就是猜中的 */
