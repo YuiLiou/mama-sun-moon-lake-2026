@@ -486,7 +486,7 @@ function interact(){
  if(!S.seen.has(o.id)){if(!S.search)S.search={o,t:0};return}
  reveal(o);
 }
-/* 翻完一件家具（要花 2 秒，移動會中斷） */
+/* 翻完一件家具（要花 2 秒，明顯推動搖桿或另外按方向鍵才會中斷） */
 const SEARCH=2;
 function reveal(o){
  S.seen.add(o.id);const got=S.loot[o.id];
@@ -528,8 +528,9 @@ function update(dt){
  if(asking)return;
  if(dlg){const l=dlg.lines[dlg.i];if(dlg.n<l.length){const p=dlg.n;dlg.n=Math.min(l.length,dlg.n+dt*36);$('talk').querySelector('p').textContent=l.slice(0,dlg.n|0);if((dlg.n|0)>(p|0)&&(dlg.n|0)%3===0)beep(FACE[dlg.who]?300+KEYS.indexOf(dlg.who)*35:440,.04,'square',.14)}return}
  let mx=(keys.has('r')?1:0)-(keys.has('l')?1:0)+joy.x,my=(keys.has('d')?1:0)-(keys.has('u')?1:0)+joy.y;const m=Math.hypot(mx,my);
- if(s.search){const q=s.search,p=q.t;if(m>.15)s.search=null;else{q.t+=dt;if((p*5|0)!==(q.t*5|0))hiss(1800+Math.random()*1400,.09,.7)}}
- if(m>.15){if(m>1){mx/=m;my/=m}const v=s.speed*dt,nx=s.x+mx*v,stuck=block(s.x,s.y);
+ /* 按下調查時搖桿的位置當基準：手指沒放開或只是輕放都不算離開；放回中間後再推才算 */
+ if(s.search){const q=s.search,p=q.t;if(!q.from)q.from=[mx,my];if(m<.3)q.from=[0,0];if(m>.5&&Math.hypot(mx-q.from[0],my-q.from[1])>.5){s.search=null;toast('翻找中斷了')}else{q.t+=dt;if((p*5|0)!==(q.t*5|0))hiss(1800+Math.random()*1400,.09,.7)}}
+ if(m>.15&&!s.search){if(m>1){mx/=m;my/=m}const v=s.speed*dt,nx=s.x+mx*v,stuck=block(s.x,s.y);
   /* 被轉角擋住時，自動往旁邊滑進開口 */
   let ny=s.y;const slide=axis=>{for(let o=1;o<=10;o++)for(const q of[o,-o])if(axis==='x'?!block(nx,s.y+q)&&!block(s.x,s.y+Math.sign(q)):!block(s.x+q,ny)&&!block(s.x+Math.sign(q),s.y)){const z=Math.sign(q)*Math.min(o,v);if(axis==='x'){if(!block(s.x,s.y+z))s.y+=z}else if(!block(s.x+z,s.y))s.x+=z;return}};
   if(!block(nx,s.y)||stuck)s.x=nx;else if(Math.abs(my)<.35)slide('x');ny=s.y+my*v;if(!block(s.x,ny)||stuck)s.y=ny;else if(Math.abs(mx)<.35)slide('y');
