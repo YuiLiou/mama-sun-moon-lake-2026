@@ -188,7 +188,7 @@ const CAST={
  gage:{n:'嘎哥',at:[12,14],perk:'專案小組早就成立了，多 10 秒',tip:'以上是第一點。接下來是第二點……'},
  alu:{n:'阿嚕',at:[36,21],perk:'開場 12 秒看得到線索發光',tip:'屋裡還有幾個地方特別礙眼，我標給你看。'},
  zirou:{n:'紫柔',at:[31,6],perk:'手電筒更亮，照得更廣',tip:'手電筒要這樣打光，才看得清楚。'},
- ange:{n:'安哥',at:[4,5],perk:'吃飽了，跑得更快',tip:'你幫我找到宵夜，我就教你怎麼跑得快。'},
+ ange:{n:'安哥',at:[4,5],perk:'跑得快，找到宵夜泡麵會跑得更快',tip:'你幫我找到宵夜，我就教你怎麼跑得快。'},
  huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',tip:'來，先吃一口再說。（你吃了一口，精神百倍。）'},
  lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',tip:'總之，我說別動就別動！（連時鐘都不敢動了。）'},
  guagua:{n:'呱呱',at:[6,23],perk:'得了 A 型流感走得慢，烏雲還全程跟著（困難）',tip:'哇啊！（滑倒）……我剛剛說到哪了？'},
@@ -233,7 +233,7 @@ const CHAT={
   own:['被抓到了。宵夜分你一半，幫我保密。','我以為那是宵夜，藏到一半才發現不能吃。','做壞事很耗體力，有沒有人要加點？']},
  huajiang:{open:['我們家的手工花生醬純天然又濃郁，要不要先來一口？','停電特賣！手工花生醬買二送一，只到復電為止。','別緊張，先吃口花生醬壓壓驚，第一口免費。'],
   more:['再吃就要收錢囉。','無添加、無防腐劑、無不在場證明。','罐子被舔得那麼乾淨，這是對產品最高的肯定。','集滿三罐，可以折抵一次嫌疑。','藝人是副業，花生才是事業。','我們家花生醬配什麼都好吃，就是不要配案發現場。'],
-  to:{ange:'安哥，試吃是一人一口，不是一人一罐。',afu:'阿甫，無人機能不能外送花生醬？運費好談。',kucha:'茶哥，我的舊照片麻煩修一下。不是修圖，是修掉。'},
+  to:{ange:'安哥，試吃是一人一口，不是一人一罐。',afu:'阿甫，無人機能不能外送花生醬？運費好談。',kucha:'茶哥，我的舊照片可以修嗎？我是說，修到看不見。'},
   plea:['罐子是我們家的，但不是我舔的！','我沒有動機，但我有第二件半價。','你這樣指我，很影響商譽喔。'],
   own:['我只是想順便推銷花生醬。','好啦，線索摸起來黏黏的，都是我碰過的。','被抓到了，封口費可以用花生醬付嗎？']},
  lulu:{open:['大家冷靜！都別動！誰在亂動東西？！','我數到三，誰都不准動。一、二……你動了。','停電之前，我就站在這裡了。你沒發現吧？'],
@@ -473,7 +473,7 @@ function perk(k,self){
  if(k==='gage'){if(self){s.t+=10;toast('時間多 10 秒')}else{s.t=Math.max(1,s.t-5);s.used+=5;toast('開會花掉 5 秒');beep(196,.35,'sawtooth',.25)}}
  if(k==='alu'){s.glow=12;toast('線索發光 12 秒')}
  if(k==='zirou'){s.range=165;s.wide=1.05;s.halo=58;toast('手電筒變得更亮、更廣')} /* 手機畫面窄，只加長看不出來 */
- if(k==='ange'&&(self||s.snack)&&!s.fed){s.fed=true;s.speed+=22;toast('跑得更快了')}
+ if(k==='ange'&&(self||s.snack)&&!s.fed){s.fed=true;s.speed+=22;toast(self?'跑得比別人快':'跑得更快了')}
  if(k==='huajiang'){s.t+=10;toast('時間多 10 秒')}
  if(k==='lulu'){s.hold=8;if(self)s.speed=115;toast(self?'全場最快，時間定格 8 秒':'時間定格 8 秒')}
  if(k==='guagua'){s.cloud=self?1e9:10;if(self)s.speed=56;toast(self?'A 型流感發作，走路變慢':'衰運烏雲跟上你了')}
@@ -525,7 +525,9 @@ function interact(){
 const SEARCH=2;
 function reveal(o){
  S.seen.add(o.id);const got=S.loot[o.id];
- if(got==='snack'){delete S.loot[o.id];S.snack=true;tune([523,784]);return talk(o.n,S.fed?['找到一碗宵夜，可惜已經吃飽了。']:['找到一碗宵夜！有人應該很需要它。'],null,'snack')}
+ if(got==='snack'){delete S.loot[o.id];S.snack=true;tune([523,784]);const mine=me==='ange';
+  /* 安哥自己找到就直接吃掉；112 仍比 LuLu 的 115 慢，保留「全場最快」 */
+  return talk(o.n,mine?['找到一碗宵夜泡麵！','吃飯比攪拌重要！呼嚕呼嚕……吃飽了，跑起來！']:['找到一碗宵夜泡麵！有人應該很需要它。'],mine?()=>{S.speed=112;toast('吃飽了，跑得更快了')}:null,'snack')}
  if(got){delete S.loot[o.id];S.clues.push(got);hud();news();tune([659,784,988]);
   return talk('找到'+CLUES[got].n,CLUES[got].t(LOOK[S.bad][CLUES[got].f]),()=>toast(S.clues.length===4?'線索找齊了，去走廊的配電箱復電吧':`找到線索 ${S.clues.length}/4`),got)}
  talk(o.n,[o.t||'指示燈還在閃，紀錄已經抄下來了。']);
