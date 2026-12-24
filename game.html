@@ -496,7 +496,7 @@ function reveal(o){
  talk(o.n,[o.t||'指示燈還在閃，紀錄已經抄下來了。']);
 }
 let asking=null;
-function ask(m,fn){asking=fn;$('askText').textContent=m;$('ask').hidden=false;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('yes').focus()}
+function ask(m,fn){asking=fn;$('askText').textContent=m;$('ask').hidden=false;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('no').focus()} /* 預設「再找一下」，連按空白鍵才不會誤觸復電 */
 function answer(ok){const fn=asking;asking=null;$('ask').hidden=true;touchUI();if(ok&&fn)fn()}
 $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);
 function finish(){if(S.ending)return;S.search=null;S.ending=.001;S.left=Math.max(0,S.t);dlg=null;$('talk').hidden=true;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();tune([392,523,659,784],.12)}
@@ -504,7 +504,7 @@ function finish(){if(S.ending)return;S.search=null;S.ending=.001;S.left=Math.max
 /* ───────── 操作 ───────── */
 const keys=new Set(),MAP={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 let touch=matchMedia('(pointer: coarse)').matches,joy={x:0,y:0,id:null,bx:0,by:0};
-addEventListener('keydown',e=>{if(mode!=='play')return;if(asking){if(e.code==='Escape')answer(false);return}if(MAP[e.code]){keys.add(MAP[e.code]);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')&&e.target!==$('exit')){e.preventDefault();if(!e.repeat)interact()}});
+addEventListener('keydown',e=>{if(mode!=='play')return;if(asking){const d=MAP[e.code];if(e.code==='Escape')answer(false);else if(d==='l'||d==='r'){e.preventDefault();if(!e.repeat)$(d==='l'?'yes':'no').focus()}return}if(MAP[e.code]){keys.add(MAP[e.code]);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')&&e.target!==$('exit')){e.preventDefault();if(!e.repeat)interact()}});
 addEventListener('keyup',e=>keys.delete(MAP[e.code]));addEventListener('blur',()=>{keys.clear();stickOff()});
 function touchUI(){if(mode!=='play'||S.ending||asking)return;$('act').hidden=false;$('stick').hidden=!touch;if(touch&&joy.id===null)stickHome()}
 function stickHome(){const s=$('stick');s.classList.add('idle');s.style.left='calc(88px + env(safe-area-inset-left))';s.style.top=innerHeight-90+'px';s.firstElementChild.style.transform=''}
