@@ -268,10 +268,27 @@ DRAW.plant2=DRAW.plant1;DRAW.bed2=DRAW.bed1;
 FURN.forEach(f=>{const w=f.w*T,h=f.d*T+f.e,[c,g]=mk(w,h);DRAW[f.id](rect(g),w,h);f.img=c;f.h=h});
 
 /* ───────── 音效 ───────── */
-let AC,sound=true;
-const beep=(f,d=.08,type='square',v=.05,when=0)=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)};
-const tune=(a,gap=.09)=>a.forEach((f,i)=>beep(f,.14,'square',.05,i*gap));
-$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'聲音開':'聲音關'};
+let AC,OUT,NOISE,sound=true;try{sound=localStorage.getItem('blackout-sound')!=='off'}catch{}
+/* v 是音量（0～1）；所有聲音先進壓縮器，疊在一起也不會破音 */
+function audioOn(){try{
+ if(navigator.audioSession)navigator.audioSession.type='playback'; /* iPhone 靜音模式下也能出聲 */
+ if(!AC){AC=new(window.AudioContext||window.webkitAudioContext);wire(AC)}
+ if(AC.state!=='running')AC.resume()}catch{}}
+function wire(ac){OUT=ac.createGain();OUT.gain.value=sound?1:0;const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=6;OUT.connect(c).connect(ac.destination);
+ NOISE=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const env=(g,v,t,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+const beep=(f,d=.08,type='square',v=.25,when=0,at=0)=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=at||AC.currentTime+when;o.type=type;o.frequency.value=f;env(g,v,t,d);o.connect(g).connect(OUT);o.start(t);o.stop(t+d)};
+const hiss=(f,d,v,q=1,type='bandpass')=>{if(!sound||!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=NOISE;b.type=type;b.frequency.value=f;b.Q.value=q;env(g,v,t,d);s.connect(b).connect(g).connect(OUT);s.start(t,Math.random()*.5);s.stop(t+d)};
+const tune=(a,gap=.09)=>a.forEach((f,i)=>beep(f,.18,'square',.25,i*gap));
+/* 背景音樂：躡手躡腳的撥弦，最後 30 秒加快，時間定格時停下 */
+const BGM=[220,0,330,262,0,330,440,0, 175,0,262,220,0,262,349,0, 147,0,220,175,0,220,294,0, 165,0,247,208,0,247,330,311];let bgmAt=0,bgmI=0;
+function music(){if(!sound||!AC||AC.state!=='running')return;const now=AC.currentTime;if(S.hold>0||bgmAt<now-.3)bgmAt=now+.05;if(S.hold>0)return;
+ while(bgmAt<now+.15){const f=BGM[bgmI%BGM.length],v=dlg?.1:.2;if(f){beep(f,.3,'triangle',v,0,bgmAt);beep(f*2,.09,'square',v*.2,0,bgmAt)}bgmI++;bgmAt+=S.t<=30?.17:.25}}
+const sndUI=()=>$('snd').textContent=sound?'聲音開':'聲音關';
+$('snd').onclick=()=>{sound=!sound;sndUI();try{localStorage.setItem('blackout-sound',sound?'on':'off')}catch{}audioOn();if(OUT)OUT.gain.value=sound?1:0;if(sound)beep(660,.12)};sndUI();
+/* 切走再回來時，手機會暫停音訊，下一次觸碰就恢復 */
+for(const e of['pointerdown','touchend','keydown'])addEventListener(e,()=>{if(AC&&AC.state!=='running')audioOn()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():audioOn()});
 
 /* ───────── 狀態 ───────── */
 const IMG={},FACE={};
@@ -290,7 +307,7 @@ function perk(k,self){
  const s=S;
  if(k==='kucha'){s.flash=5;toast('全屋照亮 5 秒')}
  if(k==='mama'){s.guide=12;toast('跟著金色箭頭走')}
- if(k==='gage'){if(self){s.t+=10;toast('時間多 10 秒')}else{s.t=Math.max(1,s.t-5);toast('開會花掉 5 秒');beep(140,.3,'sawtooth')}}
+ if(k==='gage'){if(self){s.t+=10;toast('時間多 10 秒')}else{s.t=Math.max(1,s.t-5);toast('開會花掉 5 秒');beep(196,.35,'sawtooth',.25)}}
  if(k==='alu'){s.glow=12;toast('線索發光 12 秒')}
  if(k==='zirou'){s.range=150;toast('手電筒照得更遠了')}
  if(k==='ange'&&(self||s.snack)&&!s.fed){s.fed=true;s.speed=100;toast('跑得更快了')}
@@ -361,20 +378,20 @@ addEventListener('resize',resize);
 const wallAt=(x,y)=>{const a=x/T|0,b=y/T|0;return x<0||y<0||a>=MW||b>=MH||!floor[at(a,b)]};
 const block=(x,y)=>{for(const[a,b]of[[-5,-6],[4,-6],[-5,0],[4,0]]){const i=(x+a)/T|0,j=(y+b)/T|0;if(solid[at(i,j)])return true}return S.npc.some(n=>Math.abs(n.x-x)<11&&Math.abs(n.y-y)<8)};
 function update(dt){
- const s=S;s.clock+=dt;
+ const s=S;s.clock+=dt;if(!s.ending)music();
  if(s.ending){s.ending+=dt;s.lit=Math.min(1,s.ending/.8);if(s.ending>2)accuse();return}
- if(dlg){const l=dlg.lines[dlg.i];if(dlg.n<l.length){const p=dlg.n;dlg.n=Math.min(l.length,dlg.n+dt*36);$('talk').querySelector('p').textContent=l.slice(0,dlg.n|0);if((dlg.n|0)>(p|0)&&(dlg.n|0)%3===0)beep(FACE[dlg.who]?300+KEYS.indexOf(dlg.who)*35:440,.03,'square',.02)}return}
+ if(dlg){const l=dlg.lines[dlg.i];if(dlg.n<l.length){const p=dlg.n;dlg.n=Math.min(l.length,dlg.n+dt*36);$('talk').querySelector('p').textContent=l.slice(0,dlg.n|0);if((dlg.n|0)>(p|0)&&(dlg.n|0)%3===0)beep(FACE[dlg.who]?300+KEYS.indexOf(dlg.who)*35:440,.04,'square',.14)}return}
  let mx=(keys.has('r')?1:0)-(keys.has('l')?1:0)+joy.x,my=(keys.has('d')?1:0)-(keys.has('u')?1:0)+joy.y;const m=Math.hypot(mx,my);
- if(s.search){const q=s.search,p=q.t;if(m>.15)s.search=null;else{q.t+=dt;if((p*5|0)!==(q.t*5|0))beep(120+Math.random()*60,.04,'triangle',.05)}}
+ if(s.search){const q=s.search,p=q.t;if(m>.15)s.search=null;else{q.t+=dt;if((p*5|0)!==(q.t*5|0))hiss(1800+Math.random()*1400,.09,.7)}}
  if(m>.15){if(m>1){mx/=m;my/=m}const v=s.speed*dt,nx=s.x+mx*v,stuck=block(s.x,s.y);
   /* 被轉角擋住時，自動往旁邊滑進開口 */
   let ny=s.y;const slide=axis=>{for(let o=1;o<=10;o++)for(const q of[o,-o])if(axis==='x'?!block(nx,s.y+q)&&!block(s.x,s.y+Math.sign(q)):!block(s.x+q,ny)&&!block(s.x+Math.sign(q),s.y)){const z=Math.sign(q)*Math.min(o,v);if(axis==='x'){if(!block(s.x,s.y+z))s.y+=z}else if(!block(s.x+z,s.y))s.x+=z;return}};
   if(!block(nx,s.y)||stuck)s.x=nx;else if(Math.abs(my)<.35)slide('x');ny=s.y+my*v;if(!block(s.x,ny)||stuck)s.y=ny;else if(Math.abs(mx)<.35)slide('y');
   s.dir=Math.abs(mx)>=Math.abs(my)?(mx<0?1:2):(my<0?3:0);let d=Math.atan2(my,mx)-s.ang;d=Math.atan2(Math.sin(d),Math.cos(d));s.ang+=d*Math.min(1,dt*14);
-  const w=s.walk;s.walk+=dt*8*(s.speed/78);if((w|0)!==(s.walk|0)&&(s.walk|0)%2)beep(90,.03,'triangle',.05)}else s.walk=0;
+  const w=s.walk;s.walk+=dt*8*(s.speed/78);if((w|0)!==(s.walk|0)&&(s.walk|0)%2)hiss(700,.05,.6)}else s.walk=0;
  for(const k of['flash','guide','glow','cloud'])s[k]=Math.max(0,s[k]-dt);
  if(s.hold>0)s.hold=Math.max(0,s.hold-dt);else s.t-=dt;
- const c=Math.ceil(s.t);if(c!==s.tick){s.tick=c;const e=$('time');e.textContent=`${c/60|0}:${String(Math.max(0,c)%60).padStart(2,'0')}`;e.classList.toggle('low',c<=30);if(c<=10&&c>0)beep(880,.05)}
+ const c=Math.ceil(s.t);if(c!==s.tick){s.tick=c;const e=$('time');e.textContent=`${c/60|0}:${String(Math.max(0,c)%60).padStart(2,'0')}`;e.classList.toggle('low',c<=30);if(c<=10&&c>0)beep(880,.07)}
  $('time').classList.toggle('hold',s.hold>0);
  if(s.t<=0){toast('復電了！');return finish()}
  s.lit+=((s.flash>.4?1:0)-s.lit)*Math.min(1,dt*(s.flash>.4?14:4));
@@ -437,7 +454,7 @@ function pick(k){me=k;document.querySelectorAll('#pick button').forEach(b=>b.set
 faces($('pick'),pick);faces($('who'),k=>report(k));
 CK.forEach(k=>{const i=document.createElement('i');i.append(icon(k));$('slots').append(i)});
 $('start').onclick=begin;$('again').onclick=()=>show('title');$('back').onclick=()=>show('title');$('seeParty').onclick=$('party2').onclick=()=>show('party');
-function begin(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext);AC.resume()}catch{}document.activeElement&&document.activeElement.blur();resize();dlg=near=null;newGame();show('play');touchUI();tune([330,262,196],.12)}
+function begin(){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;newGame();show('play');touchUI();tune([330,262,196],.12)}
 function accuse(){const n=S.clues.length;$('found').textContent=n===4?'四個線索都找到了，憑直覺選一個人。':`你找到 ${n} 個線索，還是得選一個人。`;show('accuse')}
 function rank(){const c=S.clues.length,m=S.met.size-1;return c===4?(m===10?'明潭名偵探':'專案小組組長'):m>=8?'社交型偵探':c>=2?'見習偵探':'迷路的旅客'}
 
@@ -473,7 +490,7 @@ $('share').onclick=async()=>{const m=shareMsg(),b=$('share');
 const fw=$('fw').getContext('2d');fw.imageSmoothingEnabled=false;let sparks=[],nextFw=0,ft=0;
 function party(dt){const g=fw,r=rect(g),W=360;ft+=dt;r(0,0,W,220,'#0a1226');for(let i=0;i<50;i++)r(i*73%W,i*37%80,1,1,i%3?'#51607c':'#c8d2e4');
  for(let x=0;x<W;x+=2){const h=22+Math.sin(x*.021)*12+Math.sin(x*.05+1)*5|0;r(x,116-h,2,h,'#17243c')}r(0,116,W,60,'#132a48');for(let i=0;i<26;i++)r((i*61+Math.sin(ft+i)*4)%W,119+i*7%48,8,1,'#2a4d78');for(let i=0;i<18;i++)r(i*21+4,114,2,2,i%2?'#f0c96d':'#ff9a63');
- nextFw-=dt;if(nextFw<0){nextFw=REDUCED?2:.7;const x=30+Math.random()*300,y=22+Math.random()*48,c=rnd(['#f0c96d','#ff7d77','#8fd0ff','#c3a1ff','#93d67f','#ffb7d5']);for(let i=0;i<44;i++){const a=i/44*6.283,v=i%2?34:20;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1.7,c})}beep(110,.25,'triangle',.05)}
+ nextFw-=dt;if(nextFw<0){nextFw=REDUCED?2:.7;const x=30+Math.random()*300,y=22+Math.random()*48,c=rnd(['#f0c96d','#ff7d77','#8fd0ff','#c3a1ff','#93d67f','#ffb7d5']);for(let i=0;i<44;i++){const a=i/44*6.283,v=i%2?34:20;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1.7,c})}hiss(900,.9,.8,.5,'lowpass')}
  sparks=sparks.filter(p=>(p.l-=dt)>0);for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt;p.vy=p.vy*(1-dt)+9*dt;g.globalAlpha=Math.min(1,p.l);r(p.x|0,p.y|0,2,2,p.c);g.globalAlpha=p.l*.25;r(p.x|0,232-p.y*.8|0,2,1,p.c)}g.globalAlpha=1;
  r(0,176,W,44,'#74614d');for(let x=0;x<W;x+=12)r(x,176,1,44,'#584838');r(0,174,W,2,'#8f7a60');
  KEYS.forEach((k,i)=>{const back=i%2,x=30+i*30,y=back?192:210;person(g,k,x,y-((ft*2+i*.4)%4<.25?3:0),0,0)})}
