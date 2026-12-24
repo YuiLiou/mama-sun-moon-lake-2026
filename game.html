@@ -158,7 +158,7 @@ const CAST={
  huajiang:{n:'花醬',at:[10,7],perk:'先吃了一口花生醬，多 10 秒',say:['我們家的手工花生醬純天然又濃郁，要不要先來一口？','（你吃了一口，精神百倍。）'],again:'再吃就要收錢囉。',plea:'罐子是我們家的，但不是我舔的！'},
  lulu:{n:'LuLu',at:[17,9],perk:'走路全場最快，開場時間定格 8 秒',say:['大家冷靜！都別動！誰在亂動東西？！','（連時鐘都不敢動了。）'],again:'我盯著呢，你繼續查。',plea:'都別動！……咦，是在說我？'},
  guagua:{n:'呱呱',at:[6,23],perk:'衰運烏雲全程跟著你（困難）',say:['我看到了！剛剛有人拿著東西，跑進那個……','哇啊！（滑倒）……我剛剛說到哪了？'],again:'我還是先躺著，比較安全。',plea:'我就知道今天會很衰……'},
- jincheng:{n:'晉丞',at:[25,4],perk:'沒有特殊能力，東部人都這樣啦！',say:['不是我！真的不是我！','我會站在這裡，是因為……我們東部人都這樣啦！'],again:'你還在懷疑我對不對？',plea:'又是我？！我們東部人都這樣啦！'},
+ jincheng:{n:'晉丞',at:[25,4],perk:'沒有特殊能力，但有專屬的動漫風主題曲',say:['不是我！真的不是我！','我會站在這裡，是因為……我們東部人都這樣啦！'],again:'你還在懷疑我對不對？',plea:'又是我？！我們東部人都這樣啦！'},
  afu:{n:'阿甫',at:[24,21],perk:'開場就有無人機平面圖',say:['這台 iPhone 18 Pro 2TB 土豪銀，頂規就是順手！','無人機升空，平面圖傳給你了。'],again:'平面圖上的金點，就是還沒聊過的人。',plea:'我的通聯紀錄有 2TB，你慢慢查。'}
 };
 const KEYS=Object.keys(CAST);
@@ -305,12 +305,27 @@ function wire(ac){OUT=ac.createGain();OUT.gain.value=sound?1:0;const c=ac.create
  NOISE=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
 const env=(g,v,t,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
 const beep=(f,d=.08,type='square',v=.25,when=0,at=0)=>{if(!sound||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t=at||AC.currentTime+when;o.type=type;o.frequency.value=f;env(g,v,t,d);o.connect(g).connect(OUT);o.start(t);o.stop(t+d)};
-const hiss=(f,d,v,q=1,type='bandpass')=>{if(!sound||!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime;s.buffer=NOISE;b.type=type;b.frequency.value=f;b.Q.value=q;env(g,v,t,d);s.connect(b).connect(g).connect(OUT);s.start(t,Math.random()*.5);s.stop(t+d)};
+const hiss=(f,d,v,q=1,type='bandpass',at=0)=>{if(!sound||!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),t=at||AC.currentTime;s.buffer=NOISE;b.type=type;b.frequency.value=f;b.Q.value=q;env(g,v,t,d);s.connect(b).connect(g).connect(OUT);s.start(t,Math.random()*.5);s.stop(t+d)};
 const tune=(a,gap=.09)=>a.forEach((f,i)=>beep(f,.18,'square',.25,i*gap));
 /* 背景音樂：躡手躡腳的撥弦，最後 30 秒加快，時間定格時停下 */
 const BGM=[220,0,330,262,0,330,440,0, 175,0,262,220,0,262,349,0, 147,0,220,175,0,220,294,0, 165,0,247,208,0,247,330,311];let bgmAt=0,bgmI=0;
+/* 晉丞專屬：原創的動漫片頭曲風，前 8 小節主歌、後 8 小節副歌。每格半拍，- 延長、. 休止 */
+const SONG={lead:`A4 . C5 . E5 - D5 C5|C5 - A4 . F4 . A4 C5|G4 - - . E4 G4 C5 D5|D5 - B4 - G4 . A4 B4|C5 . C5 B4 A4 - E4 .|F4 A4 C5 - D5 C5 A4 .|B4 - D5 - G5 - F5 E5|E5 - - - G#4 B4 D5 E5
+|A5 - - G5 F5 - E5 F5|G5 - D5 - B4 . D5 G5|E5 - G5 - B5 - G5 E5|A5 - - - . E5 A5 B5|C6 - B5 A5 - F5 A5 -|B5 - A5 G5 - D5 G5 -|A5 - - E5 C5 . E5 G5|G#5 - B5 - E5 - D5 B4`.split(/[\s|]+/),
+ chord:['A2 C4 E4','F2 A3 C4','C3 C4 E4','G2 B3 D4','A2 C4 E4','F2 A3 C4','G2 B3 D4','E2 B3 G#4','F2 A3 C4','G2 B3 D4','E2 B3 E4','A2 C4 E4','F2 A3 C4','G2 B3 D4','A2 C4 E4','E2 B3 G#4'].map(c=>c.split(' '))};
+const hz=n=>440*2**(('C C#D D#E F F#G G#A A#B '.indexOf(n.slice(0,-1).padEnd(2))/2-9)/12+(+n.slice(-1)-4));
+function anime(i,at,step,v){
+ i%=SONG.lead.length;const b=i>>3,q=i%8,hot=b>7,[root,a,c]=SONG.chord[b],n=SONG.lead[i];
+ if(n!=='.'&&n!=='-'){let k=1;while(SONG.lead[i+k]==='-')k++;const d=step*k+.06;beep(hz(n),d,'square',v*.5,0,at);beep(hz(n)*1.006,d,'sawtooth',v*.3,0,at)}
+ beep(hz(root)*(q%2?2:1),step*.95,'triangle',v*.9,0,at);
+ if(hot?q%2:q===3||q===6)for(const x of[a,c])beep(hz(x),step*.8,'sawtooth',v*.16,0,at);
+ if(q===0||q===5||hot&&q===3){beep(120,.12,'sine',v*1.1,0,at);beep(60,.16,'sine',v,0,at)}
+ if(q===2||q===6)hiss(1900,.13,v*1.1,.7,'bandpass',at);
+ if(b%8===7&&q>3)hiss(1500,.07,v*(.4+q*.08),.8,'bandpass',at);
+ hiss(7500,q%2?.03:.05,v*.35,.8,'highpass',at)}
 function music(){if(!sound||!AC||AC.state!=='running')return;const now=AC.currentTime;if(S.hold>0||bgmAt<now-.3)bgmAt=now+.05;if(S.hold>0)return;
- while(bgmAt<now+.15){const f=BGM[bgmI%BGM.length],v=dlg?.1:.2;if(f){beep(f,.3,'triangle',v,0,bgmAt);beep(f*2,.09,'square',v*.2,0,bgmAt)}bgmI++;bgmAt+=S.t<=30?.17:.25}}
+ while(bgmAt<now+.15){if(me==='jincheng'){const h=S.t<=30?.16:.1875;anime(bgmI++,bgmAt,h,dlg?.07:.14);bgmAt+=h;continue}
+  const f=BGM[bgmI%BGM.length],v=dlg?.1:.2;if(f){beep(f,.3,'triangle',v,0,bgmAt);beep(f*2,.09,'square',v*.2,0,bgmAt)}bgmI++;bgmAt+=S.t<=30?.17:.25}}
 const sndUI=()=>$('snd').textContent=sound?'聲音開':'聲音關';
 $('snd').onclick=()=>{sound=!sound;sndUI();try{localStorage.setItem('blackout-sound',sound?'on':'off')}catch{}audioOn();if(OUT)OUT.gain.value=sound?1:0;if(sound)beep(660,.12)};sndUI();
 /* 切走再回來時，手機會暫停音訊，下一次觸碰就恢復 */
@@ -506,7 +521,7 @@ function pick(k){me=mine=k;document.querySelectorAll('#pick button').forEach(b=>
 faces($('pick'),pick);faces($('who'),aimAt);
 CK.forEach(k=>{const i=document.createElement('i');i.append(icon(k));$('slots').append(i)});
 $('start').onclick=()=>begin();$('again').onclick=()=>show('title');$('back').onclick=()=>show('title');$('seeParty').onclick=$('party2').onclick=()=>show('party');
-function begin(day){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;asking=null;$('ask').hidden=true;newGame(day);show('play');touchUI();tune([330,262,196],.12)}
+function begin(day){audioOn();document.activeElement&&document.activeElement.blur();resize();dlg=near=null;asking=null;$('ask').hidden=true;bgmI=0;newGame(day);show('play');touchUI();tune([330,262,196],.12)}
 function accuse(){const n=S.clues.length;$('found').textContent=n?`你找到 ${n} 個線索，藏線索的人是：`:'一個線索都沒有，只能憑直覺了。';
  const f=$('facts');f.textContent='';for(const c of CK){const e=document.createElement('span'),i=CLUES[c].f,on=S.clues.includes(c);e.textContent=on?FACT[i](LOOK[S.bad][i]):['頭髮','眼鏡','頭上','衣服'][i]+'不明';e.className=on?'':'no';f.append(e)}
  document.querySelectorAll('#who button').forEach(b=>b.hidden=b.dataset.k===me);aimAt(null);show('accuse')}
