@@ -76,7 +76,7 @@ h2{margin:0 0 4px;font-size:1.6rem;line-height:1.3}
 .go:disabled{opacity:.45;cursor:default}
 .alt{min-height:48px;padding:0 18px;border:2px solid var(--line);background:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
-.keys{color:var(--mute);font-size:.95rem;margin:14px 0 0}
+.keys{color:var(--mute);text-wrap:balance;font-size:.95rem;margin:14px 0 0}
 a{color:var(--gold)}
 #paper img,#paper canvas{width:min(100%,440px);display:block;margin:0 auto;-webkit-touch-callout:default}
 #copyBox{width:min(100%,440px);padding:10px;border:2px solid var(--gold);background:var(--panel);color:var(--ink);font:inherit;resize:none;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -103,11 +103,12 @@ a{color:var(--gold)}
   <p class="lead">18:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
   <ol class="how"><li>拿手電筒翻家具，找線索</li><li>每個線索會透露這個人的一項外型</li><li>到走廊的配電箱復電，指認是誰</li></ol>
   <button class="daily" id="daily" type="button" disabled><img class="px" id="dFace" alt=""><span><b id="dName"></b><span id="dInfo"></span></span><strong id="dGo">載入中</strong></button>
-  <h2>自由搜查</h2>
-  <p class="keys" style="margin:0 0 12px">選一個角色，每局藏線索的人都不同</p>
+  <h2>換角色</h2>
+  <p class="keys" style="margin:0 0 12px">每個人的能力不同，今日案件也能用</p>
   <div class="cast" id="pick"></div>
   <p id="perk"></p>
   <button class="go" id="start" type="button" disabled>載入中</button>
+  <p class="keys" style="margin-top:8px">想多玩幾局？這裡每局都換人藏線索</p>
   <p class="keys" id="keys"></p>
   <p class="keys" id="seen"></p>
   <p class="keys">藏線索的人是遊戲隨機選的，和黃金底片的真兇無關。</p>
@@ -321,13 +322,12 @@ const IMG={},FACE={};
 let S=null,me='mama',mode='title',dlg=null,near=null;
 const save={get(){try{return JSON.parse(localStorage.getItem('blackout')||'[]').filter(k=>CAST[k])}catch{return[]}},add(k){try{localStorage.setItem('blackout',JSON.stringify([...new Set([...save.get(),k])]))}catch{}}};
 
-/* 每日一案：同一天、同一題。以台灣時間換日，偵探每天輪流 */
-const DUTY=['jincheng','gage','zirou','ange','huajiang','alu','kucha','mama','lulu','afu','guagua'];
-/* 每日藏線索的人：11 天內不重複，也不會和當天的偵探同一人 */
+/* 每日一案：同一天、同一題。以台灣時間換日，角色自選 */
+/* 每日藏線索的人：11 天內不重複。玩家剛好選到這個人時，改由另一人頂替，線索位置不變 */
 const WANTED=['ange','lulu','kucha','afu','gage','guagua','zirou','jincheng','huajiang','mama','alu'];
 const dayNo=()=>Math.floor((Date.now()+8*36e5)/864e5),DAY0=20811; /* 2026-12-24 */
 const dayText=n=>{const d=new Date(n*864e5);return d.getUTCMonth()+1+'/'+d.getUTCDate()};
-const turn=(a,n)=>a[((n-DAY0)%a.length+a.length)%a.length],duty=n=>turn(DUTY,n);
+const turn=(a,n)=>a[((n-DAY0)%a.length+a.length)%a.length],culprit=(n,who)=>{const k=turn(WANTED,n);return k===who?turn(WANTED,n+5):k};
 const seeded=s=>()=>{s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
 const log={get(n){try{const v=JSON.parse(localStorage.getItem('blackout-daily'));if(v&&v.n===n)return v}catch{}return{n,tries:0,best:0}},set(v){try{localStorage.setItem('blackout-daily',JSON.stringify(v))}catch{}}};
 /* 依目前線索還剩哪些嫌疑人 */
@@ -336,7 +336,7 @@ const ready=()=>S.clues.length===4||suspects().length===1;
 
 function newGame(day){
  const rand=day?seeded(day*7919):Math.random,one=a=>a[rand()*a.length|0];
- const loot={},bad=day?turn(WANTED,day):one(KEYS.filter(k=>k!==me));for(const k of CK)loot[one(CLUES[k].in)]=k;loot[one(['fridge','luggage','stove'])]='snack';
+ const loot={},bad=day?culprit(day,me):one(KEYS.filter(k=>k!==me));for(const k of CK)loot[one(CLUES[k].in)]=k;loot[one(['fridge','luggage','stove'])]='snack';
  S={day,bad,used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},loot,seen:new Set(),snack:false,fed:false,
   flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
@@ -494,15 +494,15 @@ function render(){
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(mode==='play'){update(dt);if(mode==='play')render()}else if(mode==='party')party(dt);requestAnimationFrame(loop)}
 
 /* ───────── 畫面切換 ───────── */
-function show(m){mode=m;for(const id of['title','accuse','report','party'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m!=='play'){$('act').hidden=$('stick').hidden=$('talk').hidden=true;$('toast').classList.remove('on')}const e=$(m);if(e)e.scrollTop=0;if(m==='title'){pick(mine);daily();const n=save.get().length;$('seeParty').hidden=n<KEYS.length;$('seen').textContent=n<KEYS.length?`遇過 ${n}/${KEYS.length} 人，全部遇過就能看煙火大合照`:''}}
+function show(m){mode=m;for(const id of['title','accuse','report','party'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m!=='play'){$('act').hidden=$('stick').hidden=$('talk').hidden=true;$('toast').classList.remove('on')}const e=$(m);if(e)e.scrollTop=0;if(m==='title'){pick(mine);const n=save.get().length;$('seeParty').hidden=n<KEYS.length;$('seen').textContent=n<KEYS.length?`遇過 ${n}/${KEYS.length} 人，全部遇過就能看煙火大合照`:''}}
 const faces=(el,fn)=>KEYS.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;const i=new Image;i.src=`images/pixel/face/${k}.png`;i.alt='';i.className='px';b.append(i,CAST[k].n);b.onclick=()=>fn(k);el.append(b)});
 let mine='mama',aim=null;
-function daily(){const n=dayNo(),k=duty(n),v=log.get(n);$('dFace').src=`images/pixel/face/${k}.png`;$('dName').textContent=`今日案件 ${dayText(n)}`;
- $('dInfo').textContent=v.best?`已破案，最快 ${v.best} 秒`:v.tries?`還沒抓到，挑戰過 ${v.tries} 次`:`偵探是${CAST[k].n}，大家同一題`}
-$('daily').onclick=()=>{const n=dayNo(),v=log.get(n);v.tries++;log.set(v);me=duty(n);begin(n)};
+function daily(){const n=dayNo(),k=mine,v=log.get(n);$('dFace').src=`images/pixel/face/${k}.png`;$('dName').textContent=`今日案件 ${dayText(n)}`;
+ $('dInfo').textContent=v.best?`已破案，最快 ${v.best} 秒`:v.tries?`還沒抓到，挑戰過 ${v.tries} 次`:`用${CAST[k].n}挑戰，全員同一題`}
+$('daily').onclick=()=>{const n=dayNo(),v=log.get(n);v.tries++;log.set(v);me=mine;begin(n)};
 function aimAt(k){aim=k;document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('point').disabled=!k;$('point').textContent=k?'指認 '+CAST[k].n:'指認';$('look').textContent=k?LOOK[k].map((v,i)=>FACT[i](v)).join('、'):'點一個人，看清楚外型'}
 $('point').onclick=()=>aim&&report(aim);
-function pick(k){me=mine=k;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('perk').textContent=CAST[k].perk}
+function pick(k){me=mine=k;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('perk').textContent=CAST[k].perk;daily()}
 faces($('pick'),pick);faces($('who'),aimAt);
 CK.forEach(k=>{const i=document.createElement('i');i.append(icon(k));$('slots').append(i)});
 $('start').onclick=()=>begin();$('again').onclick=()=>show('title');$('back').onclick=()=>show('title');$('seeParty').onclick=$('party2').onclick=()=>show('party');
@@ -533,7 +533,7 @@ function report(k){
  txt(day?'指認對象保密，免得爆雷':'指認對象 '+CAST[k].n,208,668,24,'#7a5a3a');txt(ok?'抓對了！':'抓錯了……',208,738,56,ok?'#2f7a48':'#b3323e');
  r(40,796,W-80,2,'#b79f6c');txt('黃金底片的真相，12/31 19:00 現場揭曉',W/2,836,22,'#7a5a3a','center');
  reportFile=null;
- $('copyBox').hidden=true;const p=$('paper');p.textContent='';shareText=day?`《三分鐘停電》每日一案 ${dayText(day)}\n${ok?`找到是誰藏了線索！${sec} 秒，用了 ${s.clues.length} 個線索`:'沒找出是誰藏了線索，換你試試'}（第 ${tries} 次挑戰）`:`我在《三分鐘停電》${ok?`只花 ${sec} 秒就查出是${CAST[k].n}藏了線索`:`冤枉了${CAST[k].n}`}，獲得稱號「${rank(ok,k)}」！`;
+ $('copyBox').hidden=true;const p=$('paper');p.textContent='';shareText=day?`《三分鐘停電》每日一案 ${dayText(day)}｜偵探${CAST[me].n}\n${ok?`找到是誰藏了線索！${sec} 秒，用了 ${s.clues.length} 個線索`:'沒找出是誰藏了線索，換你試試'}（第 ${tries} 次挑戰）`:`我在《三分鐘停電》${ok?`只花 ${sec} 秒就查出是${CAST[k].n}藏了線索`:`冤枉了${CAST[k].n}`}，獲得稱號「${rank(ok,k)}」！`;
  let node=c;try{const i=new Image;i.src=c.toDataURL('image/png');node=i;reportFile=new File([Uint8Array.from(atob(i.src.split(',')[1]),q=>q.charCodeAt(0))],'detective-report.png',{type:'image/png'});$('saveTip').textContent=touch?'長按報告就能存成圖片。':'在報告上按右鍵就能存成圖片。'}catch{$('saveTip').textContent=''}
  node[node.tagName==='IMG'?'alt':'ariaLabel']=shareText;p.append(node);$('share').textContent='分享結果';$('party2').hidden=save.get().length<KEYS.length;show('report');tune(ok?[523,659,784,1047]:[330,311,294,262],ok?.09:.16)}
 /* 分享：系統分享（含報告圖）→ 複製文字 → 顯示文字讓人自己複製 */
@@ -557,7 +557,7 @@ function party(dt){const g=fw,r=rect(g),W=360;ft+=dt;r(0,0,W,220,'#0a1226');for(
 /* ───────── 載入 ───────── */
 $('keys').textContent=touch?'左邊拖曳移動，右邊按鈕調查':'方向鍵或 WASD 移動，空白鍵調查';
 Promise.all(KEYS.flatMap(k=>[[IMG,`images/pixel/${k}.png`],[FACE,`images/pixel/face/${k}.png`]].map(([o,u])=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=()=>no(u);i.src=u;o[k]=i}))))
- .then(()=>{$('start').disabled=$('daily').disabled=false;$('start').textContent='開始調查';$('dGo').textContent='開始'},()=>{$('start').textContent='圖片載入失敗，請重新整理'});
+ .then(()=>{$('start').disabled=$('daily').disabled=false;$('start').textContent='自由搜查';$('dGo').textContent='開始'},()=>{$('start').textContent='圖片載入失敗，請重新整理'});
 resize();show('title');requestAnimationFrame(loop);
 </script>
 </body>
