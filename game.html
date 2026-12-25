@@ -133,7 +133,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
 <div id="toast" role="status"></div>
 <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><p id="askText"></p><div class="row" style="margin:12px 0 0"><button class="go" id="yes" type="button">復電指認</button><button class="alt" id="no" type="button">再找一下</button></div></div>
 <div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" hidden><h2 id="memoTitle">筆記</h2><div class="facts"></div><div class="says"></div><p class="none"></p><p class="none" id="memoRule">只有藏線索的人會說謊：可能給假證詞，也可能裝作沒看到。</p><div class="row" style="margin:8px 0 0"><button class="go" id="memoClose" type="button">繼續調查</button></div></div>
-<div id="crew" role="dialog" aria-modal="true" aria-labelledby="crewTitle" hidden><h2 id="crewTitle">要載誰遊湖？</h2><p class="none">聊過的人才肯上船。</p><div class="cast" id="crewList"></div><div class="row" style="margin:8px 0 0"><button class="go" id="solo" type="button">自己划</button><button class="alt" id="noBoat" type="button">先不上船</button></div></div>
+<div id="crew" role="dialog" aria-modal="true" aria-labelledby="crewTitle" hidden><h2 id="crewTitle">要載誰遊湖？</h2><p class="none">聊過的人才肯上船。</p><div class="cast" id="crewList"></div><div class="row" style="margin:8px 0 0"><button class="go" id="solo" type="button">自己划</button><button class="alt" id="duel" type="button">跟 LuLu 賽船</button><button class="alt" id="noBoat" type="button">先不上船</button></div></div>
 <div id="bub" aria-live="polite" hidden><b></b><span></span></div>
 <div id="stick" class="idle" hidden><b></b></div>
 <button id="act" type="button" hidden>調查</button>
@@ -485,7 +485,7 @@ const suspects=()=>KEYS.filter(k=>k!==me&&!S.cleared.includes(k)&&S.clues.every(
 function hideMoney(loot){return new Set(['sofa',...mix(FURN.map(f=>f.id).filter(id=>id!=='sofa'&&movable(id)&&!loot[id])).slice(0,5)])}
 function newGame(){
  const loot={},bad=rnd(KEYS.filter(k=>k!==me));for(const k of CK)loot[rnd(CLUES[k].in)]=k;loot[rnd(['fridge','luggage','stove'])]='snack';
- S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],boat:null,sail:0,lake:rnd(LAKE.filter(k=>k!==me)),lakeDone:false,adrift:false,rode:new Set(),sunk:false,stars:0,bub:0,
+ S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],boat:null,sail:0,lake:rnd(LAKE.filter(k=>k!==me)),lakeDone:false,adrift:false,race:null,beat:false,rode:new Set(),sunk:false,stars:0,bub:0,
   flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,wide:.62,halo:30,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
  save.add(me);perk(me,true);cam.x=S.x;cam.y=S.y;hud();
@@ -600,7 +600,7 @@ function draw(o){const pool=PRIZE.filter(p=>!p.ok||p.ok());let x=Math.random()*p
    露台欄杆邊可以上船。左右輪流划才會前進，連划同一邊會打轉；湖心有一件隨機的事。
    時間到了還在湖上，就是隱藏結局「湖上失蹤人口」。刻意不寫進玩法說明 */
 const BOAT={id:'boat',n:'小船',cx:34.5*T,by:22.9*T,h:-16},DOCK=[34.5*T,24.9*T],MIDLAKE=[36*T,44*T];
-const LAKE=['bottle','monster','lulu','mama']; /* lulu、mama 由本人扮演時不會抽到 */
+const LAKE=['bottle','monster','mama']; /* mama 由本人扮演時不會抽到 */
 const isLake=(x,y)=>x>=28&&y>=23||y>=30;
 const canRow=(x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);return b>=24&&b<56&&a<56&&(a>=28&&x>28*T+14||b>=31&&a>=16)};
 /* 乘客：on 是划船途中的閒聊，mid 是到湖心的對話（一局一次），go 是看完的效果，bye 是上岸時說的。
@@ -620,26 +620,26 @@ const RIDE={
 };
 const guest=()=>S.boat&&S.boat.guest?S.boat.guest.k:'';
 function bubble(k,l){const e=$('bub');e.firstChild.textContent=CAST[k].n;e.lastChild.textContent=l;e.hidden=false;S.bub=2.8}
-/* 沒聊過任何人就直接自己划 */
+/* 載人要先聊過；賽船不用，但扮演 LuLu 時不能跟自己比，那時又沒聊過任何人就直接出發 */
 function boatMenu(){if(S.sunk)return talk('小船',['船沉了，只剩一根槳漂在水面上。']);
- const who=KEYS.filter(k=>S.talked[k]);if(!who.length)return board();
+ const who=KEYS.filter(k=>S.talked[k]);if(!who.length&&me==='lulu')return board();
  memo=true;const l=$('crewList');l.textContent='';for(const k of who){const b=document.createElement('button'),i=new Image;b.type='button';i.src=FACE[k].src;i.alt='';i.className='px';b.append(i,CAST[k].n);b.onclick=()=>{memoShut();board(k)};l.append(b)}
- $('crew').hidden=false;$('crew').scrollTop=0;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('solo').focus()}
-$('solo').onclick=()=>{memoShut();board()};$('noBoat').onclick=()=>memoShut();
-$('crew').addEventListener('keydown',e=>{const d=MAP[e.code];if(!d)return;e.preventDefault();const a=[...$('crew').querySelectorAll('button')];a[(a.indexOf(document.activeElement)+(d==='l'||d==='u'?a.length-1:1))%a.length].focus()});
+ $('duel').hidden=me==='lulu';$('crewTitle').textContent=who.length?'要載誰遊湖？':'要怎麼遊湖？';$('crew').querySelector('.none').textContent=who.length?'聊過的人才肯上船。':'先跟人聊過，就能載對方一起遊湖。';l.hidden=!who.length;$('crew').hidden=false;$('crew').scrollTop=0;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('solo').focus()}
+$('solo').onclick=()=>{memoShut();board()};$('duel').onclick=()=>{memoShut();board();raceStart()};$('noBoat').onclick=()=>memoShut();
+$('crew').addEventListener('keydown',e=>{const d=MAP[e.code];if(!d)return;e.preventDefault();const a=[...$('crew').querySelectorAll('button:not([hidden])')];a[(a.indexOf(document.activeElement)+(d==='l'||d==='u'?a.length-1:1))%a.length].focus()});
 function board(k){const s=S,i=s.npc.findIndex(n=>n.k===k),g=i<0?null:s.npc.splice(i,1)[0];s.seen.add('boat');
  s.boat={x:DOCK[0],y:DOCK[1],ang:Math.PI/2,v:0,cap:60,last:'',oar:0,wake:[],edge:false,done:false,guest:g,lines:[],sayAt:.2,water:0};s.walk=0;near=null;keys.clear();splash();
  if(g){const r=RIDE[k],feed=k==='ange'&&s.snack&&!s.fed;s.boat.lines=(feed?r.fed:r.on).slice();if(feed)perk('ange');if(feed||k==='lulu')s.boat.cap=80}
  touchUI();toast(touch?'輪流點畫面左右兩邊划船':'左右方向鍵輪流按，划船')}
 /* 下船：乘客回到原本的位置 */
-function leave(){const s=S,g=s.boat.guest;if(g)s.npc.push(g);s.boat=null;s.x=BOAT.cx;s.y=22.6*T;s.dir=3;s.ang=-Math.PI/2;s.bub=0;$('bub').hidden=true;near=null;keys.clear();touchUI()}
+function leave(){const s=S,g=s.boat.guest;if(g)s.npc.push(g);s.boat=s.race=null;s.x=BOAT.cx;s.y=22.6*T;s.dir=3;s.ang=-Math.PI/2;s.bub=0;$('bub').hidden=true;near=null;keys.clear();touchUI()}
 function ashore(){const k=guest();leave();if(k){const b=RIDE[k].bye;bubble(k,typeof b==='function'?b():b)}else toast('上岸了')}
 /* 呱呱上船會下雨，水滿了船就沉，要一邊划一邊舀水 */
 const BAIL={id:'bail',n:'舀水'},SINK=5;
 function bail(){const b=S.boat;b.water=Math.max(0,b.water-.2);splash()}
 function sink(){leave();S.sunk=true;tune([330,262,196,131],.13);talk('小船',['船沉了。你和呱呱抱著船槳，游回了岸邊。','呱呱說：「對不起……不過烏雲玩得很開心。」'],()=>spend(SINK))}
 const splash=()=>hiss(520,.22,.55,.8,'lowpass');
-function stroke(side){const b=S.boat;if(!b||dlg||asking||memo||S.ending||b.oar>.42)return;
+function stroke(side){const b=S.boat;if(!b||dlg||asking||memo||S.ending||b.oar>.42||S.race&&S.race.t<0)return;
  const turn=side==='l'?-1:1;if(side!==b.last){b.v=Math.min(b.cap*(1-b.water*.45),b.v+26);b.ang+=turn*.05}else{b.v=Math.min(b.cap*(1-b.water*.45),b.v+5);b.ang+=turn*.5}
  b.last=side;b.oar=.55;b.wake.push({x:b.x,y:b.y,t:0});if(b.wake.length>9)b.wake.shift();splash()}
 function row(dt){const s=S,b=s.boat;b.oar=Math.max(0,b.oar-dt);b.v*=Math.exp(-dt*.75);for(const w of b.wake)w.t+=dt;
@@ -649,13 +649,37 @@ function row(dt){const s=S,b=s.boat;b.oar=Math.max(0,b.oar-dt);b.v*=Math.exp(-dt
  const k=guest();
  if(k==='guagua'){s.cloud=Math.max(s.cloud,.3);b.water+=dt/13;if(b.water>=1)return sink()}
  if(b.lines.length&&(b.sayAt-=dt)<=0){b.sayAt=3.4;bubble(k,b.lines.shift())}
- if(!b.done&&Math.hypot(b.x-MIDLAKE[0],b.y-MIDLAKE[1])<34){b.done=true;
+ if(!b.done&&!racing()&&Math.hypot(b.x-MIDLAKE[0],b.y-MIDLAKE[1])<34){b.done=true;
   if(k){if(!s.rode.has(k)){s.rode.add(k);b.v=0;s.bub=0;$('bub').hidden=true;talk(k,RIDE[k].mid,RIDE[k].go)}}
-  else if(!s.lakeDone){s.lakeDone=true;b.v=0;midlake()}}}
+  else if(!s.lakeDone){s.lakeDone=true;b.v=0;midlake()}}
+ if(s.race)raceStep(dt)}
+/* 跟 LuLu 賽船：從上船選單開始，不用先聊過。從岸邊划到湖心的水燈，先過浮標線的贏；比完照樣會遇到湖心的隨機事件。
+   LuLu 每次花的時間不同，中途一定會停下來耍帥一次；第一次贏才有硬幣 */
+const RACE={ready:2.4,cap:78,fast:4.8,slow:6.7,pose:1,from:DOCK[1],goal:MIDLAKE[1]-T,lulu:31.5*T,prize:2};
+const racing=()=>!!(S.race&&!S.race.over);
+function raceStart(){const s=S,b=s.boat;if(!b)return;b.cap=RACE.cap;
+ s.race={t:-RACE.ready,n:4,over:false,time:RACE.fast+Math.random()*(RACE.slow-RACE.fast),x:RACE.lulu,y:RACE.from,posed:false,next:0,boat:{oar:0,last:''},wake:[]};
+ bubble('lulu',touch?'輪流點左右兩邊划，先到水燈的贏。':'左右鍵輪流按，先到水燈的贏。')}
+/* LuLu 划到哪裡了：0 是起點，1 是終點 */
+function luluAt(q){const a=q.time*.35,b=a+RACE.pose;return q.t<=0?0:q.t<a?q.t/a*.42:q.t<b?.42+(q.t-a)/RACE.pose*.05:Math.min(1,.47+(q.t-b)/(q.time-b)*.53)}
+function raceStep(dt){const s=S,q=s.race,a=q.time*.35;q.t+=dt;
+ if(q.t<0){const n=Math.ceil(-q.t/(RACE.ready/3));if(n<q.n){q.n=n;toast(String(n));beep(440,.12,'square',.25,0)}return}
+ if(q.n){q.n=0;toast('划！');beep(880,.3,'square',.3,0)}
+ q.y=RACE.from+(RACE.goal-RACE.from)*luluAt(q);q.boat.oar=Math.max(0,q.boat.oar-dt);for(const w of q.wake)w.t+=dt;
+ const pose=q.t>=a&&q.t<a+RACE.pose;
+ if(pose&&!q.posed&&!q.over){q.posed=true;bubble('lulu',rnd(['吾先讓你一程。','且慢，吾的斗篷亂了。','（停下來擺了一個姿勢）']))}
+ if(!pose&&luluAt(q)<1&&(q.next-=dt)<=0){q.next=.42;q.boat.oar=.55;q.boat.last=q.boat.last==='l'?'r':'l';q.wake.push({x:q.x,y:q.y-8,t:0});if(q.wake.length>9)q.wake.shift()}
+ if(q.over)return; /* 分出勝負後，LuLu 還是會慢慢划到終點 */
+ if(s.boat.y>=RACE.goal)raceEnd(true);else if(luluAt(q)>=1)raceEnd(false)}
+function raceEnd(won){const s=S,q=s.race;q.over=true;s.boat.v=0;s.boat.cap=60;s.bub=0;$('bub').hidden=true;
+ if(!won){tune([330,294,262],.12);return talk('lulu',['這就是闇影的力量。','……你先回去吧。吾手抽筋，划不回去了。'])}
+ const first=!s.beat,t=q.t.toFixed(1);let old=0;try{old=+localStorage.getItem('blackout-race')||0;if(!old||+t<old)localStorage.setItem('blackout-race',t)}catch{}
+ s.boat.ang=Math.atan2(MIDLAKE[1]-s.boat.y,MIDLAKE[0]-s.boat.x);s.boat.v=26; /* 贏了就順勢滑到水燈旁 */
+ s.beat=true;if(first){s.coins+=RACE.prize;hud()}tune([523,659,784,1047],.08);
+ talk('lulu',['（喘）……吾只是讓你。',first?`這 ${RACE.prize} 枚硬幣拿去。別問吾為什麼同時站在客廳，那是影分身。`:'硬幣？上次已經給過了，闇影也是有預算的。'],()=>toast(`你划了 ${t} 秒${!old||+t<old?'，新紀錄！':`，最快 ${old} 秒`}`))}
 function midlake(){const s=S;
  if(s.lake==='bottle'){s.coins+=2;hud();tune([988,1319],.07);return talk('漂流瓶',['水面漂來一個瓶子。裡面沒有信，只有 2 枚硬幣，你收進口袋。','瓶身貼著一張紙條：「許願池暫停營業。老闆」'],null,'coin')}
  if(s.lake==='monster'){tune([98,92,87,82],.16);return talk('湖面',['咕嚕……咕嚕……','一顆大頭浮出水面，看了你一眼。你也看了牠一眼。','牠好像也在等煙火。'],()=>toast('水怪沉下去了'))}
- if(s.lake==='lulu')return talk('lulu',['吾早已在此等候……其實是划不回去了。','別問我為什麼同時站在客廳。那是影分身。']);
  return talk('mama',['（從岸上大喊）詩呢？說好的湖上吟詩呢？','算了，你先划回來！老闆說船是按分鐘計費的……我聽說的！'])}
 
 /* ───────── 黑影 ─────────
@@ -755,7 +779,7 @@ function update(dt){
  if(s.t<=0){toast(s.boat?'復電了！……但你還在湖上':'復電了！');return finish()}
  s.lit+=((s.flash>.4?1:0)-s.lit)*Math.min(1,dt*(s.flash>.4?14:4));
  if(s.search&&s.search.t>=(s.search.len||SEARCH)){const{o,lock}=s.search;s.search=null;return lock?draw(o):reveal(o)}
- if(s.search)near=s.search.o;else if(s.boat)near=Math.hypot(DOCK[0]-s.x,DOCK[1]-s.y)<34?BOAT:guest()==='guagua'?BAIL:null;else{
+ if(s.search)near=s.search.o;else if(s.boat)near=Math.hypot(DOCK[0]-s.x,DOCK[1]-s.y)<34&&!racing()?BOAT:guest()==='guagua'?BAIL:null;else{
  /* 最近可互動對象 */
  near=null;let best=30;const fx=Math.cos(s.ang)*8,fy=Math.sin(s.ang)*8;
  const test=(o,x,y,extra=0)=>{const d=Math.hypot(x-s.x-fx,y-s.y-fy)-extra;if(d<best){best=d;near=o}};
@@ -789,12 +813,12 @@ function water(g,r,cx,cy,t){const s=S;
  if(s.sail)midview(g,r,cx,cy,t)}
 /* 湖心：一盞水燈當目標，加上這一局的客人 */
 function midview(g,r,cx,cy,t){const s=S,x=Math.round(MIDLAKE[0]-cx),y=Math.round(MIDLAKE[1]-cy+Math.sin(t*1.5)*1.5);g.globalAlpha=s.sail;
- if(s.boat)for(const w of s.boat.wake){if(w.t>1.6)continue;const q=4+w.t*12|0;g.globalAlpha=s.sail*(1-w.t/1.6)*.7;r(w.x-cx-q|0,w.y-cy|0,q*2,1,'#8fb8dc');r(w.x-cx-q/2|0,(w.y-cy|0)+3,q,1,'#5f8fbc')}g.globalAlpha=s.sail;
+ if(s.boat)for(const w of s.race?[...s.boat.wake,...s.race.wake]:s.boat.wake){if(w.t>1.6)continue;const q=4+w.t*12|0;g.globalAlpha=s.sail*(1-w.t/1.6)*.7;r(w.x-cx-q|0,w.y-cy|0,q*2,1,'#8fb8dc');r(w.x-cx-q/2|0,(w.y-cy|0)+3,q,1,'#5f8fbc')}g.globalAlpha=s.sail;
  const gl=g.createRadialGradient(x,y,2,x,y,34);gl.addColorStop(0,'rgba(255,205,110,.55)');gl.addColorStop(1,'rgba(255,205,110,0)');g.fillStyle=gl;g.fillRect(x-34,y-34,68,68);
  r(x-6,y+4,12,3,INK);r(x-5,y-6,10,10,INK);r(x-4,y-5,8,9,'#ff9a4a');r(x-2,y-4,4,7,'#ffe39a');
  if(s.stars>0)for(let i=0;i<70;i++){const q=Math.sin(t*3+i*1.9);if(q<-.2)continue;g.globalAlpha=Math.min(1,s.stars)*(.45+q*.55);const X=(i*61.7)%VW|0,Y=(i*97.3+i*i*3)%VH|0;r(X,Y,1+(i%5===0),1+(i%5===0),i%4?'#fff':'#ffe39a')}g.globalAlpha=s.sail;
  if(s.boat&&s.boat.guest)return void(g.globalAlpha=1);
- if(s.lake==='lulu')rowboat(g,x+44,y+10,Math.PI,'lulu',1);
+ if(s.race){const q=s.race;for(let i=0;i<13;i++){const X=RACE.lulu-30+i*12-cx|0,Y=RACE.goal-cy+Math.sin(t*2+i)*1.2|0;r(X,Y,6,5,INK);r(X+1,Y+1,4,3,i%2?'#f4ead0':'#d8453e')}rowboat(g,q.x-cx,q.y-cy+Math.sin(t*1.5+1),Math.PI/2,'lulu',luluAt(q)>=1||q.t>=q.time*.35&&q.t<q.time*.35+RACE.pose?2:0,q.boat)}
  if(s.lake==='bottle'&&!s.lakeDone){r(x+18,y+8,9,5,INK);r(x+19,y+9,7,3,'#7fd0b0');r(x+27,y+9,3,3,'#a9764a')}
  if(s.lake==='monster'){const up=dlg&&s.lakeDone?Math.min(1,dlg.i+dlg.n/12):0,X=x+34,Y=y+6;
   if(up>=1){r(X-13,Y-22,26,24,INK);r(X-12,Y-21,24,22,'#3f7a6a');r(X-9,Y-26,4,5,INK);r(X+5,Y-26,4,5,INK);r(X-8,Y-25,2,5,'#5aa58d');r(X+6,Y-25,2,5,'#5aa58d');const e=t%3>.15;for(const q of[-8,3]){r(X+q,Y-16,6,6,e?'#fff':'#2f5a4e');if(e)r(X+q+1,Y-14,3,3,INK)}r(X-5,Y-6,10,2,'#2f5a4e');r(X-16,Y+1,32,2,'#8fb8dc')}
@@ -892,7 +916,7 @@ function report(k){
  txt('指認對象 '+CAST[k].n,208,668,24,'#7a5a3a');txt(ok?'抓對了！':'抓錯了……',208,738,56,ok?'#2f7a48':'#b3323e');
  r(40,796,W-80,2,'#b79f6c');txt('黃金底片的真相，12/31 19:00 現場揭曉',W/2,836,22,'#7a5a3a','center');
  reportFile=null;
- $('copyBox').hidden=true;const p=$('paper');p.textContent='';shareText=`我在《三分鐘停電》${ok?`只花 ${sec} 秒就查出是${CAST[k].n}藏了線索`:`冤枉了${CAST[k].n}`}，獲得稱號「${rank(ok,k)}」！`+(typeof s.adrift==='string'?`（和${CAST[s.adrift].n}一起漂走了）`:'');
+ $('copyBox').hidden=true;const p=$('paper');p.textContent='';shareText=`我在《三分鐘停電》${ok?`只花 ${sec} 秒就查出是${CAST[k].n}藏了線索`:`冤枉了${CAST[k].n}`}，獲得稱號「${rank(ok,k)}」！`+(typeof s.adrift==='string'?`（和${CAST[s.adrift].n}一起漂走了）`:'')+(s.beat?'（還在湖上划贏了 LuLu）':'');
  let node=c;try{const i=new Image;i.src=c.toDataURL('image/png');node=i;reportFile=new File([Uint8Array.from(atob(i.src.split(',')[1]),q=>q.charCodeAt(0))],'detective-report.png',{type:'image/png'});$('saveTip').textContent=touch?'長按報告就能存成圖片。':'在報告上按右鍵就能存成圖片。'}catch{$('saveTip').textContent=''}
  node[node.tagName==='IMG'?'alt':'ariaLabel']=shareText;p.append(node);$('share').textContent='分享結果';$('party2').hidden=save.get().length<KEYS.length;show('report');tune(ok?[523,659,784,1047]:[330,311,294,262],ok?.09:.16)}
 /* 分享：系統分享（含報告圖）→ 複製文字 → 顯示文字讓人自己複製 */
