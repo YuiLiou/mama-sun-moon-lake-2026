@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>［舊版］《最後一小時》玩家規則速查卡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4ea;color:#16202c;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;line-height:1.6}
+.bar{text-align:center;padding:16px}
+button{font:inherit;font-weight:700;color:#fff;background:#1b2d43;border:0;border-radius:999px;padding:8px 22px;cursor:pointer}
+.card{width:min(210mm,calc(100% - 24px));margin:0 auto 24px;background:#fff;padding:clamp(20px,5vw,15mm);box-shadow:0 4px 20px #0002}
+header{border-bottom:3px solid #16202c;padding-bottom:10px}
+h1{margin:0;font-size:1.9rem;line-height:1.25}header p{margin:4px 0 0;color:#4a5866}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);margin:0}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid #b9c2cc}
+dt{font-weight:800}dd{font-size:1.02rem}
+dt:last-of-type,dd:last-of-type{border-bottom:0}
+@media(max-width:600px){dl{grid-template-columns:5.2em minmax(0,1fr)}h1{font-size:1.5rem}}
+@page{size:A4;margin:14mm}
+@media print{body{background:#fff}.bar{display:none}.card{width:100%;margin:0;padding:0;box-shadow:none}dl{grid-template-columns:8em minmax(0,1fr)}h1{font-size:23pt}header p{font-size:11pt}dt,dd{font-size:12pt;padding:3mm 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="old-note" style="background:#8a2f3a;color:#fff;text-align:center;padding:10px 16px;font-weight:700">這是舊的完整版，僅供對照。正式使用請看 <a href="draft-season2-lite-rules.html" style="color:#ffe2b0">精簡版規則卡</a></div>
+<div class="bar"><button type="button" onclick="print()">列印（每人一張，共 11 張）</button></div>
+<main class="card">
+  <header><h1>《最後一小時》規則速查卡</h1><p>其他細節，等你自己問、自己發現。</p></header>
+  <dl>
+    <dt>目標</dt><dd>找出是誰讓今晚一直重來（<strong>錨點</strong>）、他為什麼這樣做（<strong>動機</strong>），以及誰在幫他（<strong>共犯</strong>）。你的劇本如果另有目標，以劇本為準。</dd>
+    <dt>迴圈</dt><dd>23:59 合照後，時間回到 23:00。物品、身體、事件全部恢復。</dd>
+    <dt>你的記憶</dt><dd>入鏡的人只剩既視感。公共物證重置時會收回，你只能挑 1 張線索卡，把重點抄進記憶卡帶走，<strong>最多 20 字</strong>。標「⏳本輪限定」的卡，下一輪就不會再出現。</dd>
+    <dt>誰記得比較多</dt><dd>沒入鏡的人，以及「牽著手入鏡的人」會記得更多。</dd>
+    <dt>說謊</dt><dd>可以隱瞞，但不能說謊（除非你的劇本特別允許）。</dd>
+    <dt>討論</dt><dd>每人最多公開出示 2 張記憶卡。沒有證據的說法每輪最多 1 條，要先說「這是我記得的，沒有證據」。</dd>
+    <dt>信封</dt><dd>私人記憶，不會被收回，要不要公開自己決定。每輪開始拆一個。</dd>
+    <dt>行動卡</dt><dd>第二輪開始時，可以秘密寫一張「想干擾某件事或某個人」的行動卡交給主持人，例如「跟蹤某人」、「查看某人的手機」。其他想法自己發揮，由主持人判定結果。</dd>
+    <dt>線索</dt><dd>不用到處找。每輪開始，主持人把這一輪的線索卡攤在桌上公布，大家一起看。</dd>
+    <dt>投票</dt><dd>第三輪結束後秘密投票，錨點和共犯各寫一人，不能投自己。錨點答對後，還要說中動機才算贏。</dd>
+  </dl>
+</main>
+</body>
+</html>

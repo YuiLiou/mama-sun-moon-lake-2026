@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "lodge",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/lodge_dev.js"
+      ],
+      "port": 8770
+    },
+    {
+      "name": "mama-lodge",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "../mama-lodge/tools/serve.js"
+      ],
+      "port": 8780
+    }
+  ]
+}

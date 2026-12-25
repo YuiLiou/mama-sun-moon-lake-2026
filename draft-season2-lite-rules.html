@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>《最後一小時》玩家規則卡（精簡版）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4ea;color:#16202c;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;line-height:1.6}
+.bar{text-align:center;padding:16px}
+button{font:inherit;font-weight:700;color:#fff;background:#1b2d43;border:0;border-radius:999px;padding:8px 22px;cursor:pointer}
+.card{width:min(210mm,calc(100% - 24px));margin:0 auto 24px;background:#fff;padding:clamp(20px,5vw,15mm);box-shadow:0 4px 20px #0002}
+header{border-bottom:3px solid #16202c;padding-bottom:10px}
+h1{margin:0;font-size:1.9rem;line-height:1.25}header p{margin:4px 0 0;color:#4a5866}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);margin:0}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid #b9c2cc}
+dt{font-weight:800}dd{font-size:1.02rem}
+dt:last-of-type,dd:last-of-type{border-bottom:0}
+@media(max-width:600px){dl{grid-template-columns:5.2em minmax(0,1fr)}h1{font-size:1.5rem}}
+@page{size:A4;margin:14mm}
+@media print{body{background:#fff}.bar{display:none}.card{width:100%;margin:0;padding:0;box-shadow:none}dl{grid-template-columns:8em minmax(0,1fr)}h1{font-size:23pt}header p{font-size:11pt}dt,dd{font-size:14pt;padding:5mm 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">列印（每人一張，共 10 張）</button></div>
+<main class="card">
+  <header><h1>《最後一小時》規則卡</h1><p>記住這 6 條就能玩。</p></header>
+  <dl>
+    <dt>目標</dt><dd>找出是誰讓今晚一直重來（<strong>錨點</strong>）、他為什麼這樣做（<strong>動機</strong>），以及誰在幫他（<strong>共犯</strong>）。除了錨點和共犯，其他人都是<strong>調查方</strong>。LuLu 是主持人，不是嫌疑人。你的劇本如果另有目標，以劇本為準。</dd>
+    <dt>迴圈</dt><dd><strong>一輪就是一次 23:00–23:59</strong>，劇本時間線上的事，這三輪都會發生；更早的幾次，不一定完全一樣。23:59 拍完合照，時間就回到 23:00。但從現在起，<strong>你們都會記得</strong>，桌上的線索也會一直留著。</dd>
+    <dt>信封</dt><dd>每輪開始拆一個。那是只有你知道的事，要不要說出來，自己決定。信封寫的是故事裡的事，現場沒有人真的說過也算數。</dd>
+    <dt>說謊</dt><dd>可以隱瞞<strong>自己的秘密</strong>，也可以為它說謊；其他事只能說「我不想回答」，不能說謊。第三輪的「排除輪」開始，大家都要說實話。劇本寫「你可以說謊」的人不受限。</dd>
+    <dt>一起行動</dt><dd>第二輪，大家可以<strong>一起決定改變今晚的一件事</strong>，例如跟蹤某人、查看某人的手機，也可以自己想。主持人會當場公布結果。</dd>
+    <dt>投票</dt><dd>第三輪結束後秘密投票，錨點和共犯各寫一人，不能投自己。錨點答對後，還要說中動機才算贏。</dd>
+  </dl>
+</main>
+</body>
+</html>

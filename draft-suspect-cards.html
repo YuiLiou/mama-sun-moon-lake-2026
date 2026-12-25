@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草案｜嫌疑人檔案翻轉卡片</title>
+<style>
+:root{--bg:#0b1421;--panel:#142338;--panel2:#1b2d43;--gold:#f6c96b;--cyan:#83d9e8;--text:#f4f6fa;--muted:#b9c6d5;--line:#30445b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#294663 0,#0b1421 52%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+.wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:40px 0 80px}
+.draft-note{border:1px dashed #8c7549;color:#e8c98a;border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:24px}
+.mx-subhead{margin:0 0 14px;color:var(--gold);font-weight:700;letter-spacing:.18em;font-size:.82rem}.mx-subhead h3{margin:2px 0 0;color:var(--text);font-size:clamp(1.35rem,3.4vw,1.8rem);letter-spacing:.04em}
+.muted{color:var(--muted)}
+.status-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#142338;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0;font-size:.9rem}.status-right{display:flex;align-items:center;gap:14px}.status-count{color:var(--gold);font-weight:700}.status-count b{color:#ff8a8a;font-size:1.1rem}
+.btn-reset{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}.btn-reset:hover{color:var(--text);border-color:var(--muted)}
+.pill{display:inline-block;border:1px solid #8c754999;border-radius:999px;padding:1px 9px;color:#e8c98a;background:#f6c96b0d;font-size:.76rem}
+
+/* ===== 翻轉卡片 ===== */
+.flip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.flip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flip-grid{grid-template-columns:1fr}}
+.flip{perspective:1400px;cursor:pointer;user-select:none;border-radius:18px;outline:none}
+.flip-inner{display:grid;transition:transform .7s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;height:100%}
+.flip.open .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.flip:hover .front,.flip:focus-visible .front{border-color:#8c7549;box-shadow:0 14px 32px #0009}
+.flip:focus-visible .face{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* 正面：通緝照風格 */
+.front{background:linear-gradient(160deg,#141f31,#0d1626);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.mug{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0a111c}
+.mug img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) brightness(.6) contrast(1.15);transition:filter .5s,transform .5s}
+.flip:hover .mug img{filter:grayscale(.6) brightness(.78);transform:scale(1.04)}
+.mug::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff0 0 22px,#ffffff10 22px 23px),linear-gradient(#0000 55%,#0d1626 100%)}
+.mug .no{position:absolute;top:10px;left:12px;z-index:1;font:700 .7rem ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--cyan);background:#0b1421cc;padding:2px 8px;border-radius:6px}
+.mug .lock{position:absolute;top:10px;right:12px;z-index:1;font-size:.72rem;color:#ff8a8a;background:#0b1421cc;padding:2px 8px;border-radius:6px;font-weight:700;letter-spacing:.1em}
+.front-body{padding:4px 16px 14px;display:flex;flex-direction:column;flex:1;margin-top:-26px;position:relative}
+.front h3{margin:0;color:var(--gold);font-size:1.35rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.danger{font-size:.8rem;color:var(--muted)}.stars{color:var(--gold);letter-spacing:.08em}.stars .dim{color:#3b5269}
+.intro{font-size:.88rem;color:var(--muted);margin:8px 0 10px;line-height:1.7}
+.quote{margin:0 0 12px;padding:7px 11px;border-left:3px solid #c0484f;background:#c0484f14;border-radius:0 8px 8px 0;color:#f3dcb4;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:.86rem;line-height:1.75}
+.hint{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.78rem;color:var(--gold);display:flex;justify-content:space-between}
+
+/* 背面：機密檔案牛皮紙 */
+.back{transform:rotateY(180deg);background:linear-gradient(#efe4c6,#e2cfa3);color:#2b2418;border:1px solid #c9a96a;box-shadow:inset 0 0 40px #7a5a2450;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;padding:16px}
+.back::before{content:"";position:absolute;top:0;left:22px;width:70px;height:10px;background:#c9a96a;border-radius:0 0 6px 6px}
+.back-head{display:flex;justify-content:space-between;align-items:baseline;font:700 .66rem ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#a3271c;border-bottom:1px solid #b8995f;padding-bottom:6px;margin:6px 0 12px}
+.polaroid{align-self:center;background:#fbf8f0;padding:8px 8px 26px;box-shadow:0 6px 16px #5a3f1a55;transform:rotate(-3deg);position:relative;width:62%;max-width:190px}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid figcaption{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:.8rem;color:#5a4a30}
+.polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:#f6e6a6cc;transform:rotate(4deg);box-shadow:0 1px 2px #0002}
+.placeholder{position:absolute;inset:8px 8px 26px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#e9e1cc 0 10px,#e2d8bf 10px 20px);font:700 .7rem ui-monospace,Menlo,monospace;color:#8a7650;letter-spacing:.1em;text-align:center}
+.back h4{margin:14px 0 2px;font-size:1.15rem;text-align:center}
+.back .alias{text-align:center;font-size:.78rem;color:#7a6440;margin-bottom:8px}
+.back .secret{font-size:.88rem;line-height:1.85;margin:0}
+.back .secret b{background:#a3271c;color:#f3e7c8;padding:0 5px;margin-right:4px;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.12em;border-radius:2px;vertical-align:2px}
+.back .stamp{position:absolute;top:150px;right:10px;z-index:2;background:#efe4c6cc;transform:rotate(14deg);border:2px solid #b3261e;color:#b3261e;font-weight:900;font-size:.85rem;letter-spacing:.18em;padding:1px 8px;border-radius:6px;opacity:.85;font-family:system-ui,sans-serif}
+.back .hint{border-top-color:#b8995f;color:#7a6440;font-family:system-ui,sans-serif}
+
+@media(prefers-reduced-motion:reduce){.flip-inner{transition:none}.mug img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="draft-note">📝 草案：背面的拍立得目前暫用現有照片（彩色版），之後換成你提供的新大頭貼。</div>
+ <div class="mx-subhead">SUSPECT DATABASE · 11 FILES<h3>嫌疑人檔案</h3></div>
+ <div class="status-bar"><span class="muted">🔍 點擊人物卡片翻面，查看機密檔案</span><span class="status-right"><span class="status-count">已解密檔案：<b id="markedCount">0</b> / 11</span><button type="button" id="resetBtn" class="btn-reset">全部重新封存</button></span></div>
+ <div class="flip-grid" id="suspectGrid"></div>
+</div>
+<script>
+const DATA=[{"no": "01", "name": "茶哥", "img": "images/kucha.jpg", "full": "images/full/kucha.jpg", "tags": ["傳說級攝影師", "關鍵證人 NPC"], "stars": 5, "intro": "聲名遠播的傳說級攝影師，這次失竊的《黃金底片記憶卡》正是由他掌鏡製作，至今仍在持續挖掘女明星。", "quote": "「這張黃金底片記憶卡裡面的照片，可全是我親自掌鏡的……」", "secret": "早年拍出嘎哥、阿嚕、馬馬與花醬的經典畫面。身為記憶卡的主人，外表忠厚老實的他，真的只是單純的受害者嗎？"}, {"no": "02", "name": "馬馬", "img": "images/mama.jpg", "full": "images/full/mama.jpg", "tags": ["地下老闆", "當紅女藝人"], "stars": 4, "intro": "外表看似普通的村民，精通攝影與 Cosplay，更通吃男女角色。", "quote": "「我只是福委會來幫忙的啦～老闆是誰？我也不知道耶。」", "secret": "身為主辦人，最清楚記憶卡何時公開、收在哪裡，也最清楚每位藝人最怕被翻出的黑歷史。俗話說：越漂亮的女人越會騙人——這場失竊案，會不會從頭到尾都是地下老闆親手寫好的劇本？"}, {"no": "03", "name": "嘎哥", "img": "images/gage.jpg", "full": "images/full/gage.jpg", "tags": ["公務員", "資深 Coser"], "stars": 5, "intro": "平日看似行事低調、恪守本分的公務員，臉上永遠掛著平靜的微笑。", "quote": "「針對這起突發事件，本席建議成立專案小組釐清責任歸屬……」", "secret": "在無人察覺的時候，他早已暗中布下棋局——最深不可測的，往往就是眾人深信不疑的人。"}, {"no": "04", "name": "阿嚕", "img": "images/alu.jpg", "full": "images/full/alu.jpg", "tags": ["藝術家", "自由靈魂"], "stars": 3, "intro": "來自國外的旅行藝術家，與嘎哥是多年好友，在中部也是知名的雙棲玩家。", "quote": "「這組色調很不和諧，你的存在破壞了世界的構圖。」", "secret": "看似置身事外的旅人，往往看得最清楚。異鄉人的敏銳，究竟是他的護身符，還是最致命的偽裝？"}, {"no": "05", "name": "紫柔", "img": "images/zirou.jpg?v=2", "full": "images/full/zirou.jpg", "tags": ["踏實村民", "十年 C 圈大佬"], "stars": 2, "intro": "從小在村莊南端長大、日復一日靠雙手踏實工作，看起來只是位守住安穩日常的村民。", "quote": "「妝容可以靠技術換一張臉，但說謊時的眼神可修不掉。」", "secret": "最懂得看穿偽裝的人，往往也最懂得如何偽裝。現場那撮銀白色假髮絲，究竟是誰的手筆？三分鐘的黑暗，足夠她改頭換面、悄然出手嗎？"}, {"no": "06", "name": "安哥", "img": "images/ange.jpg", "full": "images/full/ange.jpg", "tags": ["辦桌型 Coser", "前護理師"], "stars": 4, "intro": "早期是村莊裡的護理師，憑《銀魂》Cosplay 一炮而紅。外號辦桌型 Coser，口頭禪是「吃飯比攪拌重要」。", "quote": "「晚餐野菜根本沒吃飽！大家要不要先叫外送或吃宵夜再繼續查案？」", "secret": "當年挖掘他的人，正是茶哥。光鮮的鎂光燈下，他暗藏著令人難以捉摸的詭秘計謀——停電那三分鐘，他真的只是在找吃的嗎？"}, {"no": "07", "name": "花醬", "img": "images/huajiang.jpg", "full": "images/full/huajiang.jpg", "tags": ["花生醬銷售員", "美食家"], "stars": 3, "intro": "早期憑《鬼滅之刃》走紅的人氣北部藝人，曾在花錢幫留下多部代表作。", "quote": "「我們家的手工花生醬純天然又濃郁，大家要不要先來一口？」", "secret": "現場那只舔得一塵不染的花生醬空罐，讓所有人的目光悄悄移向了她。是自家商品惹的禍，還是有人刻意栽贓？"}, {"no": "08", "name": "LuLu", "img": "images/mystery.jpg", "full": "images/full/mystery.jpg", "tags": ["福委會小弟", "影之強者"], "stars": 3, "intro": "他很神秘。每當鐘聲敲響，他總是第一個挺身而出追查真相。", "quote": "「大家冷靜！都別動！誰在亂動東西？！」", "secret": "誓言揪出躲在暗處的黑手，但過於炙熱的鋒芒，也可能讓他成為下一個被滅口的目標。"}, {"no": "09", "name": "呱呱", "img": "images/mystery.jpg", "full": "images/full/mystery.jpg", "tags": ["職業經紀人", "衰運第一目擊者"], "stars": 2, "intro": "擁有過人的運氣，總在夜深人靜時意外撞見村莊裡不該被看見的秘密。", "quote": "「我這人就是容易遇上奇怪的事……今晚大家平平安安跨年就好，拜託別有什麼意外！」", "secret": "正因每次都是第一目擊者，他幾乎總在真相大白前就先「出事」。這一次，他能不能活著把黑暗中看見的一切說出口？"}, {"no": "10", "name": "晉丞", "img": "images/jincheng.jpg", "full": "images/full/jincheng.jpg", "tags": ["翻山越嶺的東部藝人", "海報設計師"], "stars": 3, "intro": "從村莊東側翻山越嶺而來，獨特的口音與生活習慣總讓他顯得格格不入。", "quote": "「我們東部人都這樣啦！」", "secret": "過去每一次，真相大白後大家才懊悔地發現，他從頭到尾都是無辜的。這次呢？"}, {"no": "11", "name": "阿甫", "img": "images/mystery.jpg", "full": "images/full/mystery.jpg", "tags": ["無人機機師", "職業經紀人"], "stars": 4, "intro": "村莊內的無人機機師，精通機械設備與技術管理。", "quote": "「這台 iPhone 18 Pro 1TB 閃耀土豪銀的質感跟容量，果然還是頂規最順手！」", "secret": "外表普通，實際上人脈廣闊、認識多位知名藝人。精通網路設備的他，對那筆異常的海外連線紀錄，會不會知道得比別人多？"}];
+const grid=document.getElementById('suspectGrid');
+const stars=n=>`<span class="stars" aria-label="${n} 顆星">${'★'.repeat(n)}<span class="dim">${'★'.repeat(5-n)}</span></span>`;
+grid.innerHTML=DATA.map(d=>`
+<article class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="${d.name} 的檔案，點擊翻面">
+ <div class="flip-inner">
+  <div class="face front">
+   <div class="mug"><img src="${d.img}" alt="${d.name}" loading="lazy"><span class="no">FILE NO. ${d.no}</span><span class="lock">🔒 CLASSIFIED</span></div>
+   <div class="front-body">
+    <h3>${d.name}</h3>
+    <div class="tags">${d.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+    <div class="danger">危險度 ${stars(d.stars)}</div>
+    <p class="intro">${d.intro}</p>
+    <blockquote class="quote">${d.quote}</blockquote>
+    <div class="hint"><span>機密檔案封存中</span><span>點擊翻面 ↻</span></div>
+   </div>
+  </div>
+  <div class="face back" aria-hidden="true">
+   <div class="back-head"><span>機密檔案</span><span>CLASSIFIED · ${d.no}</span></div>
+   <div class="stamp">已解密</div>
+   <figure class="polaroid" style="margin:0;align-self:center"><img src="${d.full}" alt=""><figcaption>${d.name}</figcaption></figure>
+   <h4>${d.name}</h4>
+   <div class="alias">${d.tags.join(' ／ ')}</div>
+   <p class="secret"><b>TOP SECRET</b>${d.secret}</p>
+   <div class="hint"><span>🔓 已解鎖</span><span>再點一次翻回 ↻</span></div>
+  </div>
+ </div>
+</article>`).join('');
+const cards=[...grid.querySelectorAll('.flip')],count=document.getElementById('markedCount');
+const set=(c,on)=>{c.classList.toggle('open',on);c.setAttribute('aria-pressed',on);c.querySelector('.front').setAttribute('aria-hidden',on);c.querySelector('.back').setAttribute('aria-hidden',!on)};
+const upd=()=>count.textContent=cards.filter(c=>c.classList.contains('open')).length;
+cards.forEach(c=>{const t=()=>{set(c,!c.classList.contains('open'));upd()};c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+document.getElementById('resetBtn').addEventListener('click',()=>{cards.forEach(c=>set(c,false));upd()});
+</script>
+</body>
+</html>

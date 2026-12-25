@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>［舊版］草案｜劇本殺第二季《最後一小時》設定</title>
+<style>
+:root{--bg:#0b1421;--panel:#142338;--panel2:#1b2d43;--gold:#f6c96b;--cyan:#83d9e8;--text:#f4f6fa;--muted:#b9c6d5;--line:#30445b;--red:#e8838a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#294663 0,#0b1421 52%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+a{color:var(--cyan);text-underline-offset:4px}
+.wrap{width:min(1040px,calc(100% - 32px));margin:auto}
+.draft-note{background:#3a2b24;border-bottom:1px solid #b87944;color:#ffe0b7;font-size:.9rem;padding:8px 0;text-align:center}
+.hero{padding:72px 0 48px;text-align:center}
+.eyebrow,.section-kicker{letter-spacing:.2em;color:var(--gold);font-weight:700;font-size:.8rem}
+.hero h1{font-size:clamp(2rem,6.5vw,4.2rem);line-height:1.15;margin:14px 0 10px}
+.hero p{color:var(--muted);max-width:680px;margin:8px auto}
+.clock{display:inline-flex;gap:10px;align-items:center;margin-top:20px;border:1px solid #8c7549;border-radius:999px;padding:8px 20px;color:var(--gold);font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem}
+.clock .loop{color:var(--muted);font-weight:500;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:#0b1421ef;border-block:1px solid var(--line);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;gap:20px;overflow:auto;padding:12px 0;white-space:nowrap}
+nav a{text-decoration:none;font-size:.9rem;color:var(--muted)}nav a:hover{color:var(--gold)}
+section{padding:48px 0;scroll-margin-top:60px}
+.section-title{font-size:clamp(1.6rem,4vw,2.3rem);margin:4px 0 20px}
+h3{color:var(--gold);margin:0 0 8px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.casefile{border:1px solid #8c7549;border-radius:18px;padding:24px;background:linear-gradient(145deg,#1f2a36,#141f2c);position:relative}
+.casefile .meta{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.casefile .meta b{color:var(--red)}
+.casefile blockquote{margin:0;font-size:1.05rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#1b2d43;color:var(--gold);font-size:.88rem;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.t{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-right:4px}
+.tag.anchor{background:#5a2a33;color:#ffd0d5}.tag.acc{background:#5a4424;color:#ffe2b0}.tag.det{background:#1f4150;color:#c6f1fa}.tag.gm{background:#3b3360;color:#ddd5ff}
+ol.flow{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.flow>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+ol.flow>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-weight:800}
+ol.flow h3{margin-top:8px}
+ul{padding-left:1.2em}li{margin:4px 0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.who{display:flex;gap:12px;align-items:flex-start}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:none}
+.who.anchor img{border-color:var(--red)}.who.acc img{border-color:var(--gold)}.who.gm img{border-color:#a99cff}
+.who h4{margin:0;font-size:1.05rem}.who .alias{color:var(--muted);font-size:.82rem}
+.who p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}.who p b{color:var(--text);font-weight:600}
+.state{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.state .card{text-align:center}.state .big{font-size:2.4rem;line-height:1}
+details.spoiler{border:1px dashed var(--red);border-radius:18px;background:#22161b;margin:16px 0}
+details.spoiler>summary{cursor:pointer;padding:16px 20px;font-weight:700;color:#ffd0d5;list-style:none}
+details.spoiler>summary::-webkit-details-marker{display:none}
+details.spoiler>summary::before{content:"🔒 ";}
+details.spoiler[open]>summary::before{content:"🔓 ";}
+details.spoiler .inner{padding:0 20px 20px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chain span{background:#1b2d43;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.chain i{color:var(--gold);font-style:normal}
+.todo{border:1px solid #b87944;background:#3a2b24;color:#ffe0b7;border-radius:14px;padding:16px 20px}
+.todo li{margin:6px 0}
+footer{padding:40px 0;color:var(--muted);text-align:center;font-size:.85rem}
+.rule{border-left:3px solid var(--gold);background:#1b2d43;border-radius:0 12px 12px 0;padding:10px 16px;margin:10px 0}
+.rule b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="old-note" style="background:#8a2f3a;color:#fff;text-align:center;padding:10px 16px;font-weight:700">這是舊的完整版，僅供對照。正式使用請看 <a href="draft-season2-lite-host.html" style="color:#ffe2b0">精簡版主持人手冊</a></div>
+<div class="draft-note">📝 草案 v3：主持人設定稿，不給玩家看。標示 🔒 的區塊含真相。</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">DEC 31 · 23:00 · SEASON 2 · TIME LOOP</div>
+  <h1>湖畔劇本殺 第二季<br>最後一小時</h1>
+  <p>第一季的記憶卡找回來了。23:59，茶哥按下定時快門，跑進鏡頭裡。快門一響、煙火升空，下一秒時鐘又回到 23:00。</p>
+  <p><strong>2027，一直沒有來。</strong></p>
+  <div class="clock">23:00 <span class="loop">第 8 次</span></div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#case">案件</a><a href="#schedule">時間表</a><a href="#world">世界觀</a><a href="#count">迴圈計數</a><a href="#teams">陣營與勝負</a><a href="#vote">投票</a><a href="#flow">每輪流程</a><a href="#events">事件表</a><a href="#memory">記憶碎片</a><a href="#action">行動卡</a><a href="#guagua">呱呱狀態</a><a href="#cast">角色</a><a href="#props">道具</a><a href="#truth">真相 🔒</a><a href="#blind">盲測 🔒</a><a href="#todo">待辦</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="case">
+  <div class="section-kicker">CASE FILE</div>
+  <h2 class="section-title">案件簡介</h2>
+  <div class="casefile">
+    <div class="meta">CASE NO. 2026-1231-B ｜ LOCATION：游ㄚ嬤的鄰家民宿 ｜ STATUS：<b>時間停滯</b></div>
+    <blockquote>
+      <p>黃金底片失竊案告一段落。大家看完雙碼頭舞台，回到民宿等待跨年。茶哥說 23:59 要用找回來的黃金底片記憶卡，拍「2026 最後一張」全員大合照。</p>
+      <p>快門聲響起的瞬間，煙火在湖面炸開，接著所有人眼前一白：時鐘停在 23:00，安哥又在點宵夜，花醬又在推銷花生醬。大家只覺得「這一幕好像看過」。</p>
+      <p>只有發著高燒、在沙發上睡著的呱呱，清清楚楚記得：今晚已經重來好幾次了。</p>
+    </blockquote>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="section-kicker">SCHEDULE</div>
+  <h2 class="section-title">現實時間表（定案）</h2>
+  <p class="muted">遊戲內每一輪都是 23:00–23:59；現實時間另計。遊戲內的 23:00 對應現實 21:45。</p>
+  <div class="table-wrap"><table>
+    <tr><th>現實時間</th><th>流程</th><th>時長</th><th>內容</th></tr>
+    <tr><td class="t">21:30–21:45</td><td>序章</td><td>15 分</td><td>開場、發劇本與手環、閱讀、自我介紹</td></tr>
+    <tr><td class="t">21:45–22:10</td><td>第一輪（第 8 次）</td><td>25 分</td><td>開局 4＋交談 11＋討論 7＋合照與重置 3</td></tr>
+    <tr><td class="t">22:10–22:35</td><td>第二輪（第 9 次）</td><td>25 分</td><td>同上，加行動卡</td></tr>
+    <tr><td class="t">22:35–22:55</td><td>第三輪（第 10 次）</td><td>20 分</td><td>開局 3＋交談 6＋排除輪 4＋第二階段公布 2＋最後指認 5（不拍合照、不重置）</td></tr>
+    <tr><td class="t">22:55–23:05</td><td>投票與公布</td><td>10 分</td><td>秘密投票、動機陳述、公布真相</td></tr>
+    <tr><td class="t">23:05–23:20</td><td>結局儀式</td><td>15 分</td><td>帶進 2027 的事、簽海報</td></tr>
+    <tr><td class="t">23:20–23:30</td><td>緩衝</td><td>10 分</td><td>超時就用掉這段；結局儀式也可以邊走邊在碼頭完成</td></tr>
+    <tr><td class="t">23:30</td><td>出發</td><td>—</td><td>走到碼頭看真正的 00:00 煙火</td></tr>
+  </table></div>
+</section>
+
+<section id="world">
+  <div class="section-kicker">WORLD RULES</div>
+  <h2 class="section-title">世界觀：迴圈的完整規則</h2>
+  <p class="muted"><strong>這些規則不在開場解釋。</strong>開場只發「玩家規則速查卡」（劇本檔最前面，A4 一張）：迴圈、記憶卡、「沒入鏡和牽手入鏡的人記得更多」、說謊、討論、信封、線索公布方式。速查卡沒說<strong>為什麼</strong>會記得，也完全沒提「雲端不會重置」，這些要靠線索自己拼出來。主持人只在被明確問到時，照劇本檔的「規則卡」念，不延伸。</p>
+  <div class="rule"><b>規則 1｜迴圈怎麼開始</b><br>黃金底片的傳說：23:59 快門按下時，鏡頭前若有人真心許願「留住這一刻」，他就成為<strong>錨點</strong>。從此每到 23:59，時間都會回到 23:00。這個願望在第 1 次就已綁定，之後不需要再許願。</div>
+  <div class="rule"><b>規則 2｜什麼會被重置</b><br>日月潭湖畔這一小時裡的<strong>一切實體</strong>：時間、物品、事件、每個人的身體狀況（呱呱的高燒、藥、花生醬、宵夜都會回到 23:00 的狀態）。</div>
+  <div class="rule"><b>規則 3｜記憶怎麼被鎖住</b><br>23:59 被拍進<strong>當晚合照</strong>的人，所有迴圈記憶都會被鎖在照片裡，重置後只剩模糊的既視感。合照可以是茶哥的相機，也可以是客廳三腳架上的平板（兩台都在 23:59 拍照：相機用定時快門，平板自動拍）。<br><strong>優先順序：</strong>錨點和共犯的記憶<strong>不受照片鎖定</strong>（見規則 4）。第 1 次馬馬雖然入鏡，但她就是許願的人，所以照樣記得。</div>
+  <div class="rule"><b>規則 4｜誰保留完整記憶</b><br>① <strong>錨點</strong>：許願的人，記憶不會被鎖。<br>② <strong>共犯</strong>：合照時與錨點<strong>牽著手</strong>的人，記憶跟著錨點一起保留。<br>③ <strong>沒入鏡的人</strong>：當晚沒被拍進照片，記憶就沒被鎖，會一直保留到下一次入鏡為止。<br>　例：阿嚕第 1 次沒入鏡，所以第 2 次整晚都覺得「今晚發生過」，但第 2 次他入鏡了，之後就忘了。呱呱從第 2 次起每晚都睡著沒入鏡，所以一直記得。</div>
+  <div class="rule"><b>規則 5｜例外：身體會重置，記憶不會</b><br>記憶不屬於實體，所以呱呱的身體和物品照樣重置（燒又回來、藥又滿了），只有記憶留著。</div>
+  <div class="rule"><b>規則 6｜什麼不會被重置</b><br>已經上傳到雲端的資料存在湖區以外的伺服器，不受迴圈影響：雲端相簿、外送紀錄、無人機影片、健康 App、記帳 App。黃金底片相機裡的 23:59 照片則會被時間帶走，每次都存不進去。</div>
+  <div class="rule"><b>規則 7｜什麼改得了、什麼改不了</b><br><strong>改不了：</strong>23:59 的合照節點與時間重置，任何人都無法取消。<br><strong>改得了：</strong>局部的物品與互動（藏東西、取消宵夜、阻止餵藥、跟蹤）。<br><strong>錨點的能力：</strong>只多了「預知固定事件」，干擾手段跟其他玩家一樣。任何人都不能要求主持人直接改寫結果。</div>
+  <div class="rule"><b>對玩家的意義</b><br>一般玩家每輪都入鏡，所以只能留 1 張記憶碎片。若有人在 23:59 刻意<strong>不入鏡</strong>，重置時就可以抄 3 張帶走，跟呱呱一樣。這是玩家可以自己發現的策略。</div>
+  <h3 style="margin-top:20px">玩家怎麼自己發現</h3>
+  <div class="table-wrap"><table>
+    <tr><th>規則</th><th>第一輪就能看到的線索</th><th>之後的強化</th></tr>
+    <tr><td>雲端不會重置</td><td>沙發上的健康 App 有 7 晚紀錄；陽台遙控器上有 7 支同名影片；紫柔的視訊紀錄每輪都在</td><td>第二輪：外送「第 9 次」、相簿 8 張、花醬記帳 8 次</td></tr>
+    <tr><td>沒入鏡會記得<br><small class="muted">速查卡已告知「會記得更多」，要發現的是原因</small></td><td>呱呱證詞卡 A③「從第 2 次起每次 23:59 我都在睡覺，沒入鏡」；健康 App 第 1 晚醒著、之後都睡著；呱呱信封一</td><td>第三輪：阿嚕的自我筆記＋空拍影片（第 1 次他沒入鏡，第 2 次就記得）；刻意不入鏡的玩家會多拿到記憶卡</td></tr>
+    <tr><td>牽手的人也會記得<br><small class="muted">速查卡已告知，要發現的是誰牽了誰</small></td><td>（第一輪沒有）</td><td>第二輪：呱呱信封二的傳說；第三輪：相簿放大卡</td></tr>
+  </table></div>
+</section>
+
+<section id="count">
+  <div class="section-kicker">LOOP COUNT</div>
+  <h2 class="section-title">迴圈計數（所有數字以此為準）</h2>
+  <div class="table-wrap"><table>
+    <tr><th>第幾次</th><th>是什麼</th><th>發生的事</th></tr>
+    <tr><td class="t">第 1 次</td><td>原始的跨年夜</td><td>馬馬 23:59 許願（沒牽任何人）。她入鏡了，但許願者不受照片鎖定，所以記得。阿嚕在陽台收畫具沒入鏡。呱呱吃的是一般退燒藥，醒著入鏡。平板上傳第 1 張合照、無人機上傳第 1 支影片。</td></tr>
+    <tr><td class="t">第 2 次</td><td>第一次重來</td><td>23:10 阿嚕問嘎哥「今晚是不是發生過？」，並傳了一則訊息給自己當筆記，被手機自動備份到雲端「未分類」資料夾（他平常從不打開）。23:30 安哥覺得鹽酥雞「跟剛剛一模一樣」→ 23:35 被馬馬拉進廚房談好條件 → 23:45 依馬馬要求改給呱呱會嗜睡的感冒藥 → 23:59 安哥<strong>第一次</strong>牽馬馬的手入鏡；呱呱睡著沒入鏡。</td></tr>
+    <tr><td class="t">第 3 次</td><td>共犯成形</td><td>安哥從這次起完整記得。呱呱醒來大喊「又來了！」，兩人才發現呱呱也記得，安哥繼續餵嗜睡藥讓他沒人信。</td></tr>
+    <tr><td class="t">第 4–7 次</td><td>遊戲前的重複</td><td>呱呱記得第 2–7 次（共 6 次）。</td></tr>
+    <tr><td class="t">第 8 次</td><td>遊戲第一輪</td><td>開局時雲端有：無人機影片 7 支、相簿 7 張、健康 App 7 晚紀錄。安哥點第 8 份鹽酥雞。</td></tr>
+    <tr><td class="t">第 9 次</td><td>遊戲第二輪</td><td>開局時相簿 8 張；外送通知「第 9 次」；給藥紀錄「第 9 次」。</td></tr>
+    <tr><td class="t">第 10 次</td><td>遊戲第三輪</td><td>開局時相簿 9 張；安哥吃第 10 份；不拍合照，直接投票。</td></tr>
+  </table></div>
+</section>
+
+<section id="teams">
+  <div class="section-kicker">FACTIONS</div>
+  <h2 class="section-title">陣營與勝負</h2>
+  <div class="table-wrap"><table>
+    <tr><th>陣營</th><th>人數</th><th>勝利條件</th></tr>
+    <tr><td>⚓ 錨點</td><td>1</td><td>錨點沒有被正確指認，<strong>或</strong>動機沒有被說中</td></tr>
+    <tr><td>🤝 共犯</td><td>1</td><td>錨點沒有被正確指認</td></tr>
+    <tr><td>🔍 調查方</td><td>8</td><td>正確指認錨點，<strong>並</strong>說中動機</td></tr>
+    <tr><td>🌟 完美調查</td><td>—</td><td>調查方勝利，且額外正確指認共犯</td></tr>
+  </table></div>
+  <p class="muted">每位調查方都有一個跟主線相關的小任務（例如「找出誰改了海報」），完成是個人成就，與陣營勝負分開計算。答案和證據寫在投票單背面，LuLu 用劇本檔的「小任務答案」表核對。個人秘密公開也沒有懲罰。安哥的「宵夜結局」同樣只是個人成就。</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>說謊規則</h3><p>每個人都可以<strong>隱瞞</strong>自己的秘密，但只有錨點和共犯可以<strong>說謊</strong>。</p></div>
+    <div class="card"><h3>信封</h3><p>信封是你的私人記憶，可以公開唸、可以給人看，也可以藏起來。信封不會被收回。</p></div>
+  </div>
+</section>
+
+<section id="vote">
+  <div class="section-kicker">VOTING</div>
+  <h2 class="section-title">投票規則</h2>
+  <ol>
+    <li>10 位玩家（含錨點、共犯）各交一張<strong>秘密投票單</strong>，寫上「錨點」和「共犯」各一人，<strong>不能投自己</strong>。</li>
+    <li>LuLu 開票：錨點、共犯各以<strong>最高票</strong>決定。</li>
+    <li>最高票平手時，只在平手的人之間<strong>舉手重投一次</strong>（10 秒）；再平手才算指認失敗。</li>
+    <li>錨點指認正確後，調查方有 <strong>60 秒</strong>討論，派一位代表說出動機。錨點和共犯不能發言。</li>
+    <li>動機判定只看<strong>兩個關鍵</strong>，都提到就算答對：<br>① <strong>全員到齊</strong>（今晚難得大家都在）<br>② <strong>怕以後湊不齊／怕失去</strong>（所以想留住）</li>
+  </ol>
+  <div class="table-wrap" style="margin-top:12px"><table>
+    <tr><th>結果</th><th>結局</th></tr>
+    <tr><td>錨點正確＋動機說中＋共犯正確</td><td>🌟 完美結局</td></tr>
+    <tr><td>錨點正確＋動機說中</td><td>🎆 打破迴圈（調查方勝利）</td></tr>
+    <tr><td>錨點正確，動機沒說中</td><td>🔁 錨點不肯放手（錨點方勝利）</td></tr>
+    <tr><td>錨點錯誤或平手</td><td>🕰️ 2026 繼續（錨點方勝利）</td></tr>
+  </table></div>
+  <p class="muted">不論勝負，都會進行結局儀式，現實的煙火照放。</p>
+</section>
+
+<section id="flow">
+  <div class="section-kicker">ROUND STRUCTURE</div>
+  <h2 class="section-title">每輪流程</h2>
+  <p class="muted">當天照著帶的逐步清單，見<a href="draft-season2-host.html">主持人執行表</a>。</p>
+  <div class="table-wrap"><table>
+    <tr><th>步驟</th><th>第一、二輪</th><th>第三輪</th><th>內容</th></tr>
+    <tr><td>① 開局</td><td>4 分</td><td>3 分</td><td>LuLu 宣布第幾次、拆信封、呱呱抽狀態卡、把本輪線索卡攤在桌上公布（只唸新的）</td></tr>
+    <tr><td>② 自由交談</td><td>11 分</td><td>6 分</td><td>私下問話、對質、比對線索卡；LuLu 照事件表廣播</td></tr>
+    <tr><td>③ 圓桌討論</td><td>7 分</td><td>11 分<br><small class="muted">分三段，見下表</small></td><td>公開推理；每人最多出示 2 張記憶卡、1 條口頭陳述</td></tr>
+    <tr><td>④ 23:59 合照與重置</td><td>3 分</td><td>無</td><td>茶哥按定時快門、入鏡（或選擇不入鏡）、時間重置、選記憶碎片</td></tr>
+  </table></div>
+  <ul style="margin-top:12px">
+    <li><strong>第一輪｜觀察：</strong>不能改變任何事，只能看、問、記。目標是記住「正常版本」。</li>
+    <li><strong>第二輪｜改變：</strong>可以使用行動卡（見下方規則）。記得迴圈的人，會想把事情修回原樣。</li>
+    <li><strong>第三輪｜指認：</strong>從第二輪結尾的重置接續開局；線索分兩階段公布，最後不拍合照、不重置，直接投票。</li>
+  </ul>
+  <h3 style="margin-top:20px">第三輪的兩個階段</h3>
+  <div class="table-wrap"><table>
+    <tr><th>階段</th><th>步驟</th><th>內容</th></tr>
+    <tr><td>第一階段<br>誰不可能</td><td>開局 3＋交談 6</td><td>公布字條③、筆跡樣本、化妝包；大家拆信封三，私下比對</td></tr>
+    <tr><td>第一階段<br>誰不可能</td><td>排除輪 4</td><td>10 位玩家輪流，每人約 20 秒說一句「我認為＿＿不可能，因為＿＿」。每個人都要說，沒想到可以附議</td></tr>
+    <tr><td>第二階段<br>是誰、為什麼</td><td>公布 2</td><td>公布相簿放大卡、邀請卡原稿；晉丞拆信封四念出原稿是誰寫的</td></tr>
+    <tr><td>第二階段<br>是誰、為什麼</td><td>最後指認 5</td><td>自由討論錨點、共犯與動機，時間到直接投票</td></tr>
+  </table></div>
+</section>
+
+<section id="events">
+  <div class="section-kicker">FIXED EVENTS</div>
+  <h2 class="section-title">固定事件表</h2>
+  <p class="muted">每一輪都一樣，除非有人用行動卡改變它。標 ✦ 的事件對應的線索卡，已在開局公布。</p>
+  <div class="table-wrap"><table>
+    <tr><th>遊戲時間</th><th>事件</th><th>廣播</th></tr>
+    <tr><td class="t">23:00</td><td>茶哥去洗手間；記憶卡被裝進相機（只有馬馬知道是她）</td><td>✓</td></tr>
+    <tr><td class="t">23:01</td><td>安哥用外送 App 點鹽酥雞</td><td>—</td></tr>
+    <tr><td class="t">23:10</td><td>嘎哥在陽台講電話：「本席認為……只要時間再多一點就好。」</td><td>✓</td></tr>
+    <tr><td class="t">23:20</td><td>阿甫的無人機試飛；客廳角落的平板被架上三腳架</td><td>只廣播無人機</td></tr>
+    <tr><td class="t">23:30</td><td>宵夜送到；花醬打開花生醬推銷</td><td>✓</td></tr>
+    <tr><td class="t">23:36</td><td>海報上的「2027」被改成「今晚●」✦</td><td>—</td></tr>
+    <tr><td class="t">23:40</td><td>客廳桌上的字條背面多了一段字 ✦</td><td>—（字條卡開局已公布）</td></tr>
+    <tr><td class="t">23:45</td><td>安哥拿藥給呱呱，寫給藥紀錄 ✦</td><td>✓</td></tr>
+    <tr><td class="t">23:50</td><td>呱呱睡著；阿嚕的湖景畫畫完最後一筆</td><td>✓</td></tr>
+    <tr><td class="t">23:55</td><td>阿甫的無人機自動升空拍煙火（影片自動上傳雲端）</td><td>✓</td></tr>
+    <tr><td class="t">23:58</td><td>晉丞的平板存檔</td><td>✓</td></tr>
+    <tr><td class="t">23:59</td><td>茶哥設 10 秒定時、跑進鏡頭；相機與三腳架平板同時拍照</td><td>✓</td></tr>
+  </table></div>
+</section>
+
+<section id="memory">
+  <div class="section-kicker">MEMORY FRAGMENTS</div>
+  <h2 class="section-title">公共物證與記憶碎片</h2>
+  <div class="grid">
+    <div class="card"><h3>A. 公共物證</h3><ul>
+      <li>每輪開局由 LuLu 公布、攤在中央桌上的線索卡，以及每輪的大合照卡。</li>
+      <li>大家一起看，不用搜區域。</li>
+      <li>重置時<strong>全部收回</strong>，下一輪開局重新公布。</li></ul></div>
+    <div class="card"><h3>B. 記憶碎片</h3><ul>
+      <li>每人有一疊空白「記憶卡」。</li>
+      <li>合照後，從<strong>這一輪公布過</strong>的公共物證中選 1 張（不入鏡者、呱呱選 3 張），把重點抄在記憶卡上，<strong>每張最多 20 字</strong>，不能拍照。</li>
+      <li><strong>製造取捨：</strong>幾張關鍵線索被拆成兩半（相機、平板、健康 App、字條），而且有些只出現一輪（⏳），另有 3 張煙霧彈。每人能抄的有限，大家抄到的角度自然不同，討論時才拼得起來。</li>
+      <li>原始物證交回；記憶卡帶到下一輪，可以公開出示。</li>
+      <li>不選就沒有。第三輪結束後不必交回。</li>
+      <li>圓桌討論時，每人最多公開出示 <strong>2 張</strong>記憶卡。</li></ul></div>
+  </div>
+  <div class="rule"><strong>口頭陳述：</strong>沒有記憶卡、信封或現場物證支撐的說法，<strong>沒有證據效力</strong>。每輪討論時每人最多提出 <strong>1 條</strong>，開口前要先說「這是我記得的，沒有證據」。錨點、共犯、呱呱也一樣。呱呱的證詞卡和夢話不佔這 1 條，但同樣沒有證據效力，需要物證佐證。</div>
+  <p class="muted">信封是私人記憶，不算公共物證，不會被收回，也不佔記憶碎片名額。</p>
+</section>
+
+<section id="action">
+  <div class="section-kicker">ACTION CARDS</div>
+  <h2 class="section-title">第二輪行動卡</h2>
+  <p class="muted">以下結算表是主持人的裁量參考，玩家看不到。</p>
+  <ul>
+    <li>第二輪開始時，每人<strong>秘密</strong>寫一張行動卡交給 LuLu，可以不寫。</li>
+    <li><strong>玩家只知道範例：</strong>開場速查卡只寫「想干擾某件事或某個人」，並舉「跟蹤某人」、「查看某人的手機」兩例。其餘由玩家自己發想，下表只給 LuLu 裁量參考，<strong>不公開</strong>。</li>
+    <li>LuLu 依類型結算：①阻止、保護 → ②改變物品或事件 → ③調查 → ④23:59 的行動；同一類型再依交卡順序。兩人做同一件事，<strong>先交的人</strong>成功，後交的人得知「有人比你早一步」。</li>
+    <li>同一個目標最多被 2 張行動卡指定。</li>
+    <li><strong>核心規則：行動可以干擾局部的物品與互動，但無法取消 23:59 的合照節點與時間重置。</strong></li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>行動</th><th>結果</th></tr>
+    <tr><td>藏起相機</td><td>茶哥會發現相機不見，可以問人、要求藏的人交出來。23:59 前沒找回，三腳架上的平板照樣拍合照，迴圈照樣重置。藏相機的人會發現那台平板（得到「平板」線索）。</td></tr>
+    <tr><td>取消宵夜</td><td>安哥可以選擇堅持或改點別的。他的反應就是線索。</td></tr>
+    <tr><td>阻止餵藥</td><td><strong>優先結算</strong>，不受交卡順序影響。安哥這一輪的加量餵藥失效（也不算用掉他的一次機會）；給藥紀錄照樣出現。</td></tr>
+    <tr><td>跟蹤某人</td><td>LuLu 私下告訴你那個人 23:20–23:45 之間「看得到的行動」。</td></tr>
+    <tr><td>查看某人手機</td><td>對方可以同意或拒絕；拒絕本身會被大家看到。</td></tr>
+    <tr><td>23:59 不入鏡</td><td>允許。你的記憶沒被鎖，下一輪可以留 3 張記憶碎片。</td></tr>
+    <tr><td>其他</td><td>LuLu 依裁量原則判定：①合理就讓它發生，但只改變局部的物品或互動；②不能直接得到真相；③結果私下告訴本人，除非事情本來就會被大家看到；④拿不準時，給一個有點用、但需要再推理的結果。</td></tr>
+  </table></div>
+</section>
+
+<section id="guagua">
+  <div class="section-kicker">GUAGUA</div>
+  <h2 class="section-title">呱呱的狀態卡</h2>
+  <ul>
+    <li><strong>第一輪固定亢奮。</strong>第二、三輪開始時抽卡。</li>
+    <li><strong>加量餵藥：</strong>安哥<strong>整場最多成功 1 次</strong>，在第一或第二輪私下對 LuLu 說「餵藥」，呱呱<strong>下一輪</strong>強制嗜睡。被行動卡阻止則失效，也不算用掉。</li>
+    <li>劇情裡安哥每晚都會給呱呱嗜睡型感冒藥（所以呱呱 23:50 睡著）；「加量餵藥」是額外加重劑量，讓他下一輪白天也昏沉。</li>
+  </ul>
+  <div class="state">
+    <div class="card"><div class="big">🤪</div><h3>亢奮</h3><p>可以完整說話，但必須念出整張證詞卡：3 句裡有 1 句是燒糊塗的胡話。</p></div>
+    <div class="card"><div class="big">😴</div><h3>嗜睡</h3><p>回答問題只能用 5 個字以內，但<strong>仍然要念出當輪的證詞卡</strong>，並可以說一次「夢話」：從自己的信封或記憶卡裡，公開一條記憶。</p></div>
+  </div>
+</section>
+
+<section id="cast">
+  <div class="section-kicker">CAST · SEASON 2</div>
+  <h2 class="section-title">角色一覽</h2>
+  <div class="people">
+    <div class="who gm"><img src="images/mystery.jpg" alt=""><div><h4>LuLu <span class="tag gm">主持人</span></h4><div class="alias">影之強者</div><p>時間的旁觀者，不在劇情裡。「大家冷靜！都別動！」是重置訊號。</p></div></div>
+    <div class="who"><img src="images/kucha.jpg" alt=""><div><h4>茶哥</h4><div class="alias">C圈妹頭</div><p><b>遺憾：</b>今年沒拍出新代表作。<br><b>可疑：</b>每輪按快門；偷報名了 23:59 截止的比賽。</p></div></div>
+    <div class="who"><img src="images/mama.jpg" alt=""><div><h4>馬馬</h4><div class="alias">地下老闆</div><p><b>遺憾：</b>（見真相）<br><b>可疑：</b>23:00 在客廳收拾桌子；每輪把阿嚕排到合照正中間。</p></div></div>
+    <div class="who"><img src="images/gage.jpg" alt=""><div><h4>嘎哥</h4><div class="alias">資深 Coser</div><p><b>遺憾：</b>公文沒結案。<br><b>可疑：</b>23:00 在客廳；電話裡說「時間再多一點就好」；字條像他的公文正楷。</p></div></div>
+    <div class="who"><img src="images/alu.jpg" alt=""><div><h4>阿嚕</h4><div class="alias">自由靈魂</div><p><b>遺憾：</b>1/2 要回國外。<br><b>可疑：</b>23:00 在客廳；畫布背面寫「停在這一刻」；藏著單程機票。</p></div></div>
+    <div class="who"><img src="images/zirou.jpg?v=2" alt=""><div><h4>紫柔</h4><div class="alias">十年 C 圈大佬</div><p><b>遺憾：</b>想 cos 的角色沒出成。<br><b>可疑：</b>擦著跟某人同一瓶的金色亮片指甲油。</p></div></div>
+    <div class="who"><img src="images/ange.jpg" alt=""><div><h4>安哥</h4><div class="alias">辦桌型 Coser</div><p><b>遺憾：</b>今年都沒吃飽。<br><b>可疑：</b>每輪點一樣的宵夜；負責給呱呱吃藥。</p></div></div>
+    <div class="who"><img src="images/huajiang.jpg" alt=""><div><h4>花醬</h4><div class="alias">花生醬達人</div><p><b>遺憾：</b>業績差一罐。<br><b>可疑：</b>寫字習慣把句點畫成「●」，跟字條一樣。</p></div></div>
+    <div class="who"><img src="images/mystery.jpg" alt=""><div><h4>呱呱</h4><div class="alias">衰運目擊者</div><p><b>遺憾：</b>跨年得 A 型流感。<br><b>可疑：</b>說自己每次都記得，卻沒人信。</p></div></div>
+    <div class="who"><img src="images/jincheng.jpg" alt=""><div><h4>晉丞</h4><div class="alias">海報設計師</div><p><b>遺憾：</b>2027 海報畫不出來。<br><b>可疑：</b>大家會以為三腳架上的平板是他的。</p></div></div>
+    <div class="who"><img src="images/mystery.jpg" alt=""><div><h4>阿甫</h4><div class="alias">科技宅</div><p><b>遺憾：</b>2TB 手機快滿了。<br><b>可疑：</b>手機容量一直變少；沒申請夜間飛行。</p></div></div>
+  </div>
+</section>
+
+<section id="props">
+  <div class="section-kicker">PROPS</div>
+  <h2 class="section-title">道具清單</h2>
+  <div class="grid">
+    <div class="card"><h3>玩家用</h3><ul>
+      <li>劇本 10 本＋每人信封 3 個（晉丞多 1 個信封四）</li>
+      <li>空白記憶卡每人 6 張</li>
+      <li>行動卡每人 1 張、投票單每人 1 張</li>
+      <li>工作人員手環 2 條（馬馬、茶哥）</li>
+      <li>（選用）金色亮片指甲油：馬馬、紫柔擦，增加沉浸感，不是唯一證據</li></ul></div>
+    <div class="card"><h3>主持人用</h3><ul>
+      <li>線索卡（依真相區的公布表）</li>
+      <li>玩家規則速查卡 11 張（A4 單面）</li>
+      <li>大合照卡 2 張、相簿放大卡 1 張</li>
+      <li>呱呱狀態卡、亢奮證詞卡 A／B／C（卡面不標真假，解答另印在主持人劇本）</li>
+      <li>筆跡樣本卡（入住登記簿影本）、化妝包卡、海報修改紀錄卡、邀請卡原稿卡</li>
+      <li>煙火音效、空白 2027 海報、簽字筆</li></ul></div>
+  </div>
+</section>
+
+<section id="truth">
+  <div class="section-kicker">HOST ONLY</div>
+  <h2 class="section-title">真相與線索設計</h2>
+
+  <details class="spoiler">
+    <summary>真相：錨點、共犯、動機（主持人限定）</summary>
+    <div class="inner">
+      <div class="grid">
+        <div class="card"><h3><span class="tag anchor">錨點</span>馬馬</h3>
+          <p><strong>動機：</strong>好幾年來第一次全員到齊。她怕以後再也湊不齊，想留住這一晚。</p>
+          <p><strong>第 1 次：</strong>23:00 趁茶哥去洗手間，她邊收拾桌子邊把黃金底片記憶卡裝進相機；23:20 在客廳角落架好平板當備份機，並建立雲端相簿；23:40 在第一季字條背面寫下今晚的流程筆記；23:59 閉眼許願。</p>
+          <p><strong>之後每輪：</strong>她記得一切、能預知事件，但不能改變物理結果。她模仿嘎哥的公文正楷寫字條，卻改不掉句點畫成「●」的習慣。從第 3 次起，她每輪 23:36 還會用工作人員手環解鎖角落的民宿平板，把雲端海報的「2027」改成「今晚●」。</p></div>
+        <div class="card"><h3><span class="tag acc">共犯</span>安哥</h3>
+          <p><strong>動機：</strong>宵夜吃到飽。</p>
+          <p><strong>第 2 次的順序：</strong>23:30 覺得鹽酥雞「跟剛剛一模一樣」→ 23:35 被馬馬拉進廚房談好條件 → 23:45 依馬馬要求，把呱呱的藥換成會嗜睡的感冒藥（因為呱呱一直咳，合照不完美）→ 23:59 第一次在背後牽馬馬的手入鏡。所以從第 3 次起完整記得。</p>
+          <p><strong>反轉：</strong>第 1 次呱呱吃一般退燒藥，醒著入鏡，什麼都不記得。是安哥換的嗜睡藥讓呱呱第 2 次沒入鏡，才變成迴圈外的目擊者；之後安哥越想讓他閉嘴、越餵藥，呱呱就越一直記得。</p></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="spoiler">
+    <summary>誤導設計：嘎哥與阿嚕（主持人限定）</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <tr><th>嫌疑人</th><th>看起來可疑</th><th>第三輪怎麼排除</th></tr>
+        <tr><td>嘎哥</td><td>23:00 在客廳；電話說「時間再多一點就好」；字條是公文正楷</td><td>①筆跡樣本：嘎哥句點寫「。」，字條是「●」②空拍影片：第 1 次 23:59 他低頭看手機，沒有許願 ③電話講的是公文（他的秘密）</td></tr>
+        <tr><td>阿嚕</td><td>23:00 在客廳；畫布「停在這一刻」；1/2 單程機票；花醬聽到他說「如果時間能停在今晚就好了」</td><td>①空拍影片：第 1 次 23:59 他在陽台收畫具，<strong>沒入鏡</strong>，不可能是鏡頭前的許願者 ②阿嚕雲端「未分類」資料夾的自我筆記：第 2 次 23:10 寫「今晚好像發生過」，證明他第 1 次沒入鏡、第 2 次還記得 ③呱呱證詞 C 可佐證</td></tr>
+        <tr><td>晉丞（彩蛋）</td><td>大家會以為三腳架平板是他的</td><td>他自己的平板一直帶在身邊，23:58 還在存檔；三腳架那台是用工作人員手環解鎖的，他沒有手環</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="spoiler">
+    <summary>三條關鍵線索：各自證明一件事（主持人限定）</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <tr><th>要證明的事</th><th>線索</th><th>縮小到</th><th>來源</th></tr>
+        <tr><td>① 誰在 23:00 裝了記憶卡</td><td>卡槽蓋沾到金色亮片；化妝包卡顯示只有馬馬、紫柔有這瓶；紫柔 23:00–23:06 在房間 B 跟家人視訊（雲端通話紀錄），不可能在客廳</td><td>馬馬</td><td>茶哥信封三、紫柔信封一＋三、第三輪化妝包卡</td></tr>
+        <tr><td>② 誰寫了預知流程的字條（＝記得迴圈的人）</td><td>字條句點是「●」；筆跡樣本中只有馬馬、花醬這樣寫；23:40 花醬在廚房開直播洗碗（雲端限時動態，時間戳 23:38–23:44），不可能在客廳寫字</td><td>馬馬</td><td>嘎哥信封三、第三輪筆跡樣本卡、花醬信封三</td></tr>
+        <tr><td>③ 誰是許願的錨點</td><td>相簿放大卡：第 1 張沒人牽手；第 2 張起，安哥一直在背後牽著同一隻手，那隻手戴工作人員手環。手環只有馬馬和茶哥有，但茶哥每張都在最右邊剛跑進來。第 1 張就已經有願望，所以許願者是被牽的那一方。</td><td>馬馬</td><td>呱呱信封二（牽手規則）、第三輪中段的相簿放大卡、開場手環</td></tr>
+      </table></div>
+      <p style="margin-top:12px"><strong>輔助線索｜誰改了海報：</strong>海報修改紀錄（第二輪）寫著「今晚●」，用民宿共用平板改的 → 會畫「●」的是馬馬、花醬；晉丞信封三查到平板是用工作人員手環解鎖 → 戴手環的是馬馬、茶哥。兩邊都符合的只有馬馬。卡面不寫名字，第二輪也看不到手環，所以不會提早送答案。</p>
+      <p class="muted" style="margin-top:12px">三條線索各自都能獨立排除另一位嫌疑人，不依賴呱呱的隨機證詞卡；交叉比對則讓結論更穩。</p>
+      <p style="margin-top:12px"><strong>動機的直接證據：</strong>第三輪中段公布的邀請卡原稿，加上晉丞信封四（證明是馬馬寫的）。原稿裡有一句她後來要求刪掉的話：「這可能是我們最後一次全員到齊了，所以這次，我想把每個人都留在照片裡。」再加上字條與相簿說明，動機就有具體的個人證據。</p>
+      <div class="chain"><span>第一、二輪：懷疑嘎哥、阿嚕</span><i>→</i><span>第二輪：安哥記得迴圈</span><i>→</i><span>第三輪前段：排除嘎哥、阿嚕</span><i>→</i><span>①裝卡 ②字條</span><i>→</i><span>第三輪中段：③牽手</span><i>→</i><span>錨點是馬馬、共犯是安哥</span><i>→</i><span>邀請卡原稿</span><i>→</i><span>動機</span></div>
+    </div>
+  </details>
+
+  <details class="spoiler">
+    <summary>每輪公布的線索表（主持人限定）</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <tr><th>輪次</th><th>出處</th><th>線索卡</th></tr>
+      <tr><td>一起</td><td>客廳・相機</td><td>【相機 A｜快門】相機快門數 #8848。</td></tr>
+      <tr><td>⏳ 一</td><td>客廳・相機</td><td>【相機 B｜卡槽】記憶卡曾經被插反一次，卡槽口有新的刮痕。裝卡的人不太熟這台相機。</td></tr>
+      <tr><td>一起</td><td>客廳角落</td><td>【平板 A｜外觀】三腳架上的平板，螢幕鎖定，鏡頭對著沙發前的合照位置（23:20 後出現）。</td></tr>
+      <tr><td>⏳ 二</td><td>客廳角落</td><td>【平板 B｜設定】自動拍照：每晚 23:59；自動上傳到相簿「不要結束的夜晚」；登入帳號：民宿共用。</td></tr>
+      <tr><td>一起</td><td>沙發</td><td>【健康 App A｜睡眠】呱呱手機（雲端同步）：今晚 7 筆紀錄，第 2–7 筆都是 23:50 入睡、23:59 熟睡。</td></tr>
+      <tr><td>⏳ 一</td><td>沙發</td><td>【健康 App B｜第 1 筆】23:59 清醒、咳嗽中，心率偏高。</td></tr>
+      <tr><td>一起</td><td>陽台・無人機遙控器</td><td>遙控器螢幕：「雲端同步完成」，清單裡有 7 支檔名一模一樣的影片「1231_2355.mp4」。</td></tr>
+      <tr><td>一起</td><td>陽台・畫架</td><td>畫布背面的標題：「停在這一刻」。</td></tr>
+      <tr><td>⏳ 一</td><td>客廳桌上（23:40 後）</td><td>【字條①｜內容】第一季字條背面：「23:10 電話／23:30 宵夜／23:45 藥／23:59 合照。這次一定要完美●」</td></tr>
+      <tr><td>⏳ 一</td><td>茶哥的相機包</td><td>🌫️【煙霧彈】列印的投稿確認信：「攝影比賽收件截止 12/31 23:59，作品：跨年全員大合照。」</td></tr>
+      <tr><td>二起</td><td>廚房</td><td>安哥手機的外送通知：「這是您今晚第 9 次訂購同一品項：鹽酥雞。」</td></tr>
+      <tr><td>二起</td><td>沙發（23:45 後）</td><td>給藥紀錄單，護理師的字：「12/31 23:45 感冒藥（嗜睡型）1 包（第 9 次）」。</td></tr>
+      <tr><td>二起</td><td>房間 C</td><td>列印的機票：1/2 桃園出發，旅客阿嚕，單程。</td></tr>
+      <tr><td>二起</td><td>海報的雲端版本紀錄</td><td>【海報修改紀錄】23:32 版本：「2027 全員到齊」。23:36 版本：「2027」被觸控筆劃掉，旁邊手寫「今晚●」。編輯裝置：民宿共用平板。往前翻，還有好幾筆一模一樣的紀錄。</td></tr>
+      <tr><td>⏳ 二</td><td>客廳桌上（23:40 後）</td><td>【字條②｜筆跡特寫】只拍到最下面新多的一行：「再一次就好●」。字是工整的正楷，像公文；紙上有兩道對折痕，像被折小放進口袋過。</td></tr>
+      <tr><td>⏳ 二</td><td>陽台垃圾桶</td><td>🌫️【煙霧彈】揉爛的紙，潦草的字：「嘎哥，對不起，我沒說就要走了——」</td></tr>
+      <tr><td>⏳ 二</td><td>廚房冰箱</td><td>🌫️【煙霧彈】便利貼：「明天早上不要叫我起床●」</td></tr>
+      <tr><td>三①</td><td>客廳桌上</td><td>【字條③｜最後一行】「對不起，我只是不想散場●」</td></tr>
+      <tr><td>三①</td><td>房間 A</td><td>筆跡樣本卡（入住登記簿影本）：嘎哥「本人入住，謹此登記。」／馬馬「大家玩得開心●」／花醬「花生醬歡迎訂購●」／其他人沒寫句點。</td></tr>
+      <tr><td>三①</td><td>房間 B</td><td>化妝包卡：紫柔的化妝包、馬馬的化妝包，清單上都有「金色亮片指甲油」。</td></tr>
+      <tr><td>三②</td><td>客廳・平板</td><td>相簿放大卡（見上方③）。</td></tr>
+      <tr><td>三②</td><td>雲端的舊檔案</td><td>【邀請卡原稿】有一句被刪掉的話：「這可能是我們最後一次全員到齊了，所以這次，我想把每個人都留在照片裡。」（卡面不寫是誰的，由晉丞拆信封四說明）</td></tr>
+    </table></div>
+      <p class="muted">「一起」＝第一輪起每輪都公布；「二起」＝第二輪起每輪都公布；「三①」＝第三輪開局公布；「三②」＝第三輪討論中段才公布，<strong>開局時不要攤出來</strong>；「⏳」＝<strong>只在那一輪出現</strong>，卡面印「本輪限定」，下一輪就看不到了，想留就得抄進記憶卡。字條每輪只公布新多的那一行，前面的內容要靠記憶卡。玩家不搜區域，「出處」只是劇情上的位置。</p>
+      <p class="muted"><strong>數字每輪會累積：</strong>表上寫的是首次公布時的數字。無人機影片 7→8→9 支、健康 App 7→8→9 筆、外送與給藥第 9→10 次；相機快門永遠是 #8848。換卡方式見<a href="draft-season2-host.html#prep">主持人執行表</a>。</p>
+      <p class="muted">🌫️ 煙霧彈的真相（不公開）：投稿確認信是茶哥的秘密；揉爛的紙是阿嚕沒寄出的道別信；便利貼是花醬寫的（她的習慣）。三張都是真的，但跟迴圈無關。</p>
+    </div>
+  </details>
+</section>
+
+<section id="blind">
+  <div class="section-kicker">BLIND TEST</div>
+  <h2 class="section-title">玩家視角盲測</h2>
+  <details class="spoiler">
+    <summary>每輪結束時，玩家實際能推理到哪裡（主持人限定）</summary>
+    <div class="inner">
+      <div class="table-wrap"><table>
+        <tr><th>檢查點</th><th>玩家手上的資訊</th><th>合理的推論</th></tr>
+        <tr><td>第一輪結束</td><td>呱呱記得第 2–7 次、從第 2 次起每晚 23:59 都在睡；健康 App 顯示他第 1 次醒著、之後都睡著；字條預知了還沒發生的事，字像嘎哥；記憶卡裝好時客廳有嘎哥、阿嚕、馬馬；阿嚕的畫「停在這一刻」</td><td>迴圈是真的、可能跟合照有關；有人記得未來，嫌疑落在嘎哥，阿嚕動機可疑</td></tr>
+        <tr><td>第二輪結束</td><td>外送第 9 次、給藥紀錄第 9 次、花醬聽到安哥說「上次」；傳說與牽手規則；相簿 8 張與說明；平板是 23:20 由擦金色指甲的手架的；海報被人用民宿平板改成「今晚●」；阿嚕的機票</td><td>安哥記得迴圈（錨點或共犯）；改海報的人不是晉丞；記得的人可能是錨點本人或牽手的人；阿嚕嫌疑最高，嘎哥次之</td></tr>
+        <tr><td>第三輪排除輪結束</td><td>空拍第 1 次影片、阿嚕雲端「未分類」資料夾裡的自我筆記、筆跡樣本、花醬的限動、化妝包、紫柔的視訊紀錄、平板的手環解鎖紀錄</td><td>排除嘎哥、阿嚕、紫柔、花醬；裝卡、字條、海報都指向馬馬；還不能確定誰是共犯，也還不知道動機</td></tr>
+        <tr><td>第三輪結束</td><td>再加上相簿放大卡、邀請卡原稿、晉丞信封四</td><td>牽手的是馬馬和安哥，錨點與共犯確認；動機有原稿佐證</td></tr>
+      </table></div>
+      <h3 style="margin-top:16px">不同策略下遊戲是否還能進行</h3>
+      <ul>
+        <li><strong>第一輪就懷疑馬馬：</strong>沒有實證，她可以說謊；能點名她的物證都在第三輪才出現（第二輪的海報紀錄不寫是誰）。</li>
+        <li><strong>藏相機：</strong>平板照樣拍，迴圈照樣重置，藏的人反而得到平板線索。</li>
+        <li><strong>有人刻意不入鏡：</strong>下一輪多留記憶碎片，不影響主線。</li>
+        <li><strong>呱呱嗜睡：</strong>加量餵藥整場最多 1 次，嗜睡時仍要念證詞卡，也有夢話；所有排除與指認證據都有雲端或道具來源，不依賴證詞卡。</li>
+        <li><strong>安哥提早自首：</strong>只能證明他是共犯，他不能直接說出錨點是誰（劇本規定）。調查方仍需證據。</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="todo">
+  <div class="section-kicker">OPEN ITEMS</div>
+  <h2 class="section-title">待辦</h2>
+  <div class="todo"><ul>
+    <li>✅ 第一季真兇不是馬馬或安哥；✅ 安桑＝安哥。</li>
+    <li>錨點人選：目前為馬馬；若馬馬本人事先知道劇情，需改人選。</li>
+    <li>建議找 2–3 位不參加的朋友，用劇本檔和主持人執行表實際走一次盲測。</li>
+    <li>LuLu、呱呱、阿甫還沒有個人照片，目前用神秘人預設圖。</li>
+    <li>下一步：製作可列印的線索卡、筆跡樣本卡、記憶卡、投票單。</li>
+  </ul></div>
+</section>
+
+</main>
+<footer>馬馬娛樂公司 · 內部調查小組 · 第二季草案 v3</footer>
+</body>
+</html>

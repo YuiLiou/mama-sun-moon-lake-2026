@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>［舊版］草案｜第二季《最後一小時》角色劇本</title>
+<style>
+:root{--bg:#0b1421;--panel:#142338;--panel2:#1b2d43;--gold:#f6c96b;--cyan:#83d9e8;--text:#f4f6fa;--muted:#b9c6d5;--line:#30445b;--red:#e8838a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#294663 0,#0b1421 52%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.8}
+a{color:var(--cyan);text-underline-offset:4px}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+.draft-note{background:#3a2b24;border-bottom:1px solid #b87944;color:#ffe0b7;font-size:.9rem;padding:8px 16px;text-align:center}
+.hero{padding:56px 0 32px;text-align:center}
+.eyebrow,.kicker{letter-spacing:.2em;color:var(--gold);font-weight:700;font-size:.8rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3.4rem);line-height:1.2;margin:12px 0}
+.hero p{color:var(--muted);margin:6px auto;max-width:640px}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:24px 0 8px}
+.index a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.index a:hover{border-color:var(--gold)}
+.index img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.index small{display:block;color:var(--muted);font-size:.72rem;line-height:1.3}
+.common{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin:24px 0}
+.common h2{margin:0 0 8px;color:var(--gold);font-size:1.2rem}
+article.script{margin:48px 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#16263a,#0f1c2c);scroll-margin-top:16px}
+.s-head{display:flex;gap:18px;align-items:center;padding:22px 24px;background:#1b2d43;border-bottom:1px solid var(--line)}
+.s-head img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
+.s-head h2{margin:0;font-size:1.7rem;line-height:1.2}
+.s-head .alias{color:var(--muted);font-size:.9rem}
+.s-head .only{display:inline-block;margin-top:6px;font-size:.78rem;color:#ffe0b7;border:1px dashed #b87944;border-radius:999px;padding:1px 10px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:6px;vertical-align:middle}
+.tag.anchor{background:#5a2a33;color:#ffd0d5}.tag.acc{background:#5a4424;color:#ffe2b0}.tag.det{background:#1f4150;color:#c6f1fa}.tag.gm{background:#3b3360;color:#ddd5ff}
+.s-body{padding:8px 24px 24px}
+.s-body h3{color:var(--gold);font-size:1.02rem;margin:22px 0 6px;letter-spacing:.04em}
+.s-body p{margin:6px 0}
+.s-body ul,.s-body ol{margin:6px 0;padding-left:1.3em}.s-body li{margin:3px 0}
+.tl{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;margin:6px 0}
+.tl b{color:var(--cyan);font-variant-numeric:tabular-nums}
+.secret{border-left:3px solid var(--red);background:#22161b;padding:10px 14px;border-radius:0 12px 12px 0;margin:8px 0}
+.say{font-style:normal;background:#142338;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.must{border:1px solid #b87944;background:#3a2b24;color:#ffe0b7;border-radius:12px;padding:10px 14px;margin:8px 0}
+.env{display:grid;gap:12px;margin-top:10px}
+.env div{border:1px solid #8c7549;border-radius:14px;padding:12px 16px;background:repeating-linear-gradient(135deg,#1d2630 0 12px,#1a222b 12px 24px)}
+.env b{display:block;color:var(--gold);font-size:.85rem;letter-spacing:.08em;margin-bottom:2px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92rem}
+th{background:#1b2d43;color:var(--gold);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.t{color:var(--cyan);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.s-head{padding:18px}.s-body{padding:6px 18px 20px}}
+.cards div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#142338;font-size:.9rem}
+.cards b{color:var(--gold)}
+.top{display:block;text-align:right;font-size:.85rem;margin-top:12px}
+.wish{border:1px dashed var(--cyan);border-radius:12px;padding:10px 14px;margin:8px 0;color:#c6f1fa}
+.quick{border:2px solid var(--gold);border-radius:18px;padding:20px 24px;margin:24px 0;background:linear-gradient(145deg,#1f2c3c,#142338)}
+.quick h2{margin:0 0 4px;color:var(--gold);font-size:1.25rem}
+.quick .sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.qrules{display:grid;grid-template-columns:7.5em minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qrules b,.qrules span{padding:9px 12px;border-bottom:1px solid var(--line)}
+.qrules b{background:#1b2d43;color:var(--gold)}
+.qrules b:nth-last-child(2),.qrules span:last-child{border-bottom:0}
+.brief{display:grid;grid-template-columns:6.5em minmax(0,1fr);border:1px solid var(--gold);border-radius:12px;overflow:hidden;margin:16px 0 4px}
+.brief b,.brief span{padding:7px 12px;border-bottom:1px solid var(--line)}
+.brief b{background:#2a2418;color:var(--gold);font-size:.9rem}
+.brief b:nth-last-child(2),.brief span:last-child{border-bottom:0}
+@media(max-width:700px){.qrules,.brief{grid-template-columns:5.5em minmax(0,1fr)}}
+footer{padding:32px 0;color:var(--muted);text-align:center;font-size:.85rem}
+@media print{
+  body{background:#fff;color:#111}
+  .draft-note,.hero,.index,.top,footer{display:none}
+  article.script{break-before:page;border:none;background:#fff;margin:0}
+  .s-head{background:#fff;border-bottom:2px solid #111}
+  .s-head img{border-color:#111}
+  .s-head .alias,.muted{color:#444}
+  .s-body h3{color:#111}
+  .secret,.say,.must,.env div,.cards div,.common{background:#fff;color:#111;border-color:#888}
+  th{background:#eee;color:#111}td.t,.tl b{color:#111}
+  .env div{break-inside:avoid;border-style:dashed}
+  .quick{break-before:page;background:#fff;color:#111;border-color:#111}
+  .quick h2,.qrules b,.brief b{color:#111}
+  .qrules b,.brief b{background:#eee}
+  .quick .sub{color:#444}
+  .brief{border-color:#111}
+}
+</style>
+</head>
+<body>
+<div class="old-note" style="background:#8a2f3a;color:#fff;text-align:center;padding:10px 16px;font-weight:700">這是舊的完整版，僅供對照。正式使用請看 <a href="draft-season2-lite-scripts.html" style="color:#ffe2b0">精簡版玩家劇本</a></div>
+<div class="draft-note">📝 草案 v3：第二季角色劇本。每份劇本只能給該角色本人看；列印時每位角色會自動分頁。</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">SEASON 2 · CHARACTER SCRIPTS</div>
+  <h1>最後一小時<br>角色劇本</h1>
+  <p>10 位玩家劇本＋1 份主持人劇本。速查卡列印版見 <a href="draft-season2-rules.html">A4 速查卡</a>。規則總覽見 <a href="draft-season2-loop.html">設定檔</a>，當天流程見 <a href="draft-season2-host.html">主持人執行表</a>。</p>
+</header>
+
+<main class="wrap">
+
+<nav class="index" aria-label="角色目錄">
+  <a href="#quick"><span style="font-size:1.6rem;width:36px;text-align:center">📋</span><span>規則速查卡<small>每人一張</small></span></a>
+  <a href="#lulu"><img src="images/mystery.jpg" alt=""><span>LuLu<small>主持人</small></span></a>
+  <a href="#kucha"><img src="images/kucha.jpg" alt=""><span>茶哥<small>玩家</small></span></a>
+  <a href="#mama"><img src="images/mama.jpg" alt=""><span>馬馬<small>玩家</small></span></a>
+  <a href="#gage"><img src="images/gage.jpg" alt=""><span>嘎哥<small>玩家</small></span></a>
+  <a href="#alu"><img src="images/alu.jpg" alt=""><span>阿嚕<small>玩家</small></span></a>
+  <a href="#zirou"><img src="images/zirou.jpg?v=2" alt=""><span>紫柔<small>玩家</small></span></a>
+  <a href="#ange"><img src="images/ange.jpg" alt=""><span>安哥<small>玩家</small></span></a>
+  <a href="#huajiang"><img src="images/huajiang.jpg" alt=""><span>花醬<small>玩家</small></span></a>
+  <a href="#guagua"><img src="images/mystery.jpg" alt=""><span>呱呱<small>玩家</small></span></a>
+  <a href="#jincheng"><img src="images/jincheng.jpg" alt=""><span>晉丞<small>玩家</small></span></a>
+  <a href="#afu"><img src="images/mystery.jpg" alt=""><span>阿甫<small>玩家</small></span></a>
+</nav>
+
+<section class="common">
+  <h2>所有玩家共同的開場（每本劇本第一頁）</h2>
+  <p>黃金底片失竊案落幕了。大家看完雙碼頭舞台，回到游ㄚ嬤的鄰家民宿，窩在客廳等跨年。茶哥說 23:59 要用找回來的黃金底片記憶卡拍「2026 最後一張」全員大合照。安哥嚷著野菜沒吃飽，要點宵夜。呱呱得了 A 型流感，裹著毯子縮在沙發上。</p>
+  <p>LuLu 走到客廳中央：「大家冷靜，都別動。……現在是 23:00。<strong>今晚這一小時，已經是第 8 次了。</strong>」</p>
+  <p class="muted">規則請看下方的「玩家規則速查卡」。</p>
+</section>
+
+<section class="quick" id="quick">
+  <h2>玩家規則速查卡</h2>
+  <p class="sub">每人一張 A4。開場主持人只講這張卡，其他細節等你自己問、自己發現。</p>
+  <div class="qrules">
+    <b>目標</b><span>找出是誰讓今晚一直重來（<strong>錨點</strong>）、他為什麼這樣做（<strong>動機</strong>），以及誰在幫他（<strong>共犯</strong>）。你的劇本如果另有目標，以劇本為準。</span>
+    <b>迴圈</b><span>23:59 合照後，時間回到 23:00。物品、身體、事件全部恢復。</span>
+    <b>你的記憶</b><span>入鏡的人只剩既視感。公共物證重置時會收回，你只能挑 1 張線索卡，把重點抄進記憶卡帶走，<strong>最多 20 字</strong>。標「⏳本輪限定」的卡，下一輪就不會再出現。</span>
+    <b>誰記得比較多</b><span>沒入鏡的人，以及「牽著手入鏡的人」會記得更多。</span>
+    <b>說謊</b><span>可以隱瞞，但不能說謊（除非你的劇本特別允許）。</span>
+    <b>討論</b><span>每人最多公開出示 2 張記憶卡。沒有證據的說法每輪最多 1 條，要先說「這是我記得的，沒有證據」。</span>
+    <b>信封</b><span>私人記憶，不會被收回，要不要公開自己決定。每輪開始拆一個。</span>
+    <b>行動卡</b><span>第二輪開始時，可以秘密寫一張「想干擾某件事或某個人」的行動卡交給主持人，例如「跟蹤某人」、「查看某人的手機」。其他想法自己發揮，由主持人判定結果。</span>
+    <b>線索</b><span>不用到處找。每輪開始，主持人把這一輪的線索卡攤在桌上公布，大家一起看。</span>
+    <b>投票</b><span>第三輪結束後秘密投票，錨點和共犯各寫一人，不能投自己。錨點答對後，還要說中動機才算贏。</span>
+  </div>
+</section>
+
+
+<!-- ===================== LuLu ===================== -->
+<article class="script" id="lulu">
+  <div class="s-head"><img src="images/mystery.jpg" alt=""><div>
+    <h2>LuLu <span class="tag gm">主持人</span></h2>
+    <div class="alias">福委會小弟・影之強者</div>
+    <span class="only">主持人專用：含全部真相</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>主持人：不入鏡、不投票、不說謊</span><b>一句話人設</b><span>時間的旁觀者，口頭禪「大家冷靜！都別動！」</span><b>第一輪先盯</b><span>開場只講規則速查卡；其他規則等玩家明確問了再念規則卡</span></div>
+    <h3>你的身分</h3>
+    <p>你是「時間的旁觀者」，不在劇情裡、不入鏡、不投票、不說謊。你負責推進流程、公布線索、廣播事件、結算行動卡、判定結局。「大家冷靜！都別動！」是每輪的重置訊號。</p>
+
+    <h3>真相（不可洩漏）</h3>
+    <div class="secret">
+      <p><strong>錨點：馬馬。</strong>第 1 次（原始的跨年夜）23:00 她趁茶哥去洗手間，邊收拾桌子邊把黃金底片記憶卡裝進相機；23:20 在客廳角落架平板當備份機、建立雲端相簿；23:40 在第一季字條背面寫下流程筆記；23:59 閉眼許願「留住這一刻」。</p>
+      <p><strong>動機：</strong>好幾年來第一次全員到齊，她怕以後再也湊不齊。</p>
+      <p><strong>共犯：安哥。</strong>第 2 次：23:30 覺得鹽酥雞「跟剛剛一模一樣」→ 23:35 被馬馬拉進廚房談條件（宵夜吃到飽）→ 23:45 依馬馬要求把呱呱的藥換成會嗜睡的感冒藥 → 23:59 第一次在背後牽她的手入鏡。從第 3 次起完整記得。</p>
+      <p><strong>呱呱：</strong>第 1 次吃一般退燒藥、醒著入鏡，什麼都不記得。第 2 次起被安哥換成嗜睡藥，23:50 睡著沒入鏡，所以記得第 2–7 次。安哥製造了這個目擊者。</p>
+      <p><strong>阿嚕：</strong>第 1 次在陽台收畫具沒入鏡，所以第 2 次整晚覺得「發生過」，還傳了一則訊息給自己當筆記（自動備份到雲端「未分類」資料夾，他平常不打開）；第 2 次入鏡後就忘了。</p>
+    </div>
+
+    <h3>規則卡（只在玩家明確問「為什麼」時才念）</h3>
+    <p>開場只講「玩家規則速查卡」。速查卡只說「沒入鏡、牽手入鏡的人記得更多」，沒說<strong>為什麼</strong>；「雲端不會重置」則完全不提。這兩件事要讓玩家<strong>自己拼出來</strong>，開場不解釋，被問到時也只念下表的句子，<strong>不延伸、不確認玩家推理的對錯</strong>。每個問題有兩段：第一次被問念「第一段」；玩家已經自己說出關鍵（例如「都在雲端」、「跟合照有關」）再問時，才念「第二段」。</p>
+    <div class="table-wrap"><table>
+      <tr><th>玩家問</th><th>第一段</th><th>第二段</th></tr>
+      <tr><td>為什麼這些紀錄沒有被重置？</td><td>「你們看看，這些東西有什麼共同點。」</td><td>「存在湖區以外的東西，時間管不到。」</td></tr>
+      <tr><td>為什麼呱呱會記得？／怎樣才能記得？</td><td>「呱呱說，他從第 2 次起，每晚 23:59 都在沙發上睡著。」</td><td>「被拍進 23:59 合照的人，記憶會留在照片裡。」</td></tr>
+      <tr><td>為什麼東西和身體都恢復了？</td><td colspan="2">「這一小時裡的一切，都會回到 23:00。」</td></tr>
+      <tr><td>可以取消合照或阻止重置嗎？</td><td colspan="2">「23:59 一定會到，快門一定會響。」</td></tr>
+      <tr><td>牽手、許願是怎麼回事？</td><td colspan="2">「傳說是這麼說的。」（只有呱呱信封二有傳說全文）</td></tr>
+    </table></div>
+    <ul>
+      <li>不要說「唯一」：第 1 次阿嚕也沒入鏡。</li>
+      <li>有人 23:59 刻意不入鏡時，什麼都不要解釋。抄記憶卡時只私下告訴他：「你可以多抄 2 張。」讓他自己體會。</li>
+      <li>任何玩家（包括馬馬）都不能要求你直接改寫結果。</li>
+    </ul>
+    <details style="margin-top:8px"><summary class="muted">主持人自己要懂的完整規則（不念給玩家）</summary>
+    <ul>
+      <li>23:59 被拍進當晚合照（相機或三腳架平板）的人，記憶會被鎖住。</li>
+      <li>錨點、與錨點牽手入鏡的人、沒入鏡的人，記憶完整保留；沒入鏡者的記憶保留到下一次入鏡為止。</li>
+      <li>身體和物品一律重置，只有記憶例外。雲端資料不受迴圈影響。</li>
+      <li>23:59 的合照節點與時間重置無法取消；局部的物品與互動可以被干擾。錨點只多了預知能力。</li>
+    </ul></details>
+
+    <h3>事前準備</h3>
+    <ul>
+      <li>10 本劇本、每人 3 個信封（晉丞多 1 個信封四）、每人 6 張空白記憶卡、行動卡、投票單。</li>
+      <li>開場發<strong>工作人員手環</strong>給馬馬（主辦）和茶哥（攝影），兩人全程戴著。劇情設定：手環可以感應解鎖民宿共用平板（只有你和馬馬、茶哥知道）。</li>
+      <li>（選用）請馬馬、紫柔擦金色亮片指甲油。只是加分，不是唯一證據。</li>
+      <li>場景線索卡、大合照卡 2 張、相簿放大卡、筆跡樣本卡、化妝包卡、邀請卡原稿卡、證詞卡 A／B／C（卡面不標真假）、狀態卡。</li>
+      <li>煙火音效、空白 2027 海報、簽字筆。</li>
+    </ul>
+
+    <h3>每輪公布的線索卡</h3>
+    <p>玩家不搜區域。每輪開局時，你把這一輪的線索卡全部攤在中央桌上，<strong>只唸新出現的</strong>，其他的說「每輪都有的線索也在桌上」。上一輪的 ⏳ 卡已經收走，不要再拿出來；玩家想用，只能靠記憶卡。「出處」只是劇情上它在哪裡，唸卡時順口帶到即可。</p>
+    <div class="table-wrap"><table>
+      <tr><th>輪次</th><th>出處</th><th>線索卡內容</th></tr>
+      <tr><td>一起</td><td>客廳・相機</td><td>【相機 A｜快門】相機快門數 #8848。</td></tr>
+      <tr><td>⏳ 一</td><td>客廳・相機</td><td>【相機 B｜卡槽】記憶卡曾經被插反一次，卡槽口有新的刮痕。裝卡的人不太熟這台相機。</td></tr>
+      <tr><td>一起</td><td>客廳角落</td><td>【平板 A｜外觀】三腳架上的平板，螢幕鎖定，鏡頭對著沙發前的合照位置（23:20 後出現）。</td></tr>
+      <tr><td>⏳ 二</td><td>客廳角落</td><td>【平板 B｜設定】自動拍照：每晚 23:59；自動上傳到相簿「不要結束的夜晚」；登入帳號：民宿共用。</td></tr>
+      <tr><td>一起</td><td>沙發</td><td>【健康 App A｜睡眠】呱呱手機（雲端同步）：今晚 7 筆紀錄，第 2–7 筆都是 23:50 入睡、23:59 熟睡。</td></tr>
+      <tr><td>⏳ 一</td><td>沙發</td><td>【健康 App B｜第 1 筆】23:59 清醒、咳嗽中，心率偏高。</td></tr>
+      <tr><td>一起</td><td>陽台・無人機遙控器</td><td>遙控器螢幕：「雲端同步完成」，清單裡有 7 支檔名一模一樣的影片「1231_2355.mp4」。</td></tr>
+      <tr><td>一起</td><td>陽台・畫架</td><td>畫布背面的標題：「停在這一刻」。</td></tr>
+      <tr><td>⏳ 一</td><td>客廳桌上（23:40 後）</td><td>【字條①｜內容】第一季字條背面：「23:10 電話／23:30 宵夜／23:45 藥／23:59 合照。這次一定要完美●」</td></tr>
+      <tr><td>⏳ 一</td><td>茶哥的相機包</td><td>🌫️【煙霧彈】列印的投稿確認信：「攝影比賽收件截止 12/31 23:59，作品：跨年全員大合照。」</td></tr>
+      <tr><td>二起</td><td>廚房</td><td>安哥手機的外送通知：「這是您今晚第 9 次訂購同一品項：鹽酥雞。」</td></tr>
+      <tr><td>二起</td><td>沙發（23:45 後）</td><td>給藥紀錄單，護理師的字：「12/31 23:45 感冒藥（嗜睡型）1 包（第 9 次）」。</td></tr>
+      <tr><td>二起</td><td>房間 C</td><td>列印的機票：1/2 桃園出發，旅客阿嚕，單程。</td></tr>
+      <tr><td>二起</td><td>海報的雲端版本紀錄</td><td>【海報修改紀錄】23:32 版本：「2027 全員到齊」。23:36 版本：「2027」被觸控筆劃掉，旁邊手寫「今晚●」。編輯裝置：民宿共用平板。往前翻，還有好幾筆一模一樣的紀錄。</td></tr>
+      <tr><td>⏳ 二</td><td>客廳桌上（23:40 後）</td><td>【字條②｜筆跡特寫】只拍到最下面新多的一行：「再一次就好●」。字是工整的正楷，像公文；紙上有兩道對折痕，像被折小放進口袋過。</td></tr>
+      <tr><td>⏳ 二</td><td>陽台垃圾桶</td><td>🌫️【煙霧彈】揉爛的紙，潦草的字：「嘎哥，對不起，我沒說就要走了——」</td></tr>
+      <tr><td>⏳ 二</td><td>廚房冰箱</td><td>🌫️【煙霧彈】便利貼：「明天早上不要叫我起床●」</td></tr>
+      <tr><td>三①</td><td>客廳桌上</td><td>【字條③｜最後一行】「對不起，我只是不想散場●」</td></tr>
+      <tr><td>三①</td><td>房間 A</td><td>筆跡樣本卡（入住登記簿影本）：嘎哥「本人入住，謹此登記。」／馬馬「大家玩得開心●」／花醬「花生醬歡迎訂購●」／其他人沒寫句點。</td></tr>
+      <tr><td>三①</td><td>房間 B</td><td>化妝包卡：紫柔的化妝包、馬馬的化妝包，清單上都有「金色亮片指甲油」。</td></tr>
+      <tr><td>三②</td><td>客廳・平板</td><td>相簿放大卡（見下方）。</td></tr>
+      <tr><td>三②</td><td>雲端的舊檔案</td><td>【邀請卡原稿】有一句被刪掉的話：「這可能是我們最後一次全員到齊了，所以這次，我想把每個人都留在照片裡。」（卡面不寫是誰的，由晉丞拆信封四說明）</td></tr>
+    </table></div>
+    <p class="muted">「一起」＝第一輪起每輪都公布；「二起」＝第二輪起每輪都公布；「三①」＝第三輪開局公布；「三②」＝第三輪討論中段才公布，<strong>開局時不要攤出來</strong>；「⏳」＝<strong>只在那一輪出現</strong>，卡面印「本輪限定」，下一輪就看不到了，想留就得抄進記憶卡。字條每輪只公布新多的那一行，前面的內容要靠記憶卡。第三輪不重置，所以沒有⏳卡。第三輪交談只有 6 分鐘，事件快速廣播即可。</p>
+    <p class="muted"><strong>數字每輪會累積：</strong>表上寫的是首次公布時的數字。無人機影片 7→8→9 支、健康 App 7→8→9 筆、外送與給藥第 9→10 次；相機快門永遠是 #8848。換卡方式見<a href="draft-season2-host.html#prep">主持人執行表</a>。</p>
+    <p class="muted">海報修改紀錄的真相（不公開）：從第 3 次起，馬馬每輪 23:36 都用工作人員手環解鎖角落那台民宿平板，打開雲端的海報檔改字。第 1、2 次沒有這筆紀錄。</p>
+    <p class="muted">🌫️ 煙霧彈的真相（不公開）：投稿確認信是茶哥的秘密；揉爛的紙是阿嚕沒寄出的道別信；便利貼是花醬寫的（她的習慣）。三張都是真的，但跟迴圈無關。</p>
+    <div class="cards">
+      <div><b>合照 1（第一輪結束）</b><br>大家擠在一起比 YA。阿嚕被安排在正中間，卻轉頭看著湖面。茶哥在最右邊，剛跑進來的樣子。沙發上的呱呱沒入鏡。</div>
+      <div><b>合照 2（第二輪結束）</b><br>構圖幾乎一模一樣。阿嚕眼眶紅紅的；嘎哥低頭在看手機；茶哥一樣在最右邊。</div>
+      <div><b>相簿放大卡（第三輪中段）</b><br>平板拍的 9 張合照放大。第 1 張：沒有人牽手。第 2 張起：安哥的右手都藏在背後，牽著旁邊一個人的手，那隻手的手腕上戴著<strong>工作人員手環</strong>，臉被閃光燈反光擋住。茶哥每張都在最右邊。</div>
+    </div>
+
+    <h3>流程與台詞</h3>
+    <div class="table-wrap"><table>
+      <tr><th>現實時間</th><th>階段</th><th>你要做的事</th></tr>
+      <tr><td class="t">21:30</td><td>序章（15 分）</td><td>發規則速查卡，只講這張卡（3 分鐘）；念共同開場、發劇本與手環；玩家先讀劇本最上方的三行摘要，再讀全文（5 分鐘）；每人 1 分鐘自我介紹。</td></tr>
+      <tr><td class="t">21:45</td><td>第一輪（25 分）</td><td>開局：「第 8 次，23:00。拆開信封一。」公布本輪線索卡。呱呱固定亢奮，念證詞卡 A。開局 4 分、交談 11 分、討論 7 分、合照與重置 3 分。</td></tr>
+      <tr><td class="t">22:10</td><td>第二輪（25 分）</td><td>開局：「第 9 次。拆開信封二。」宣布：「這一輪，每個人可以秘密寫一張行動卡給我，想干擾某件事或某個人都可以，例如跟蹤某人、查看某人的手機。其他的自己想。」收行動卡（1 分鐘內寫完）。公布本輪線索卡（只唸新的）。呱呱抽卡（被加量餵藥則嗜睡），不論狀態都念證詞卡 B。</td></tr>
+      <tr><td class="t">22:35</td><td>第三輪（20 分）</td><td>分兩階段公布線索，見下方「第三輪分段流程」。<strong>不拍合照、不重置</strong>。</td></tr>
+      <tr><td class="t">22:55</td><td>投票（10 分）</td><td>收秘密投票單、開票；錨點正確則給調查方 60 秒，派代表說動機；公布真相。</td></tr>
+      <tr><td class="t">23:05</td><td>結局儀式（15 分）</td><td>見下方。</td></tr>
+      <tr><td class="t">23:20</td><td>緩衝（10 分）</td><td>超時用。來不及的話，結局儀式可以帶到碼頭完成。</td></tr>
+      <tr><td class="t">23:30</td><td>出發</td><td>全員走到碼頭。</td></tr>
+    </table></div>
+    <h3>第三輪分段流程（共 20 分）</h3>
+    <div class="table-wrap"><table>
+      <tr><th>時間</th><th>步驟</th><th>你要做的事</th></tr>
+      <tr><td class="t">22:35</td><td>第一階段開局（3 分）</td><td>「第 10 次。拆開信封三。」公布「三①」的卡：字條③、筆跡樣本、化妝包。呱呱抽卡，不論狀態都念證詞卡 C。說：「先不用急著找人，先想想<strong>誰不可能</strong>。」</td></tr>
+      <tr><td class="t">22:38</td><td>自由交談（6 分）</td><td>剩 1 分鐘時提醒：「等一下每個人都要說一句。」</td></tr>
+      <tr><td class="t">22:44</td><td>排除輪（4 分）</td><td>從呱呱開始輪流，每人約 20 秒，說一句：「我認為＿＿不可能，因為＿＿。」理由要來自桌上的卡、信封或記憶卡，不佔口頭陳述的 1 條。沒想到可以說「我同意誰」，但不能整個跳過。</td></tr>
+      <tr><td class="t">22:48</td><td>第二階段公布（2 分）</td><td>「等一下。角落的平板亮了，雲端還跳出一個舊檔案。」公布「三②」的卡：相簿放大卡、邀請卡原稿。請晉丞拆信封四，念出來。</td></tr>
+      <tr><td class="t">22:50</td><td>最後指認（5 分）</td><td>自由討論：錨點是誰、共犯是誰、為什麼。時間到直接投票。</td></tr>
+    </table></div>
+    <div class="say"><strong>合照與重置台詞：</strong>「23:59，茶哥請按下定時快門。」（倒數 10 秒，大家入鏡，想不入鏡的人可以走開）（快門聲）「大家冷靜！都別動！」（煙火音效）「……時鐘又回到 23:00 了。請從桌上選一張線索，抄進記憶卡。抄完，物證全部收回。」</div>
+
+    <h3>每輪事件廣播</h3>
+    <div class="table-wrap"><table>
+      <tr><th>遊戲時間</th><th>廣播</th></tr>
+      <tr><td class="t">23:00</td><td>「時鐘響了，現在是 23:00。茶哥起身去洗手間。」</td></tr>
+      <tr><td class="t">23:10</td><td>「陽台傳來嘎哥講電話的聲音：『本席認為……只要時間再多一點就好。』」</td></tr>
+      <tr><td class="t">23:20</td><td>「阿甫的無人機在湖面上試飛。」（平板卡開局已公布）</td></tr>
+      <tr><td class="t">23:30</td><td>「門鈴響了，宵夜送到。花醬打開了花生醬。」</td></tr>
+      <tr><td class="t">23:40</td><td>（不廣播；字條卡開局已公布）</td></tr>
+      <tr><td class="t">23:45</td><td>「安哥倒了一杯水，拿藥給呱呱。」（第二輪起，給藥紀錄卡開局已公布）</td></tr>
+      <tr><td class="t">23:50</td><td>「呱呱睡著了。阿嚕的湖景畫畫完最後一筆。」</td></tr>
+      <tr><td class="t">23:55</td><td>「阿甫的無人機自動升空，準備拍煙火。」</td></tr>
+      <tr><td class="t">23:58</td><td>「晉丞的平板跳出：檔案已儲存。」</td></tr>
+      <tr><td class="t">23:59</td><td>「茶哥設好 10 秒定時：『大家過來！』」</td></tr>
+    </table></div>
+
+    <h3>呱呱的狀態卡</h3>
+    <ul>
+      <li>第一輪固定亢奮。第二、三輪開始時抽卡。</li>
+      <li><strong>加量餵藥整場最多成功 1 次：</strong>安哥在第一或第二輪私下對你說「餵藥」，呱呱下一輪強制嗜睡。有人用行動卡阻止就失效，也不算用掉；阻止餵藥的行動卡<strong>優先結算</strong>。</li>
+      <li><strong>亢奮：</strong>可以完整說話，念出當輪證詞卡。<strong>嗜睡：</strong>回答問題只能 5 個字以內，但<strong>仍然要念當輪證詞卡</strong>，另外可以說一次夢話，公開自己的一條記憶。</li>
+      <li><strong>口頭陳述管控：</strong>每輪討論時每人最多 1 條沒有物證的說法，且要先聲明「這是我記得的，沒有證據」。有人違規，你就提醒「這條沒有證據效力」。</li>
+    </ul>
+    <div class="cards">
+      <div><b>證詞卡 A</b><br>①第 2 次，安哥吃到一半大叫「這塊雞跟剛剛一模一樣！」，然後被某個人拉進廚房。<br>②第 4 次，嘎哥在相機旁邊鬼鬼祟祟。<br>③從第 2 次起，每次 23:59 我都在睡覺，沒入鏡。</div>
+      <div><b>證詞卡 B</b><br>①第 3 次，有人一個人在陽台哭，我只看到背影，站在阿嚕的畫架旁邊。<br>②第 5 次的 23:40，花醬一直在廚房洗碗。<br>③第 6 次，晉丞把海報貼在大門口。</div>
+      <div><b>證詞卡 C</b><br>①第 6 次，阿嚕說「這幅畫我畫過了」。<br>②第 2 次的 23:10，阿嚕跑去問嘎哥「今晚是不是發生過？」，被嘎哥笑他喝醉。<br>③第 7 次，我看到 LuLu 在湖上划船。</div>
+    </div>
+    <p class="muted">上面三張是要印給呱呱的卡面，不標真假。解答只在下表，<strong>不要跟卡片印在同一頁</strong>。</p>
+    <div class="table-wrap"><table>
+      <tr><th>卡</th><th>①</th><th>②</th><th>③</th></tr>
+      <tr><td>A</td><td>真</td><td>假</td><td>真</td></tr>
+      <tr><td>B</td><td>真（是馬馬）</td><td>真</td><td>假</td></tr>
+      <tr><td>C</td><td>真</td><td>真（可排除阿嚕）</td><td>假</td></tr>
+    </table></div>
+
+    <h3>行動卡結算（第二輪）</h3>
+    <p>玩家只從速查卡知道兩個範例（跟蹤、查手機），其餘自己發想。下表是<strong>你的裁量參考，不要念給玩家聽</strong>，也不要提示「可以藏相機、可以阻止餵藥、可以不入鏡」。</p>
+    <ul>
+      <li><strong>裁量原則：</strong>①合理就讓它發生，但只改變局部的物品或互動；②不能直接得到真相（例如「看馬馬的心」不行）；③結果私下告訴本人，除非事情本來就會被大家看到；④拿不準時，給一個有點用、但需要再推理的結果。</li>
+      <li>秘密交卡。結算順序：①阻止、保護 → ②改變物品或事件 → ③調查 → ④23:59 的行動；同一類型再依交卡順序。同一件事先交的人成功；同一目標最多 2 張。各種特殊情況見<a href="draft-season2-host.html#cases">主持人執行表</a>。</li>
+      <li><strong>行動可以干擾局部的物品與互動，但無法取消 23:59 的合照節點與時間重置。</strong></li>
+    </ul>
+    <div class="table-wrap"><table>
+      <tr><th>行動</th><th>結果</th></tr>
+      <tr><td>藏起相機</td><td>告訴茶哥「相機不見了」，他可以問人、要求藏的人交出來。23:59 前沒找回，三腳架平板照樣拍、照樣重置。私下告訴藏相機的人：「你注意到客廳角落有一台平板架在三腳架上，對著合照位置。」</td></tr>
+      <tr><td>取消宵夜</td><td>私下告訴安哥，讓他自己選擇堅持或改點。</td></tr>
+      <tr><td>阻止餵藥</td><td><strong>優先結算</strong>。安哥這一輪的加量餵藥失效，也不算用掉；給藥紀錄照樣出現。</td></tr>
+      <tr><td>跟蹤某人</td><td>私下告訴他對方 23:20–23:45 看得到的行動。跟蹤馬馬：「23:20 她在客廳角落弄平板，23:36 又走回平板前拿著觸控筆，23:40 在桌邊寫了什麼，你沒看清楚。」跟蹤安哥：「23:40 他在廚房擦盤子，23:45 拿藥給呱呱、寫了一張單子。」</td></tr>
+      <tr><td>查看手機</td><td>對方可以同意或拒絕。</td></tr>
+      <tr><td>23:59 不入鏡</td><td>允許，下一輪可以留 3 張記憶碎片。</td></tr>
+      <tr><td>表上沒有的</td><td>依裁量原則判定。</td></tr>
+    </table></div>
+
+    <h3>小任務答案（主持人對照用）</h3>
+    <p>投票時，請大家把小任務的答案和<strong>一個證據</strong>寫在投票單背面，公布真相時一起核對。答對是個人成就，不影響勝負。</p>
+    <div class="table-wrap"><table>
+      <tr><th>角色</th><th>答案</th><th>查得到的證據</th></tr>
+      <tr><td>茶哥</td><td>馬馬裝的記憶卡</td><td>卡槽蓋的金色亮片＋化妝包卡＋紫柔 23:00 的視訊紀錄</td></tr>
+      <tr><td>嘎哥</td><td>馬馬模仿他的字</td><td>字條的「●」＋筆跡樣本卡＋花醬 23:40 的限時動態</td></tr>
+      <tr><td>阿嚕</td><td>第 1 次 23:59 在陽台收畫具</td><td>阿甫第 1 次的空拍影片，或自己的雲端筆記</td></tr>
+      <tr><td>紫柔</td><td>架平板的是馬馬</td><td>信封二看到的金色亮片指甲＋化妝包卡</td></tr>
+      <tr><td>花醬</td><td>馬馬也把句點畫成「●」</td><td>筆跡樣本卡</td></tr>
+      <tr><td>呱呱</td><td>至少 3 個人公開說「我相信呱呱」</td><td>你當場計數</td></tr>
+      <tr><td>晉丞</td><td>馬馬改了海報</td><td>海報修改紀錄的「今晚●」（馬馬或花醬）＋平板是用工作人員手環解鎖（馬馬或茶哥）→ 兩邊都符合的只有馬馬</td></tr>
+      <tr><td>阿甫</td><td>馬馬建立了相簿</td><td>相簿由民宿共用平板建立＋紫柔看到的手，或晉丞信封三的手環解鎖紀錄</td></tr>
+    </table></div>
+
+    <h3>投票與判定</h3>
+    <ul>
+      <li>10 人各交一張秘密投票單：錨點、共犯各一人，<strong>不能投自己</strong>。</li>
+      <li>各以最高票決定。最高票平手時，只在平手的人之間舉手重投一次（10 秒）；再平手才算指認失敗。</li>
+      <li>錨點正確時，調查方討論 60 秒，派一位代表說動機。只檢查兩個關鍵，都提到就算對：①<strong>全員到齊</strong> ②<strong>怕以後湊不齊／怕失去</strong>。</li>
+    </ul>
+    <div class="table-wrap"><table>
+      <tr><th>結果</th><th>結局台詞</th></tr>
+      <tr><td>錨點＋動機＋共犯</td><td>🌟「完美結局。」請馬馬念自白，安哥也承認。</td></tr>
+      <tr><td>錨點＋動機</td><td>🎆「迴圈打破了。」請馬馬念自白；安哥默默吃完最後一塊鹽酥雞。</td></tr>
+      <tr><td>錨點對、動機錯</td><td>🔁 馬馬：「你們不懂……」閉上眼睛。「時鐘，又回到 23:00。」</td></tr>
+      <tr><td>錨點錯或平手</td><td>🕰️「大家冷靜，都別動。2026，繼續。」</td></tr>
+    </table></div>
+    <p class="muted">不論勝負，最後都公布完整真相，再進入結局儀式。安哥若自首且調查方勝利，另得個人成就「宵夜結局」。</p>
+
+    <h3>結局儀式（23:05–23:20）</h3>
+    <ol>
+      <li>攤開空白的 2027 海報。</li>
+      <li>每個人輪流說出一件<strong>最想帶進 2027 的事</strong>，寫在海報上並簽名（每本劇本最後都有範例，可以照念，也可以說自己的）。</li>
+      <li>最後由馬馬說，寫在海報正中間。</li>
+      <li>茶哥宣布：「這次我們不在 23:59 拍。00:00:01，碼頭見。」</li>
+      <li>帶著海報，全員走到碼頭看真正的煙火。</li>
+    </ol>
+  </div>
+</article>
+
+<!-- ===================== 茶哥 ===================== -->
+<article class="script" id="kucha">
+  <div class="s-head"><img src="images/kucha.jpg" alt=""><div>
+    <h2>茶哥 <span class="tag det">調查方</span></h2>
+    <div class="alias">傳說攝影・C圈妹頭</div>
+    <span class="only">只給茶哥本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>自負的傳說攝影師，想讓今晚的合照成為新代表作</span><b>第一輪先盯</b><span>23:00 你去洗手間時，是誰把記憶卡裝進相機</span></div>
+    <h3>角色介紹</h3>
+    <p>聲名遠播的傳說級攝影師，早年拍紅了嘎哥、阿嚕、馬馬、安哥、花醬。第一季失竊的黃金底片記憶卡就是你的，今晚終於拿回來了。今晚你是攝影工作人員，戴著<strong>工作人員手環</strong>。這種手環可以感應解鎖民宿共用平板，但你今晚沒碰過那台平板。</p>
+    <h3>你的 2026</h3>
+    <p>一整年沒拍出新的經典作品，圈子裡開始有人說你過氣了。今晚這張全員大合照，你想讓它成為新代表作。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>把相機留在客廳桌上，去洗手間。回來時記憶卡已經裝好了。</span>
+      <b>23:10</b><span>在客廳測光，找合照的最佳位置。</span>
+      <b>23:30</b><span>吃了幾塊鹽酥雞。</span>
+      <b>23:50</b><span>喊大家準備：「十分鐘後拍照喔！」</span>
+      <b>23:59</b><span>設 10 秒定時，跑到最右邊入鏡。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">你偷偷把今晚的大合照報名了攝影比賽，截止時間是 12/31 23:59。怕被笑「過氣了還在比賽」，所以沒說。也因為這樣，你看起來好像有理由希望時間停在截止之前。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出 23:00 是誰幫你裝了記憶卡。</li>
+      <li><strong>規則：</strong>你負責按快門。相機不見時可以問人、要求藏的人交出來；拿不回來也沒關係，迴圈照樣會重置。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>對攝影很自負，看到人就想拍。「這張黃金底片裡的照片，可全是我親自掌鏡的……」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>23:00 你去洗手間，回來時黃金底片記憶卡已經裝進相機了，不知道是誰裝的。你離開前，客廳裡有嘎哥和阿嚕在聊天、馬馬在收拾桌子，呱呱在沙發上睡死了。</div>
+      <div><b>信封二｜第二輪拆</b>你檢查相機，快門數停在 #8848，跟上一輪一模一樣。每輪 23:59 拍的那張照片根本沒存進去，像被時間帶走了。</div>
+      <div><b>信封三｜第三輪拆</b>你再仔細檢查相機，卡槽蓋上沾到一點<strong>金色亮片</strong>，像指甲油。你自己沒擦指甲油，而裝卡的人一定碰過這裡。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年還有人願意站在我的鏡頭前。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 馬馬 ===================== -->
+<article class="script" id="mama">
+  <div class="s-head"><img src="images/mama.jpg" alt=""><div>
+    <h2>馬馬 <span class="tag anchor">錨點</span></h2>
+    <div class="alias">福委會主席・地下老闆</div>
+    <span class="only">只給馬馬本人看：你是錨點</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>錨點（讓今晚重來的人），目標是不被指認</span><b>一句話人設</b><span>熱情又很會裝傻的主辦人</span><b>第一輪先盯</b><span>照「每輪固定行動」走，別讓人把字條和你連在一起</span></div>
+    <h3>你的真實身分</h3>
+    <div class="secret"><strong>你就是讓時間停住的人。</strong>你可以說謊。勝利條件：不被正確指認，或動機不被說中。</div>
+    <h3>角色介紹</h3>
+    <p>福委會主席，也是馬馬娛樂真正的地下老闆，今晚的跨年活動是你一手策劃的。你是主辦人，戴著<strong>工作人員手環</strong>；指甲擦著<strong>金色亮片指甲油</strong>。你寫字習慣把句點畫成實心的「●」。</p>
+    <h3>你的 2026（真正的動機）</h3>
+    <p>這幾年大家各奔東西：阿嚕旅居國外，晉丞在東部，其他人被工作追著跑。今晚是好幾年來第一次全員到齊。你寫邀請卡時差點寫出心裡話：「這可能是我們最後一次全員到齊了。」後來請晉丞刪掉了。</p>
+    <h3>第 1 次（原始的跨年夜）你做了什麼</h3>
+    <ul>
+      <li>你聽過黃金底片的傳說：23:59 快門按下時，鏡頭前有人真心許願「留住這一刻」，時間就會停在這一小時。</li>
+      <li>23:00 趁茶哥去洗手間，你邊收拾桌子邊把記憶卡裝進相機。嘎哥和阿嚕在聊天，沒注意到你。</li>
+      <li>23:20 你在客廳角落架了一台民宿平板當備份機，建立雲端相簿「不要結束的夜晚」，設定 23:59 自動拍照上傳。</li>
+      <li>23:40 你在第一季留下的字條背面寫下今晚的流程筆記。你故意模仿嘎哥的公文正楷，但句點還是習慣畫成「●」。</li>
+      <li>23:59 你站在正中間偏左，閉眼許願：「留住這一刻。」</li>
+      <li>第 2 次 23:30，安哥覺得鹽酥雞「跟剛剛一模一樣」。23:35 你把他拉進廚房：「只要時間一直重來，宵夜就吃不完。」你還請他把呱呱的藥換成會嗜睡的，因為呱呱一直咳，合照不完美。23:59 他第一次在背後牽你的手入鏡，從第 3 次起跟你一起記得。</li>
+      <li>第 3 次，呱呱一醒來就大喊「又來了！」你們才發現：沒入鏡的呱呱也記得。</li>
+      <li>從第 3 次起，你每輪 23:36 都會趁晉丞去拿鹽酥雞，用工作人員手環解鎖角落那台民宿平板，打開雲端的海報檔，把「2027 全員到齊」的「2027」劃掉，寫上「今晚●」。你還不想到 2027。</li>
+    </ul>
+    <h3>你的能力與限制</h3>
+    <ul>
+      <li>你記得每一次，知道每輪的固定事件（23:10 嘎哥電話、23:30 宵夜、23:45 安哥給藥……）。</li>
+      <li>你唯一的特殊能力是<strong>預知</strong>。干擾手段跟其他人一樣：相機被藏起來，你可以問人、可以說服大家，但不能要求 LuLu 讓它回來。</li>
+      <li>沒有人能取消 23:59 的合照與重置，包括你。你也不能阻止別人的行動卡。</li>
+    </ul>
+    <h3>每輪固定行動</h3>
+    <div class="table-wrap"><table>
+      <tr><th>時間</th><th>第一輪</th><th>第二輪</th><th>第三輪</th></tr>
+      <tr><td class="t">23:00</td><td colspan="3">在客廳收拾桌子，趁茶哥去洗手間把記憶卡裝進相機</td></tr>
+      <tr><td class="t">23:20</td><td>架好平板；把阿嚕排到合照正中間</td><td>架好平板；在客廳掛燈串</td><td>（不拍合照）提議大家等一下都閉眼許願</td></tr>
+      <tr><td class="t">23:36</td><td colspan="3">用角落的民宿平板打開雲端海報，把「2027」改成「今晚●」</td></tr>
+      <tr><td class="t">23:40</td><td>字條寫流程筆記＋「這次一定要完美●」</td><td>加一行「再一次就好●」</td><td>（開局就在）「對不起，我只是不想散場●」</td></tr>
+      <tr><td class="t">23:59</td><td colspan="2">站正中間偏左、閉眼許願，安哥在背後牽你的手</td><td>—</td></tr>
+    </table></div>
+    <h3>你的任務</h3>
+    <ul>
+      <li>不被指認。可以說謊，也可以把懷疑引到別人身上。</li>
+      <li><strong>建議的替罪羊：</strong>嘎哥（23:00 在客廳、字條像他的字、電話說要更多時間）、阿嚕（23:00 也在客廳、要回國外、畫的標題是「停在這一刻」）。</li>
+    </ul>
+    <div class="must"><strong>必須露出的破綻：</strong>第三輪<strong>最後 5 分鐘</strong>的討論，找機會問一次：「明年……大家還會一起跨年嗎？」</div>
+    <h3>說話提示</h3>
+    <p>裝傻、熱情、很會招呼人。「我只是福委會來幫忙的啦～老闆是誰？我也不知道耶。」</p>
+    <h3>如果被指認</h3>
+    <ul>
+      <li>錨點和動機都被說中：念出自白。</li>
+      <li>你被指認後，調查方有 60 秒討論動機，這段時間你不能發言。</li>
+      <li>只說中你是錨點、動機錯：說「你們不懂……」，閉上眼睛。</li>
+    </ul>
+    <div class="say"><strong>自白：</strong>「對不起。我只是……好久沒看到大家都在了。我怕明年，又少了誰。所以我想，再一次就好，再一次就好……」</div>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>安哥偷偷跟你說：「老闆，今晚第 8 份鹽酥雞了，讚啦。」可是沙發上的呱呱一直盯著你看。</div>
+      <div><b>信封二｜第二輪拆</b>有人開始研究那張字條了。如果安哥還沒用過，你可以私下請他對呱呱加量餵藥。你也發現自己越來越累。</div>
+      <div><b>信封三｜第三輪拆</b>你開始想：一直重來的今晚，真的還是「最好的一晚」嗎？如果有人說中了你的心事，你可以選擇不再抵抗。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年大家還能再見面。不用留住今晚，因為還會有下一次。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 嘎哥 ===================== -->
+<article class="script" id="gage">
+  <div class="s-head"><img src="images/gage.jpg" alt=""><div>
+    <h2>嘎哥 <span class="tag det">調查方</span></h2>
+    <div class="alias">公務員・資深 Coser</div>
+    <span class="only">只給嘎哥本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>說話像在開會的公務員，句點永遠是「。」</span><b>第一輪先盯</b><span>客廳那張字條，為什麼看起來像你的字</span></div>
+    <h3>角色介紹</h3>
+    <p>行事低調、恪守本分的公務員，臉上永遠掛著平靜的微笑。私底下是資深 Coser。跟阿嚕是多年好友。你寫得一手標準的公文正楷，句點永遠是「。」。</p>
+    <h3>你的 2026</h3>
+    <p>年底有一份公文沒結案，主管說 1/2 一定要交。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在客廳跟阿嚕聊天。</span>
+      <b>23:10</b><span>到陽台打電話給同事：「本席認為……只要時間再多一點就好。」</span>
+      <b>23:30</b><span>回客廳吃宵夜。</span>
+      <b>23:59</b><span>合照時手機跳出主管的信，你忍不住低頭看。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">公文其實是你自己忘了寫。電話裡那句「時間再多一點就好」講的是公文，但大家聽到一定會誤會。你可以隱瞞，但不能說謊說自己沒有公文。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出是誰模仿你的字寫了字條。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>說話像在開會。「針對這起突發事件，本席建議成立專案小組，釐清責任歸屬……」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>你在陽台講電話時，看到阿嚕站在畫架前發呆。畫布背面寫著：「停在這一刻」。</div>
+      <div><b>信封二｜第二輪拆</b>你這一輪講電話的內容跟上一輪一模一樣，連同事咳嗽的時間點都一樣。時間真的在重來。</div>
+      <div><b>信封三｜第三輪拆</b>字條上的正楷很像你的字，但你從沒寫過。你注意到它的句點全是實心的「●」，你的公文從來只寫「。」。有人在模仿你的字。這輪公布的入住登記簿影本上，誰的句點也是這樣？</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「本席希望明年公文準時寫完，大家也都還在。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 阿嚕 ===================== -->
+<article class="script" id="alu">
+  <div class="s-head"><img src="images/alu.jpg" alt=""><div>
+    <h2>阿嚕 <span class="tag det">調查方</span></h2>
+    <div class="alias">旅居藝術家・自由靈魂</div>
+    <span class="only">只給阿嚕本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>嘴很毒的旅居藝術家，藏著一張單程機票</span><b>第一輪先盯</b><span>你的畫「停在這一刻」會讓你被懷疑，先留意誰把矛頭指向你</span></div>
+    <h3>角色介紹</h3>
+    <p>長年旅居海外的藝術家，跟嘎哥是多年好友。審美獨特、嘴巴很毒，什麼都逃不過你的眼睛。</p>
+    <h3>你的 2026</h3>
+    <p>你已經買好 1/2 回國外的單程機票，印出來的那張放在房間 C。還沒告訴任何人，連嘎哥都不知道。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在客廳跟嘎哥聊天。</span>
+      <b>23:05</b><span>到陽台架畫架，畫日月潭夜景，畫裡有今晚的所有人。</span>
+      <b>23:30</b><span>到廚房拿宵夜，對花醬嘆氣：「如果時間能停在今晚就好了。」</span>
+      <b>23:50</b><span>畫完最後一筆。</span>
+      <b>23:59</b><span>被馬馬拉到合照正中間。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">單程機票。這幅畫的標題你取為「停在這一刻」，寫在畫布背面。一旦被發現，你就是「最不想讓今晚結束的人」，也就是頭號嫌疑人。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>證明第 1 次的 23:59 你不在鏡頭前。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>用美學評論一切。「這組色調很不和諧，你的存在破壞了世界的構圖。」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>23:10 你在陽台畫畫，聽到旁邊的嘎哥壓低聲音說：「只要時間再多一點就好……拖過今天就好。」</div>
+      <div><b>信封二｜第二輪拆</b>這幅畫你好像畫過……每一筆都熟悉到可怕。你開始懷疑：會不會是你自己的捨不得，讓時間停住了？</div>
+      <div><b>信封三｜第三輪拆</b>你想起大家手機裡那些「越積越多」的紀錄，決定打開手機自動備份的「未分類」資料夾，這個資料夾你平常從不打開。裡面有一則你傳給自己的訊息，時間是 12/31 23:10，備份紀錄顯示它是今晚<strong>第 2 個</strong> 23:10 上傳的：「怪了，今晚的每件事好像都發生過。剛剛問嘎哥，他笑我喝醉。」你完全不記得寫過。第 2 次的你為什麼會記得第 1 次？你只記得自己常常在 23:59 還在陽台收畫具……阿甫的無人機那時就在陽台上空，也許拍到了。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望就算回到國外，也不會跟大家失去聯絡。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 紫柔 ===================== -->
+<article class="script" id="zirou">
+  <div class="s-head"><img src="images/zirou.jpg?v=2" alt=""><div>
+    <h2>紫柔 <span class="tag det">調查方</span></h2>
+    <div class="alias">南部村民・十年 C 圈大佬</div>
+    <span class="only">只給紫柔本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>冷靜銳利的化妝大佬，最會看穿偽裝</span><b>第一輪先盯</b><span>誰的指甲擦了金色亮片指甲油（記得保管好你的視訊紀錄）</span></div>
+    <h3>角色介紹</h3>
+    <p>從小在村莊南端長大，看起來只是踏實工作的村民，其實是 C 圈十年的大佬。化妝技術能換一張臉，也最擅長看穿別人的偽裝。</p>
+    <h3>你的 2026</h3>
+    <p>今年有一個想挑戰的角色一直沒出成。那個角色是：<strong>馬馬本人</strong>。你一直在偷偷研究她的妝，還買了跟她同一瓶的<strong>金色亮片指甲油</strong>，今晚也擦了。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在房間 B 補妝，順便跟家人視訊拜年（23:00–23:06）。</span>
+      <b>23:20</b><span>回客廳，經過角落的三腳架。</span>
+      <b>23:30</b><span>吃宵夜。</span>
+      <b>23:59</b><span>參加大合照。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">你想 cos 馬馬，被她發現會很尷尬。同一瓶指甲油會讓你被懷疑，但你 23:00 在房間 B 跟家人視訊，手機裡有通話紀錄。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出 23:20 架平板的那隻手是誰的。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>冷靜、銳利。「妝容可以靠技術換一張臉，但說謊時的眼神可修不掉。」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>阿嚕的眼睛紅紅的，像哭過。他說是顏料刺激，但你知道那不是顏料。另外，你手機的視訊紀錄顯示 23:00–23:06 跟家人通話，這筆紀錄每輪都還在。</div>
+      <div><b>信封二｜第二輪拆</b>23:20 你走回客廳時，看到有人在角落把平板架上三腳架。你只看到一隻手，擦著<strong>金色亮片指甲油</strong>，跟你同一瓶。你自己整晚都沒碰過那台平板。</div>
+      <div><b>信封三｜第三輪拆</b>你是化妝專家，今晚每個人的指甲你都看過了：擦這瓶金色亮片的只有兩個人，你自己，還有馬馬。房間 B 有兩個化妝包可以證明。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年能把想出的角色出成，而且大家都在場。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 安哥 ===================== -->
+<article class="script" id="ange">
+  <div class="s-head"><img src="images/ange.jpg" alt=""><div>
+    <h2>安哥 <span class="tag acc">共犯</span></h2>
+    <div class="alias">南部護理師・辦桌型 Coser</div>
+    <span class="only">只給安哥本人看：你是共犯</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>共犯，目標是保住錨點</span><b>一句話人設</b><span>吃飯比攪拌重要的護理師</span><b>第一輪先盯</b><span>每輪照時間線做完：23:30 宵夜、23:45 給藥，別讓人追問「上次」</span></div>
+    <h3>你的真實身分</h3>
+    <div class="secret"><strong>你是錨點馬馬的共犯。</strong>你可以說謊。勝利條件：錨點不被正確指認。</div>
+    <h3>角色介紹</h3>
+    <p>早期是村莊裡的護理師，憑《銀魂》Cosplay 一炮而紅，當年挖掘你的就是茶哥。外號辦桌型 Coser，人生信條是「吃飯比攪拌重要」。</p>
+    <h3>你怎麼成為共犯</h3>
+    <p>第 2 次的 23:30，你咬下鹽酥雞，突然覺得「這塊跟剛剛一模一樣！」23:35 就被馬馬拉進廚房。她說：「只要時間一直重來，宵夜就吃不完。」她還請你把呱呱的藥換成會嗜睡的感冒藥，因為呱呱一直咳，合照不完美。23:59 你第一次在背後牽她的手入鏡，從第 3 次起，你記得每一次。</p>
+    <p>第 3 次，呱呱一醒來就大喊「又來了！」你們才發現：是你的嗜睡藥讓他沒入鏡，他才會記得。但你越想讓他閉嘴、越餵藥，他就越一直記得。</p>
+    <h3>今晚的時間線（每輪都要做到）</h3>
+    <div class="tl">
+      <b>23:01</b><span>用外送 App 點鹽酥雞。</span>
+      <b>23:30</b><span>宵夜送到，招呼大家吃。</span>
+      <b>23:40</b><span>在廚房擦盤子（花醬在旁邊洗碗）。</span>
+      <b>23:45</b><span>倒水、拿會嗜睡的感冒藥給呱呱。護理師習慣要寫給藥紀錄，你會寫上真正的累計次數「第幾次」，因為你記得。</span>
+      <b>23:59</b><span>站在馬馬旁邊，右手藏在背後牽著她的手。</span>
+    </div>
+    <h3>你的任務</h3>
+    <ul>
+      <li>讓每一輪保持一樣。有人取消宵夜，你可以選擇堅持或改點，但記得：你的反應會被看見。</li>
+      <li>呱呱一直說他記得一切，讓他睡著、讓他的話沒人信。</li>
+      <li>有人懷疑馬馬時，把話題帶到嘎哥或阿嚕身上。</li>
+    </ul>
+    <h3>隱藏技能：加量餵藥</h3>
+    <p><strong>整場最多成功 1 次。</strong>在第一或第二輪私下對 LuLu 說「餵藥」，讓呱呱<strong>下一輪</strong>強制嗜睡（回答只能 5 個字以內）。有人用行動卡阻止你，這次就失效，但不算用掉。</p>
+    <h3>自首規則</h3>
+    <p>你可以在投票前公開自首，但只能承認自己是共犯，<strong>不能直接說出錨點是誰</strong>（你答應過她）。若調查方最後勝利，你另得個人成就「宵夜結局」。錨點被指認後，調查方討論動機的 60 秒你不能發言，也不能引導。</p>
+    <h3>說話提示</h3>
+    <p>永遠在想吃的。「晚餐野菜根本沒吃飽！大家要不要先吃宵夜再繼續查案？」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>這是今晚第 8 份鹽酥雞了，還是好好吃。你偷偷跟馬馬說了一聲「讚啦」。</div>
+      <div><b>信封二｜第二輪拆</b>剛剛跟花醬借花生醬時，你脫口說了「上次沾這個超好吃」。她好像愣了一下。小心點。</div>
+      <div><b>信封三｜第三輪拆</b>說真的，同一份鹽酥雞吃到第 10 次，有點膩了。你看著越來越累的馬馬，開始猶豫要不要自首。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年每一餐都吃得飽，而且是跟大家一起吃。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 花醬 ===================== -->
+<article class="script" id="huajiang">
+  <div class="s-head"><img src="images/huajiang.jpg" alt=""><div>
+    <h2>花醬 <span class="tag det">調查方</span></h2>
+    <div class="alias">北部藝人・花生醬達人</div>
+    <span class="only">只給花醬本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>三句不離花生醬的人氣藝人</span><b>第一輪先盯</b><span>字條上的「●」是你的習慣，還有誰也這樣寫</span></div>
+    <h3>角色介紹</h3>
+    <p>早期憑《鬼滅之刃》走紅的人氣北部藝人，在花錢幫留下多部代表作。現在兼賣自家手工花生醬。你寫字習慣把句點畫成實心的「●」，像一顆花生。</p>
+    <h3>你的 2026</h3>
+    <p>花生醬年度業績只差一罐就達標。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在廚房擺好花生醬，準備試吃。</span>
+      <b>23:30</b><span>宵夜到了，推銷「鹽酥雞沾花生醬」。</span>
+      <b>23:40</b><span>在廚房開直播洗碗（限時動態 23:38–23:44），安哥在旁邊擦盤子。</span>
+      <b>23:59</b><span>參加大合照。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">業績會差一罐，是因為你自己偷吃掉了半箱庫存。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出還有誰跟你一樣把句點畫成「●」。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>三句不離花生醬。「我們家的手工花生醬純天然又濃郁，大家要不要先來一口？」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>23:30 阿嚕來廚房拿宵夜，看著窗外嘆氣：「如果時間能停在今晚就好了。」</div>
+      <div><b>信封二｜第二輪拆</b>安哥跟你借花生醬，說：「上次沾這個超好吃。」可是你從沒在他面前這樣吃過。另外，花生醬罐每輪都又是滿的，你手機雲端記帳 App 的試吃紀錄卻一直累積，已經記了 8 次。</div>
+      <div><b>信封三｜第三輪拆</b>你看到字條上的「●」嚇一跳，那是你的寫字習慣！但字條是 23:40 出現在客廳的，那時你在廚房開直播洗碗，限時動態的時間戳是 23:38–23:44，雲端上都還在。看看這輪公布的入住登記簿影本，還有誰也這樣寫。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年花生醬大賣，在場每個人都買一罐。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 呱呱 ===================== -->
+<article class="script" id="guagua">
+  <div class="s-head"><img src="images/mystery.jpg" alt=""><div>
+    <h2>呱呱 <span class="tag det">調查方・目擊者</span></h2>
+    <div class="alias">職業經紀人・衰運目擊者</div>
+    <span class="only">只給呱呱本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方・目擊者</span><b>一句話人設</b><span>發燒 38.9 度、運氣超差的經紀人</span><b>第一輪先盯</b><span>念出證詞卡，讓大家相信今晚已經重來好幾次</span></div>
+    <h3>角色介紹</h3>
+    <p>擁有令人羨慕的職業經紀人身分，卻有著令人同情的運氣。每次出事你都在第一現場，每次快說出真相就出事。今晚你得了 A 型流感，燒到 38.9 度。</p>
+    <h3>你記得的事</h3>
+    <div class="secret"><strong>你記得今晚已經重來好幾次了：第 2 到第 7 次，你全部記得。</strong>第 1 次你沒什麼印象，那晚安哥給的是一般退燒藥，你醒著，跟大家一起拍了合照。從第 2 次起，安哥給的藥讓你很想睡，你 23:50 就睡著了。每一次你都想告訴大家，但大家都說你燒糊塗了。重置時你的身體也會回到 23:00（燒又回來了），只有記憶留著。</div>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在沙發上昏睡，什麼都沒看到。</span>
+      <b>23:05</b><span>醒來：「又來了……」</span>
+      <b>23:20</b><span>想跟大家說時間在重來，沒人信。</span>
+      <b>23:45</b><span>安哥拿藥給你吃。</span>
+      <b>23:50</b><span>撐不住，睡著了。</span>
+      <b>23:59</b><span>在沙發上熟睡，沒有入鏡。</span>
+    </div>
+    <h3>你的狀態卡</h3>
+    <ul>
+      <li><strong>第一輪固定亢奮</strong>；第二、三輪開始時抽卡。</li>
+      <li><strong>亢奮：</strong>可以完整說話，必須念出 LuLu 給你的證詞卡（3 句裡有 1 句是胡話，你自己也分不清）。</li>
+      <li><strong>嗜睡：</strong>回答問題只能 5 個字以內，但<strong>仍然要念證詞卡</strong>，另外可以說一次夢話，公開自己的一條記憶。安哥整場最多只能讓你嗜睡 1 次。</li>
+      <li>你每輪可以留 <strong>3 張</strong>記憶碎片，其他人只能留 1 張。為什麼？你也說不上來。</li>
+    </ul>
+    <h3>你的秘密</h3>
+    <div class="secret">昨天你跟阿甫共用了一根吸管，阿甫可能也快發燒了。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯，並讓大家相信你。</li>
+      <li><strong>小任務：</strong>讓至少 3 個人公開說「我相信呱呱」。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>亢奮時語速很快；嗜睡時有氣無力。「我這人就是容易遇上奇怪的事……拜託今晚平平安安就好！」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>你回想：第 1 次你醒著、入鏡了，什麼都沒記住；從第 2 次起你都在睡、沒入鏡，就開始記得。每次醒來大家都忘了，只有你記得。也許，跟那張合照有關。</div>
+      <div><b>信封二｜第二輪拆</b>你想起多年前當經紀人時，茶哥講過黃金底片的傳說：「23:59 快門按下時，鏡頭前若有人真心許願『留住這一刻』，時間就會停住。許願的人如果牽著誰的手，那個人也會一起記得。」</div>
+      <div><b>信封三｜第三輪拆</b>第 7 次的 23:59，你半夢半醒聽到合照中間傳來一句：「對不起，再一次就好。」聲音很熟，但發燒讓你分不清是誰。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年跨年不要再生病，親眼看到煙火。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 晉丞 ===================== -->
+<article class="script" id="jincheng">
+  <div class="s-head"><img src="images/jincheng.jpg" alt=""><div>
+    <h2>晉丞 <span class="tag det">調查方</span></h2>
+    <div class="alias">東部藝人・海報設計師</div>
+    <span class="only">只給晉丞本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>總被冤枉的東部海報設計師</span><b>第一輪先盯</b><span>誰把海報上的「2027」改成「今晚」</span></div>
+    <h3>角色介紹</h3>
+    <p>從村莊東側翻山越嶺而來，獨特的口音和生活習慣總讓你顯得格格不入。過去每一次出事，你都被懷疑，事後大家才發現你是無辜的。這次跨年的邀請卡也是你幫馬馬設計的。</p>
+    <h3>你的 2026</h3>
+    <p>你答應馬馬要畫一張「2027 全員跨年海報」，畫了好久一直不滿意。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在房間 A 用自己的平板畫海報。</span>
+      <b>23:30</b><span>拿著平板到客廳，吃了一點宵夜。</span>
+      <b>23:33</b><span>放下平板，去廚房拿鹽酥雞。</span>
+      <b>23:37</b><span>回到客廳，發現海報被改了。</span>
+      <b>23:58</b><span>存檔。</span>
+      <b>23:59</b><span>參加大合照。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">海報其實早就畫好了，只是一直覺得不夠好，一直重畫。除了去拿鹽酥雞的那幾分鐘，你的平板整晚都在身邊。但客廳角落那台三腳架平板，大家可能會以為是你的。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出是誰把海報上的「2027」改成「今晚」。被懷疑時記得說「我們東部人都這樣啦！」</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>「我們東部人都這樣啦！」被冤枉時很委屈，但不會生氣。</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>你拿完鹽酥雞回來，發現海報草稿上的「2027 全員到齊」被人用觸控筆劃掉，旁邊改寫成「今晚」。你不知道是誰改的。不過海報檔放在雲端共用資料夾，民宿裡的裝置都打得開，也許改的人根本沒碰你的平板。</div>
+      <div><b>信封二｜第二輪拆</b>你打開雲端的版本紀錄，裡面有 8 個「2027 海報_final」，全都在 23:58 存檔。你明明今晚只存過一次。這輪桌上的「海報修改紀錄」就是從這裡調出來的：改的人用的不是你的平板。想一想，誰會那樣寫「今晚●」？</div>
+      <div><b>信封三｜第三輪拆</b>你點開那台民宿共用平板的裝置紀錄（存在雲端）：23:20 和 23:36 各解鎖過一次，兩次都是用<strong>工作人員手環</strong>感應的。今晚戴這種手環的有兩個人。</div>
+      <div><b>信封四｜第三輪中段，LuLu 請你拆時再拆（要念出來）</b>桌上那張邀請卡原稿，是你幫馬馬設計邀請卡時，她傳給你的。那句話是她自己寫的，後來又請你刪掉。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望下一張海報，真的能畫出全員到齊。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+<!-- ===================== 阿甫 ===================== -->
+<article class="script" id="afu">
+  <div class="s-head"><img src="images/mystery.jpg" alt=""><div>
+    <h2>阿甫 <span class="tag det">調查方</span></h2>
+    <div class="alias">無人機機師・科技宅</div>
+    <span class="only">只給阿甫本人看</span></div></div>
+  <div class="s-body">
+    <div class="brief"><b>身分</b><span>調查方</span><b>一句話人設</b><span>三句不離規格的無人機宅</span><b>第一輪先盯</b><span>雲端裡那 7 支同名影片是怎麼來的</span></div>
+    <h3>角色介紹</h3>
+    <p>村莊裡的無人機機師，精通機械和網路設備。外表普通，人脈卻很廣。手上永遠是最頂規的 iPhone。</p>
+    <h3>你的 2026</h3>
+    <p>你的 iPhone 18 Pro 2TB 快滿了，但一張照片都捨不得刪。</p>
+    <h3>今晚的時間線</h3>
+    <div class="tl">
+      <b>23:00</b><span>在陽台調整無人機。</span>
+      <b>23:20</b><span>無人機試飛。</span>
+      <b>23:30</b><span>吃宵夜。</span>
+      <b>23:55</b><span>無人機照預設程式自動升空拍煙火，影片會自動上傳雲端。</span>
+      <b>23:59</b><span>參加大合照。</span>
+    </div>
+    <h3>你的秘密</h3>
+    <div class="secret">今晚的夜間飛行，你沒有申請許可，被發現可能會被罰錢。</div>
+    <h3>你的任務</h3>
+    <ul>
+      <li><strong>主線：</strong>找出錨點、動機和共犯。</li>
+      <li><strong>小任務：</strong>查出雲端相簿「不要結束的夜晚」是誰建立的。</li>
+    </ul>
+    <h3>說話提示</h3>
+    <p>三句不離規格。「這台 iPhone 18 Pro 2TB 閃耀土豪銀的質感跟容量，果然還是頂規最順手！」</p>
+    <h3>信封</h3>
+    <div class="env">
+      <div><b>信封一｜第一輪拆</b>你的手機容量每次看都少一點，原來是無人機在背景自動上傳影片。雲端裡已經有 7 支檔名一模一樣的「1231_2355.mp4」，可是今晚 23:55 明明還沒到。另外，你用手機連上茶哥相機的 Wi-Fi 想備份，發現 23:59 的照片永遠「傳輸失敗」，像從來沒存在過。</div>
+      <div><b>信封二｜第二輪拆</b>你的雲端多了一個分享進來的相簿「不要結束的夜晚」，建立者是「民宿共用平板」。裡面有 8 張 23:59 大合照，縮圖看起來一模一樣（包含第一輪結束時剛拍的那張），是客廳三腳架那台平板拍的。相簿說明寫著：「給明年湊不齊的我們。」</div>
+      <div><b>信封三｜第三輪拆</b>你打開第 1 次的無人機影片。畫面很小，看不清表情，但看得出：23:59 陽台上有人還在收畫具，沒進客廳（是阿嚕）；客廳合照裡，有一個人低頭看手機（是嘎哥）。</div>
+    </div>
+    <div class="wish"><strong>結局用｜最想帶進 2027 的事：</strong>「希望明年手機換 4TB，把大家的照片全部存下來。」</div>
+    <a class="top" href="#">回到目錄 ↑</a>
+  </div>
+</article>
+
+</main>
+<footer>馬馬娛樂公司 · 內部調查小組 · 第二季劇本草案 v3</footer>
+</body>
+</html>

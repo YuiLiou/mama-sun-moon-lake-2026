@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<title>精簡版｜第二季《最後一小時》主持人手冊</title>
+<style>
+:root{--bg:#0b1421;--panel:#142338;--panel2:#1b2d43;--gold:#f6c96b;--cyan:#83d9e8;--text:#f4f6fa;--muted:#b9c6d5;--line:#30445b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+a{color:var(--cyan);text-underline-offset:4px}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+.warn{background:#5a2a33;color:#ffd0d5;font-size:.9rem;padding:8px 16px;text-align:center}
+header{padding:32px 0 16px}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.25;margin:0 0 6px}header p{margin:4px 0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:2;background:#0f1c2cf2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px 0}
+nav a{flex:none;color:var(--text);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem}nav a:hover{background:var(--panel2);color:var(--gold)}
+.stage{margin:24px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.st-head{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:12px 20px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.st-head b{color:var(--cyan);font-variant-numeric:tabular-nums}.st-head h2{margin:0;font-size:1.25rem;color:var(--gold)}
+.st-body{padding:10px 20px 18px}h3{font-size:1rem;color:var(--gold);margin:18px 0 6px}p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:1.4em}li{margin:3px 0}
+.ck{list-style:none;padding:0}.ck li{margin:0;border-bottom:1px solid #30445b88}.ck li:last-child{border:0}
+.ck label{display:flex;gap:12px;padding:7px 0;cursor:pointer}.ck input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:#f6c96b}
+.ck input:checked+span{color:#8a9bae;text-decoration:line-through}
+.t{color:var(--cyan);font-variant-numeric:tabular-nums;margin-right:6px;white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:7px 12px;border-bottom:1px solid var(--line);font-size:.93rem}
+th{background:var(--panel2);color:var(--gold);white-space:nowrap}tr:last-child td{border-bottom:0}td:first-child{min-width:5.5em}
+.ov td:first-child{color:var(--cyan);font-variant-numeric:tabular-nums}
+.tally{display:grid;gap:8px;margin:10px 0}.tally div{border:1px dashed var(--line);border-radius:10px;padding:8px 12px}.tally b{display:block;color:var(--gold)}.tally span{display:block}
+button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}button:hover{border-color:var(--gold)}
+footer{padding:20px 0 40px;color:var(--muted);text-align:center;font-size:.85rem}
+@media(max-width:600px){.st-head,.st-body{padding-left:14px;padding-right:14px}th,td{padding:6px 9px}}
+@page{size:A4;margin:12mm}
+@media print{:root{--text:#111;--muted:#444;--gold:#111;--cyan:#111;--line:#999;--panel:#fff;--panel2:#eee}
+body{background:#fff;font-size:10.5pt;line-height:1.5}nav,button,footer{display:none}.wrap{width:100%}header{padding:0}
+.stage{border-radius:0;margin:10px 0;overflow:visible}.st-head,h3{break-after:avoid}.ck li,tr{break-inside:avoid}.ck label{padding:3px 0}
+#action{break-before:page}.warn{background:#fff;color:#111;border:1px solid #111}.ck input{width:14px;height:14px}.ck input:checked+span{color:#111;text-decoration:none}a{color:#111;text-decoration:none}}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.clue{border:2px dashed #8c7549;border-radius:10px;padding:14px 16px;background:#fdfaf2;color:#1a2230;min-height:150px}
+.clue small{display:block;color:#6b5a35;font-weight:700}.clue b{display:block;font-size:1.1rem;margin:2px 0 6px}.clue p{margin:0}
+.clue.wide{grid-column:1/-1;min-height:0}
+@media(max-width:600px){.deck{grid-template-columns:1fr}}
+@media print{.wrap{width:calc(100% - 4px)}#action{break-before:auto}#cards{break-before:page;border:0}#cards .st-head{display:none}.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.deck+h3{break-before:page}.clue{break-inside:avoid;border-color:#666;min-height:52mm;font-size:12pt}}
+@media print{.st-head{padding:5px 12px!important}.st-body{padding:6px 12px!important}.st-body p{margin:4px 0}#truth td,#truth th,#action td,#action th,#cases td,#cases th,#vote td,#vote th{padding:3px 8px!important}.ck li{padding-top:0!important;padding-bottom:0!important;line-height:1.42}tr{break-inside:avoid}#prep,#prologue,#r1,#r2,#r3,#vote,#ending,#cases{break-inside:avoid}#action{break-before:page!important}#action td,#action th{padding:1px 7px!important;line-height:1.35;font-size:9.6pt}#cases td,#cases th{padding:2px 8px!important;line-height:1.45;font-size:10pt}#cases td:first-child{width:36%}#action p{margin:2px 0;line-height:1.4}}
+</style>
+</head>
+<body>
+<div class="warn">🔒 主持人 LuLu 專用，含全部真相，不要給玩家看。</div>
+<header class="wrap">
+  <h1>《最後一小時》主持人手冊（精簡版）</h1>
+  <p>先讀真相，再照時間往下打勾。這一份就是主持人需要的全部內容。</p>
+  <p><button type="button" id="clear">清除所有打勾</button></p>
+</header>
+<nav aria-label="階段"><div class="wrap"><a href="#action">一起行動</a><a href="#cases">狀況</a><a href="#truth">真相</a><a href="#prep">準備</a><a href="#prologue">序章</a><a href="#r1">第一輪</a><a href="#r2">第二輪</a><a href="#r3">第三輪</a><a href="#vote">投票</a><a href="#ending">結局</a><a href="#cards">線索卡</a></div></nav>
+<main class="wrap">
+
+<section class="stage" id="truth">
+  <div class="st-head"><b>先讀這段</b><h2>真相（2 分鐘版）</h2></div>
+  <div class="st-body">
+    <p><strong>錨點是馬馬。</strong>好幾年來第一次全員到齊，她怕以後再也湊不齊，所以在合照的瞬間許願「留住這一刻」。從此每到 23:59，時間就回到 23:00。可是第 1 次少了阿嚕，之後每次都少了呱呱。她從來沒拍到真正的全員到齊，才會一直「再一次就好」。</p>
+    <p><strong>共犯是安哥。</strong>第 2 次時他發現宵夜「跟剛剛一模一樣」，馬馬答應讓他宵夜吃到飽。他合照時牽著馬馬的手，所以也記得。</p>
+    <p><strong>呱呱為什麼記得？</strong>被拍進合照的人會忘記。第 2 次，馬馬怕呱呱一直咳，請安哥給他會想睡的感冒藥，結果他睡著沒入鏡，反而成了目擊者。後來馬馬請安哥把藥換回來，安哥騙她說早就換了，因為照片一到齊，宵夜就沒了。</p>
+    <p><strong>頭號煙霧彈是阿嚕：</strong>畫叫「停在這一刻●」、買了單程機票、手上有金色顏料。其實他只是捨不得大家，而且第 1 次根本沒入鏡。<strong>第二個是嘎哥：</strong>字條像他的字、電話說要更多時間，其實是公文沒寫完。<strong>第三個是紫柔：</strong>躲在角落偷拍別人，其實是想 cos 馬馬。</p>
+    <h3>只給你看，結局時不要念</h3>
+    <p><strong>正常的節奏：</strong>第一輪想通呱呱為什麼記得 → 第二輪發現安哥也記得，同時懷疑阿嚕和嘎哥 → 第三輪前段剩阿嚕和馬馬 → 排除輪洗清其他人 → 後段的影片洗清阿嚕，才鎖定馬馬。前面沒人懷疑馬馬是正常的，不用急著提示。</p>
+    <h3>玩家怎麼推到馬馬</h3>
+    <div class="table-wrap"><table>
+      <tr><th>問題</th><th>線索</th><th>只剩</th></tr>
+      <tr><td>誰裝了記憶卡？</td><td>卡槽有金色亮粉（茶哥信封三）→ 有這種東西的是紫柔、馬馬、阿嚕 → 紫柔當時在視訊</td><td>馬馬、阿嚕</td></tr>
+      <tr><td>誰寫了字條？</td><td>句點是「●」→ 這樣寫的是花醬、馬馬、阿嚕（登記簿）→ 花醬當時在直播洗碗</td><td>馬馬、阿嚕</td></tr>
+      <tr><td>阿嚕可能嗎？</td><td>許願的人第 1 次就要在鏡頭前，但無人機拍到阿嚕那時在陽台（阿甫信封四）</td><td>馬馬</td></tr>
+      <tr><td>誰解鎖了平板？</td><td>用工作人員密碼（晉丞信封四）→ 工作人員是茶哥、馬馬、嘎哥 → 茶哥沒有牽手（相簿裡他在最右邊），嘎哥 23:20 在陽台講電話（阿甫信封三）</td><td>馬馬</td></tr>
+      <tr><td>誰是共犯？</td><td>相簿裡有兩個人牽手＋牽手的人也會記得（呱呱信封二）→ 第二輪就發現安哥也記得（外送備註「上次不夠」、茶哥和花醬的信封二）</td><td>安哥</td></tr>
+      <tr><td>為什麼？</td><td>邀請卡原稿：「這可能是我們最後一次全員到齊了」，但相簿每張都只有 9 個人</td><td>怕再也湊不齊</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="stage" id="prep">
+  <div class="st-head"><b>21:00 前</b><h2>準備</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span><strong>前一天：</strong>把劇本私下傳給<strong>全部 10 人</strong>，提醒大家不要互相討論。<strong>不要傳網頁連結</strong>，那一頁有所有人的劇本和信封。先把<a href="draft-season2-lite-scripts.html">玩家劇本</a>存成 PDF，每人只傳第 1–2 頁和自己那一頁：茶哥 3、馬馬 5、嘎哥 7、阿嚕 9、紫柔 11、安哥 13、花醬 15、呱呱 17、晉丞 19、阿甫 21。各自的下一頁是信封。<strong>不要只先給某幾個人</strong>，會洩漏誰的角色特別。信封當天再發。</span></label></li>
+      <li><label><input type="checkbox"><span>列印：<a href="draft-season2-lite-rules.html">規則卡</a> 10 張、<a href="draft-season2-lite-scripts.html">玩家劇本</a> 10 份、<a href="#cards">線索卡</a>剪好分成 4 疊。<strong>全部單面列印</strong>，雙面印的話，剪信封會剪到背面的劇本。</span></label></li>
+      <li><label><input type="checkbox"><span>信封：每人 3 個，<strong>阿甫和晉丞各多 1 個信封四</strong>。</span></label></li>
+      <li><label><input type="checkbox"><span>記住三位工作人員：<strong>馬馬（主辦）、茶哥（攝影）、嘎哥（登記入住）</strong>，開場會直接介紹。<strong>22:42 之前不要說平板要用工作人員密碼解鎖</strong>。</span></label></li>
+      <li><label><input type="checkbox"><span>投票單 10 張、空白 2027 海報、簽字筆、計時器、煙火音效。給花醬一罐花生醬（沒有就用任何小東西代替）。</span></label></li>
+      <li><label><input type="checkbox"><span>私下提醒馬馬和安哥：合照不用真的牽手，<strong>兩人也不要站在一起</strong>；最後討論動機的 60 秒，兩人都不要說話。</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="prologue">
+  <div class="st-head"><b>21:30</b><h2>序章（15 分）</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>發規則卡，念過 6 條（2 分鐘）。</span></label></li>
+      <li><label><input type="checkbox"><span>念開場故事：「黃金底片失竊案落幕了。大家看完雙碼頭舞台，回到游ㄚ嬤的鄰家民宿，窩在客廳等跨年。茶哥說 23:59 要用找回來的黃金底片記憶卡，拍 2026 最後一張全員大合照。安哥嚷著野菜沒吃飽，要點宵夜。呱呱得了 A 型流感，裹著毯子縮在沙發上。今晚的工作人員有三位：主辦的馬馬、攝影的茶哥、負責登記入住的嘎哥。」</span></label></li>
+      <li><label><input type="checkbox"><span>走到客廳中央：「大家冷靜，都別動。……現在是 23:00。今晚這一小時，已經是第 8 次了。前面幾次，你們都忘了。但我開口之後，你們就都會記得。不過……<strong>有些人，早就記得了。</strong>」</span></label></li>
+      <li><label><input type="checkbox"><span>發信封。複習劇本 2 分鐘，先看最上面三行。有人沒先讀，就多給 3 分鐘。</span></label></li>
+      <li><label><input type="checkbox"><span>每人 15 秒自我介紹，只說名字和一句人設。</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="r1">
+  <div class="st-head"><b>21:45–22:03</b><h2>第一輪・第 8 次：呱呱為什麼會記得？</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>「第 8 次，23:00。拆信封一。」請呱呱念夢話三句（第②句是胡話，不要說破）。</span></label></li>
+      <li><label><input type="checkbox"><span>念今晚的固定流程，並把「今晚流程」牌放在桌上：「23:00，茶哥去洗手間。23:10，嘎哥在陽台講電話：『只要時間再多一點就好。』23:20，阿甫的無人機試飛。23:30，宵夜送到。23:45，安哥拿藥給呱呱。23:50，呱呱睡著。23:59，全員合照。」</span></label></li>
+      <li><label><input type="checkbox"><span>公布<strong>第一輪 5 張線索</strong>，逐張念。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">21:49</b>自由交談 8 分鐘。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">21:57</b>圓桌討論 5 分鐘。開頭先問：「為什麼呱呱記得前面幾次，你們卻不記得？」22:00 還沒人想到，就提醒：「看看他的健康 App，第 1 筆和後面幾筆差在哪裡？」<strong>已經解開就追問：</strong>「那是誰讓他每次都睡著？」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:02</b>茶哥喊倒數，大家擺好姿勢（可以真的拍一張），<strong>呱呱在沙發上裝睡，不入鏡</strong>。「大家冷靜！都別動！時鐘又回到 23:00 了。剛剛那張照片被時間帶走了，不算線索。」<strong>桌上的線索留著，不用收。</strong></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="r2">
+  <div class="st-head"><b>22:03–22:26</b><h2>第二輪・第 9 次：還有誰也記得？</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>「第 9 次，一模一樣的事又發生了。拆信封二。」請呱呱念夢話三句（第③句是胡話）。</span></label></li>
+      <li><label><input type="checkbox"><span>公布<strong>第二輪 4 張線索</strong>。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:06</b>自由交談 8 分鐘。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:14</b><strong>一起行動</strong>（4 分鐘）：「這一輪，你們可以一起改變今晚的一件事，例如跟蹤某人、查看某人的手機，也可以自己想。」提案 2 分鐘、舉手表決，照<a href="#action">對照表</a>公布結果。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:18</b>圓桌討論 7 分鐘。開頭先問：「除了呱呱，還有誰早就記得，卻不說？」還沒人提到黃金底片的傳說，就請呱呱說出來。22:22 還沒人提到安哥，就問：「茶哥、花醬，安哥上一輪有沒有說過什麼怪怪的話？」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:25</b>茶哥喊倒數，大家擺好姿勢（可以真的拍一張），<strong>呱呱在沙發上裝睡，不入鏡</strong>。「大家冷靜！都別動！時鐘又回到 23:00 了。剛剛那張照片被時間帶走了，不算線索。」<strong>桌上的線索留著，不用收。</strong></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="r3">
+  <div class="st-head"><b>22:26–22:52</b><h2>第三輪・第 10 次：是誰？為什麼？</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>「第 10 次。拆信封三。」<strong>阿甫和晉丞的信封四先不拆。</strong>請呱呱念夢話三句（第③句是胡話）。</span></label></li>
+      <li><label><input type="checkbox"><span>公布<strong>第三輪前段 3 張線索</strong>。「先不用找是誰，先想想誰不可能。」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:29</b>自由交談 9 分鐘。22:34 還沒人提到相機上的金色亮粉，就問：「茶哥，相機有沒有哪裡不一樣？」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:38</b><strong>排除輪</strong>（4 分鐘）：「從現在起，自己的秘密也要說實話。」想說的人說一句「我認為＿＿不可能，因為＿＿」，大約 5 個人就好。沒人開口就問：「誰有紀錄或證人，能證明自己當時不在場？」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:42</b>「等一下。阿甫，影片下載好了。」請他拆信封四並念出來。沒人接上影片的意思，就提醒：「許願的人，第 1 次就得站在鏡頭前。」</span></label></li>
+      <li><label><input type="checkbox"><span>「角落的平板也亮了，雲端還跳出一個舊檔案。」公布<strong>後段 2 張線索</strong>，請晉丞拆信封四並念出來。接著對茶哥、嘎哥說：「你們想起來了，入住時確實拿過這組密碼，只是沒用過。」</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:44</b>最後討論 8 分鐘。先請紫柔問她的問題、花醬送出花生醬。不拍合照，直接投票。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">22:48</b>還沒有人提到馬馬才說：「把『句點寫●的人』和『工作人員』兩張名單疊在一起看看。」</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stage" id="vote">
+  <div class="st-head"><b>22:52–23:02</b><h2>投票</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>每人寫一張：錨點 1 人、共犯 1 人，不能寫自己。</span></label></li>
+      <li><label><input type="checkbox"><span>先公布錨點得票最高的人，再說對或錯。<strong>共犯的結果先不要說。</strong></span></label></li>
+      <li><label><input type="checkbox"><span>錨點答對 → 60 秒內派一人說動機。提到「<strong>全員到齊</strong>」和「<strong>怕以後湊不齊</strong>」就算對。</span></label></li>
+      <li><label><input type="checkbox"><span>照下表念結局。</span></label></li>
+    </ul>
+    <div class="table-wrap"><table>
+      <tr><th>錨點</th><th>動機</th><th>共犯</th><th>你要念的</th></tr>
+      <tr><td>對</td><td>對</td><td>對</td><td>🌟「完美結局。」馬馬念自白，安哥承認（台詞在他的劇本）</td></tr>
+      <tr><td>對</td><td>對</td><td>錯</td><td>🎆「迴圈打破了。」馬馬念自白，公布共犯是安哥</td></tr>
+      <tr><td>對</td><td>錯</td><td>—</td><td>🔁 馬馬：「你們不懂……」「時鐘，又回到 23:00。」</td></tr>
+      <tr><td>錯</td><td>—</td><td>—</td><td>🕰️「大家冷靜，都別動。2026，繼續。」</td></tr>
+    </table></div>
+    <p>平手就在平手的人之間舉手重投一次。錨點再平手算答錯；共犯再平手只算共犯沒猜到。</p>
+  </div>
+</section>
+
+<section class="stage" id="ending">
+  <div class="st-head"><b>23:02–23:30</b><h2>結局</h2></div>
+  <div class="st-body">
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>不論勝負都公布真相（念最上面「真相」的前四段，念到「只給你看」之前）。馬馬的自白、安哥的承認台詞，剛才沒念到的現在補念。</span></label></li>
+      <li><label><input type="checkbox"><span>問小任務：「誰查出來了？」念答案，猜對的人舉手。再念「其他謎底」。</span></label></li>
+      <li><label><input type="checkbox"><span>秘密大公開：每人 10 秒，說出自己劇本裡的「秘密」。時間不夠就跳過。</span></label></li>
+      <li><label><input type="checkbox"><span>攤開空白 2027 海報，每人說一件最想帶進 2027 的事，寫上並簽名。馬馬最後一個。</span></label></li>
+      <li><label><input type="checkbox"><span>你說：「前面 9 次，照片裡都少一個人。」茶哥接：「這次我們不在 23:59 拍。00:00:01，碼頭見。」這會是第一張真正全員到齊的合照，<strong>到碼頭記得真的拍</strong>。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">23:17</b>緩衝 13 分鐘。來不及就帶海報到碼頭簽。</span></label></li>
+      <li><label><input type="checkbox"><span><b class="t">23:30</b>出發。</span></label></li>
+    </ul>
+    <h3>小任務答案</h3><p>裝記憶卡（茶哥）、寫字條（嘎哥）、架平板（紫柔，那個人披著呱呱的毯子）、改海報（晉丞）、建相簿（阿甫），<strong>全部都是馬馬</strong>。也寫「●」的人（花醬）：馬馬和阿嚕。阿嚕：第 1 次 23:59 他在陽台收畫具，沒入鏡。呱呱：至少 3 人公開說「我相信呱呱」。</p>
+    <h3>其他謎底，一起念</h3><p>第 3 次在陽台哭的是<strong>馬馬</strong>：她趁阿嚕去拿宵夜，看著畫裡的所有人哭了，三分鐘後就去把海報的「2027」劃掉。從第 2 次起拉上窗簾的也是<strong>馬馬</strong>，因為她怕無人機拍到合照。她把字條留在桌上，是因為心裡有點希望被人發現。</p>
+  </div>
+</section>
+
+<section class="stage" id="action">
+  <div class="st-head"><b>第二輪用</b><h2>一起行動：結果對照表</h2></div>
+  <div class="st-body">
+    <p>全體只做<strong>一件事</strong>，結果當場公布。表上沒有的，照這個原則：給一個有用的線頭，但<strong>不要直接點名</strong>；23:59 的合照和重置一定會發生。</p>
+    <p><strong>不管跟蹤誰，最後都補一句：</strong>「大家走來走去，23:20、23:35 和 23:50，你各跟丟了一次。」馬馬就是在這幾個時間動手的，跟蹤誰都這樣說，才不會只有她可疑。</p>
+    <div class="table-wrap"><table>
+      <tr><th>跟蹤或查手機的對象</th><th>跟蹤的結果</th><th>手機（對方可以拒絕）</th></tr>
+      <tr><td>茶哥</td><td>在客廳測光，23:15 到門外試拍夜景</td><td>攝影比賽投稿頁，截止 23:59</td></tr>
+      <tr><td>馬馬</td><td>忙進忙出招呼大家，拉著每個人都聊了幾句</td><td>活動群組，滿滿的「大家到了嗎？」</td></tr>
+      <tr><td>嘎哥</td><td>掛了電話還皺著眉頭看手機</td><td>主管催公文的信</td></tr>
+      <tr><td>阿嚕</td><td>在陽台畫畫，擦了擦眼睛，23:15 進屋洗筆</td><td>1/2 的電子機票</td></tr>
+      <tr><td>紫柔</td><td>吃宵夜時一直偷看馬馬的妝</td><td>23:00–23:06 的視訊紀錄。相簿她不肯給你看</td></tr>
+      <tr><td>安哥</td><td>宵夜還沒送到，他就先拿好了大家的筷子，一雙不差</td><td>歷次外送備註：前 2 次空白，第 3 次起都寫「上次不夠」</td></tr>
+      <tr><td>花醬</td><td>到處推銷花生醬，23:38 起在廚房直播洗碗</td><td>花生醬訂單，還差一罐達標</td></tr>
+      <tr><td>呱呱</td><td>一直說時間在重來，吃了藥就睡著</td><td>健康 App 睡眠紀錄</td></tr>
+      <tr><td>晉丞</td><td>23:33 放下平板去廚房，23:37 回來看著海報愣住，抱著平板回房間</td><td>海報檔案，修改紀錄跟桌上那張一樣</td></tr>
+      <tr><td>阿甫</td><td>在陽台試飛無人機，然後吃宵夜</td><td>相簿「不要結束的夜晚」，只看得到縮圖</td></tr>
+    </table></div>
+    <div class="table-wrap"><table>
+      <tr><th>其他常見提案</th><th>結果</th></tr>
+      <tr><td>不讓某人入鏡（不管是誰）</td><td>「閃光燈亮起的前一秒，那個人被大家擠回鏡頭前。時鐘還是回到 23:00。」<strong>點名誰都用同一句，這樣試不出誰是錨點。</strong></td></tr>
+      <tr><td>大家都不入鏡</td><td>「23:59，你們發現自己又站在鏡頭前，沒有人想得起來是怎麼走過來的。」</td></tr>
+      <tr><td>全員牽手</td><td>「大家都牽好了，時鐘還是回到 23:00。原來牽手只會讓人記得，不會讓時間往前走。」</td></tr>
+      <tr><td>23:00 守著相機看誰裝卡</td><td>「茶哥在洗手間喊沒有衛生紙，你跑了一趟，回來時卡已經裝好了。卡槽上好像有什麼閃了一下。」</td></tr>
+      <tr><td>全員待在客廳互相監視</td><td>「撐到 23:20，嘎哥的電話還沒講完，呱呱又到處找人說話。人一散，平板又架好了。」</td></tr>
+      <tr><td>提早出門</td><td>「你們 23:50 就出門了。23:59，你們發現自己又站在客廳的鏡頭前。」</td></tr>
+      <tr><td>藏相機、不拍照</td><td>「23:59 前一秒，相機又被放回桌上，快門照樣響了。」</td></tr>
+      <tr><td>拿走或藏起黃金底片記憶卡</td><td>「23:59 前一秒，記憶卡又回到相機裡了。沒有人看到是誰放的。」</td></tr>
+      <tr><td>取消宵夜</td><td>「23:01 就已經下單了，宵夜還是送到。」請安哥說明備註的「上次」是哪一次。</td></tr>
+      <tr><td>不讓呱呱吃藥</td><td>「呱呱沒吃藥。安哥遞了一杯水給他，他喝完又睡著了。」請安哥說明水裡有什麼。</td></tr>
+      <tr><td>把呱呱抬進合照、叫醒他</td><td>「快門響的那一秒，他打了個大噴嚏，滑出畫面。照片還是少一個人，時鐘又回到 23:00。」</td></tr>
+      <tr><td>守著看誰寫字條</td><td>「有人背對著你坐在桌邊，寫得很慢、很工整。你被叫去拿宵夜，回頭人就不見了。」</td></tr>
+      <tr><td>守著窗簾</td><td>「23:50 茶哥喊大家準備合照，你一回頭，窗簾已經拉上了。人太多，看不出是誰。」</td></tr>
+      <tr><td>守著角落的平板</td><td>「23:36 大家擠著拿宵夜，你被擋住了。螢幕亮了一下，又暗掉。」</td></tr>
+      <tr><td>關掉或搬走平板</td><td>「你們一轉身，平板又被架回原位，螢幕還亮著。」</td></tr>
+      <tr><td>檢查平板</td><td>「螢幕鎖著，打不開。只看到：23:59 自動拍照，已開啟。」</td></tr>
+      <tr><td>合照時盯著安哥的手</td><td>「他的右手一直藏在背後，被前面的人擋住了，看不到在做什麼。」</td></tr>
+      <tr><td>合照時看大家的手</td><td>「大家擠在一起，好像有人把手藏在背後。」</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="stage" id="cases">
+  <div class="st-head"><b>隨時查</b><h2>狀況處理</h2></div>
+  <div class="st-body">
+    <div class="table-wrap"><table>
+      <tr><th>狀況</th><th>怎麼做</th></tr>
+      <tr><td>玩家問「LuLu 為什麼知道是第 8 次？」</td><td>「我是時間的旁觀者，不在今晚裡面，所以不用投我。」</td></tr>
+      <tr><td>玩家問「為什麼呱呱會記得？」</td><td>第一輪：「你們先找找看。」第二輪以後：「從第 2 次起，他都沒被拍進合照。」</td></tr>
+      <tr><td>玩家問「流程牌寫 23:50 睡著，健康 App 第 1 筆怎麼是醒著？」</td><td>「流程牌寫的是現在這幾輪。第 1 次為什麼不一樣，正是你們要查的。」</td></tr>
+      <tr><td>玩家問「為什麼紀錄沒有重置？」</td><td>「存在雲端的東西，時間管不到。」</td></tr>
+      <tr><td>玩家問「忘記了，為什麼還會覺得熟悉？」</td><td>「忘記的人，偶爾還是會有既視感。」安哥的鹽酥雞、阿嚕的畫都是這樣。</td></tr>
+      <tr><td>玩家問「字條為什麼還在？」</td><td>「從第 2 次起，每次 23:40 都有人重新寫一張。」</td></tr>
+      <tr><td>玩家拿現場的合照當證據</td><td>「那張照片被時間帶走了，不算。」故事裡的照片只看線索卡。</td></tr>
+      <tr><td>安哥說「重來 9 次，當然點 9 次」</td><td>「次數沒問題。那備註寫的『上次』，是哪一次？」</td></tr>
+      <tr><td>玩家問「在陽台哭的是誰？」</td><td>「呱呱只看到背影，先記下來，結局會有答案。」</td></tr>
+      <tr><td>玩家問「窗簾是誰拉的？」</td><td>「大家忙著準備合照，沒有人注意。先記下來，結局會有答案。」</td></tr>
+      <tr><td>玩家問「第 1 支影片能不能快點下載？」</td><td>「檔案太大，急不來。第三輪會下載好。」</td></tr>
+      <tr><td>玩家問「平板密碼誰知道？」</td><td>「先記下來，第三輪會有答案。」</td></tr>
+      <tr><td>玩家問「合照時誰站在安哥旁邊？」</td><td>「倒數的時候大家擠成一團，沒有人記得旁邊是誰。」第三輪的相簿會有線索。</td></tr>
+      <tr><td>要大家現場寫字比對</td><td>「先不用寫，等一下會有更公平的比對。」第三輪會公布入住登記簿。</td></tr>
+      <tr><td>玩家問「想要全員到齊，怎麼會讓呱呱沒入鏡？」</td><td>「這個問題很重要，結局會有答案。」</td></tr>
+      <tr><td>玩家問「我猜對了嗎？」</td><td>「時間的旁觀者不回答這個問題。」</td></tr>
+      <tr><td>有人合照時不想入鏡</td><td>可以，不影響遊戲。</td></tr>
+      <tr><td>調查方說了謊</td><td>為自己的秘密說謊沒關係。其他事就私下提醒，不要公開糾正，會洩漏誰能說謊。</td></tr>
+      <tr><td>安哥想自首</td><td>可以承認自己是共犯，但不能說出錨點是誰。照常進行到投票。</td></tr>
+      <tr><td>太早有人懷疑馬馬</td><td>不否認也不附和，問大家：「那阿嚕呢？嘎哥呢？紫柔呢？」照流程走。</td></tr>
+      <tr><td>馬馬提早承認</td><td>照常投票，也還是要說中動機。</td></tr>
+      <tr><td>有人當天沒來</td><td>晉丞、阿甫最適合由你代念，他們的信封四本來就要公開。馬馬、安哥、呱呱、阿嚕、茶哥一定要有人演，必要時請別人換角色。</td></tr>
+      <tr><td>有人中途離席</td><td>信封交給你，由你代念。</td></tr>
+      <tr><td>大家太早就有共識</td><td>直接問「那是為什麼？」討論動機，然後提早投票。</td></tr>
+      <tr><td>時間不夠</td><td>先用緩衝，再縮第一、二輪的討論。<strong>不要縮排除輪和最後討論。</strong>最晚 23:30 出門。</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="stage" id="cards">
+  <div class="st-head"><b>列印後剪下</b><h2>線索卡（14 張＋流程牌）</h2></div>
+  <div class="st-body">
+    <h3>第一輪</h3><div class="deck">
+      <div class="clue"><small>第一輪</small><b>呱呱的健康 App</b><p>雲端同步，今晚共 7 筆紀錄。<br>第 1 筆：23:59 清醒、咳嗽中。<br>第 2–7 筆：23:50 入睡、23:59 熟睡。</p></div>
+      <div class="clue"><small>第一輪</small><b>無人機遙控器</b><p>「雲端同步完成」<br>清單裡有 7 支檔名一模一樣的影片：1231_2355.mp4<br>第 1 支：下載中 3%<br>第 2–7 支：客廳窗簾拉上了，什麼都看不到</p></div>
+      <div class="clue"><small>第一輪</small><b>陽台的畫</b><p>湖景裡畫了今晚的所有人。<br>畫布背面寫著標題：「停在這一刻●」</p></div>
+      <div class="clue"><small>第一輪</small><b>角落的平板</b><p>架在三腳架上，鏡頭對著合照的位置。<br>鎖定畫面顯示：23:59 自動拍照並上傳。<br>登入帳號：民宿共用。</p></div>
+      <div class="clue"><small>第一輪</small><b>客廳桌上的字條</b><p>工整的正楷，像公文：<br>「23:10 電話✓／23:30 宵夜✓<br>23:45 藥／23:59 合照<br>這次一定要完美●」</p></div>
+      <div class="clue wide"><small>第一輪</small><b>今晚流程</b><p>23:00 茶哥去洗手間<br>23:10 嘎哥在陽台講電話：「只要時間再多一點就好。」<br>23:20 阿甫的無人機試飛<br>23:30 宵夜送到<br>23:45 安哥拿藥給呱呱<br>23:50 呱呱睡著<br>23:59 全員合照</p></div></div>
+    <h3>第二輪</h3><div class="deck">
+      <div class="clue"><small>第二輪</small><b>字條多了一行</b><p>「再一次就好●」<br>（每次都在 23:40 前後出現在客廳桌上）</p></div>
+      <div class="clue"><small>第二輪</small><b>安哥的外送通知</b><p>「這是您今晚第 9 次訂購同一品項：鹽酥雞。」<br>本次備註：「胡椒多一點，上次不夠」</p></div>
+      <div class="clue"><small>第二輪</small><b>海報修改紀錄</b><p>23:32　「2027 全員到齊」<br>23:36　「2027」被劃掉，旁邊手寫「今晚●」<br>編輯裝置：民宿共用平板<br>（從第 3 次起，每一次都一樣）</p></div>
+      <div class="clue"><small>第二輪</small><b>房間裡的機票</b><p>1/2 桃園出發，單程。<br>旅客：阿嚕</p></div></div>
+    <h3>第三輪・前段</h3><div class="deck">
+      <div class="clue"><small>第三輪・前段</small><b>字條最後一行</b><p>「對不起，我只是不想散場●」</p></div>
+      <div class="clue"><small>第三輪・前段</small><b>入住登記簿</b><p>嘎哥：「本人入住，謹此登記。」<br>馬馬：「大家玩得開心●」<br>花醬：「花生醬歡迎訂購●」<br>阿嚕：「這裡的光線勉強及格●」<br>其他人都沒寫句點。</p></div>
+      <div class="clue"><small>第三輪・前段</small><b>三處金色亮粉</b><p>紫柔的化妝包：金色亮片指甲油。<br>馬馬的化妝包：金色亮片指甲油。<br>阿嚕的顏料盒：金色亮粉顏料。</p></div></div>
+    <h3>第三輪・後段</h3><div class="deck">
+      <div class="clue"><small>第三輪・後段</small><b>雲端相簿「不要結束的夜晚」</b><p>平板從角落自動拍的 9 張合照，每張都只有 9 個人。<br>第 1 張：沒有人牽手。<br>第 2 張起：中間有兩個人在背後偷偷牽手。<br>閃光燈反光，每個人的臉都糊掉了，只認得出茶哥：他每張都在最右邊，剛跑進來的樣子。</p></div>
+      <div class="clue"><small>第三輪・後段</small><b>邀請卡原稿</b><p>有一句被刪掉的話：<br>「這可能是我們最後一次全員到齊了，所以這次，我想把每個人都留在照片裡」</p></div></div>
+  </div>
+</section>
+
+</main>
+<footer>馬馬娛樂公司 · 內部調查小組 · 第二季精簡版主持人手冊草案</footer>
+<script>
+(function(){
+  var KEY='s2-lite-host-check',boxes=[].slice.call(document.querySelectorAll('.ck input')),saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}}
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener('change',save)});
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!confirm('要清除所有打勾嗎？'))return;
+    boxes.forEach(function(b){b.checked=false});save();
+  });
+})();
+</script>
+</body>
+</html>
