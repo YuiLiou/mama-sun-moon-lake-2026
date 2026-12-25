@@ -105,6 +105,9 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
 @media(min-width:560px) and (max-width:680px) and (max-height:480px){
 #title>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}h1{font-size:1.6rem}#title .lead,.how,#title .keys{font-size:.8rem}#perk{font-size:.95rem}.how li{gap:7px;margin:2px 0}
 .cast button{font-size:.75rem}#title h2{font-size:1.05rem}#title .go{min-height:44px}}
+/* 聊天扣秒：從時鐘下方浮出 */
+#cost{position:fixed;left:max(12px,env(safe-area-inset-left));top:calc(62px + env(safe-area-inset-top));padding:2px 10px;background:var(--red);color:#fff;font-weight:700;opacity:0;pointer-events:none}
+#cost.on{animation:cost 1.4s ease-out}@keyframes cost{0%{opacity:0;transform:translateY(10px)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
 /* 從主網頁打開時才有的關閉鈕 */
 #exit{position:fixed;z-index:5;top:calc(8px + env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;border:2px solid var(--line);background:#0b1320e6;font-size:1.1rem;line-height:1;padding:0}
 .in-site #hud{padding-right:calc(48px + max(8px,env(safe-area-inset-right)))}.in-site #accuse h2{padding:0 44px}
@@ -123,6 +126,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
   <button id="snd" type="button">聲音開</button>
 </div>
 <button id="exit" type="button" aria-label="關閉遊戲" hidden>✕</button>
+<div id="cost" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><p id="askText"></p><div class="row" style="margin:12px 0 0"><button class="go" id="yes" type="button">復電指認</button><button class="alt" id="no" type="button">再找一下</button></div></div>
 <div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" hidden><h2 id="memoTitle">筆記</h2><div class="facts"></div><div class="says"></div><p class="none"></p><p class="none" id="memoRule">4 份證詞裡有 1 份是謊話，說謊的就是藏線索的人。</p><div class="row" style="margin:8px 0 0"><button class="go" id="memoClose" type="button">繼續調查</button></div></div>
@@ -134,7 +138,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
   <section>
   <h1>三分鐘停電</h1>
   <p class="lead">18:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
-  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>找人聊天，4 份證詞裡有 1 份是謊話</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
+  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>聊天花 3 秒，4 份證詞有 1 份是謊話</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
   </section>
   <section>
   <h2>選角色</h2>
@@ -497,6 +501,10 @@ function advance(){if(!dlg)return;const l=dlg.lines[dlg.i];if(dlg.n<l.length){dl
  const e=dlg.end;dlg=null;$('talk').hidden=true;touchUI();e&&e()}
 $('talk').onclick=advance;
 
+/* 每次聊天花 3 秒，聊完才扣；看對話的時候時鐘仍然暫停，慢慢讀不吃虧 */
+const CHATTING=3;
+function spend(n){const real=Math.min(n,S.t);S.t-=real;S.used+=real;const e=$('cost');e.textContent=`−${n} 秒`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+
 /* 從第一句就隨機：開場、閒聊、專屬吐槽混在一起輪流出現，說完一輪才重複。
    more 的第一句要聊過才合理，不當第一句；安哥、阿甫的那句是提示，固定第二次聊就說 */
 const opened={};
@@ -511,9 +519,10 @@ function interact(){
  if(o.k){const k=o.k,c=CAST[k],first=!S.talked[k];S.talked[k]=(S.talked[k]||0)+1;
   const dx=S.x-o.x,dy=S.y-o.y;o.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0);
   if(first){S.met.add(k);save.add(k);hud()}
+  const held=S.hold>0; /* 時間定格時聊天不花時間 */
   /* 證人每次聊都會重說一次證詞；沒看到的人只說一次 */
   const w=S.say[k],say=w?[w[2]]:first?[WIT[k].none]:[],heard=()=>{if(w&&!S.said.includes(k)){S.said.push(k);news();tune([587,880])}};
-  const chat=(l,end)=>talk(k,[...l,...say],()=>{heard();end&&end()},null,w?l.length:-1);
+  const chat=(l,end)=>talk(k,[...l,...say],()=>{heard();end&&end();if(!held)spend(CHATTING)},null,w?l.length:-1);
   if(k==='ange'&&S.snack&&!S.fed)return chat(['宵夜！吃飯比攪拌重要！','吃飽了，跑起來！'],()=>{perk(k);tune([523,659,784])});
   if(k==='guagua'&&first)o.down=1;
   return chat(first?[nextLine(k),c.tip]:[nextLine(k)],()=>{if(first&&k!=='ange')perk(k)})}
@@ -697,7 +706,7 @@ function render(){
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(asleep){requestAnimationFrame(loop);return}if(mode==='play'){update(dt);if(mode==='play')render()}else if(mode==='party')party(dt);requestAnimationFrame(loop)}
 
 /* ───────── 畫面切換 ───────── */
-function show(m){mode=m;for(const id of['title','accuse','report','party'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m!=='play'){$('act').hidden=$('stick').hidden=$('talk').hidden=true;$('toast').classList.remove('on')}const e=$(m);if(e)e.scrollTop=0;if(m==='title'){pick(me);const n=save.get().length;$('seeParty').hidden=n<KEYS.length;$('seen').textContent=n<KEYS.length?`遇過 ${n}/${KEYS.length} 人，全部遇過就能看煙火大合照`:''}}
+function show(m){mode=m;for(const id of['title','accuse','report','party'])$(id).hidden=id!==m;$('hud').hidden=m!=='play';if(m!=='play'){$('act').hidden=$('stick').hidden=$('talk').hidden=true;$('toast').classList.remove('on');$('cost').classList.remove('on')}const e=$(m);if(e)e.scrollTop=0;if(m==='title'){pick(me);const n=save.get().length;$('seeParty').hidden=n<KEYS.length;$('seen').textContent=n<KEYS.length?`遇過 ${n}/${KEYS.length} 人，全部遇過就能看煙火大合照`:''}}
 const faces=(el,fn)=>KEYS.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;const i=new Image;i.src=`images/pixel/face/${k}.png`;i.alt='';i.className='px';b.append(i,CAST[k].n);b.onclick=()=>fn(k);el.append(b)});
 let aim=null;
 function aimAt(k){aim=k;document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('point').disabled=!k;$('point').textContent=k?'指認 '+CAST[k].n:'指認';$('look').textContent=k?LOOK[k].map((v,i)=>FACT[i](v)).join('、'):'點一個人，看清楚外型'}
@@ -714,7 +723,7 @@ function accuse(){const n=S.clues.length,m=S.said.length;$('found').textContent=
  document.querySelectorAll('#who button').forEach(b=>b.hidden=b.dataset.k===me);aimAt(null);show('accuse')}
 /* 查到只剩一位才算推理成功，否則就是猜中的 */
 function rank(ok,k){return ok?(suspects().length>1?'直覺型偵探':S.used<=FAST?'神速名偵探':'明潭名偵探'):k==='jincheng'?'又冤枉晉丞了':S.clues.length||S.said.length?'冤案製造者':'迷路的旅客'}
-const FAST=45;
+const FAST=60; /* 含聊天扣的時間 */
 
 /* 偵探報告：畫成圖片，手機可長按儲存 */
 let shareText='',reportFile=null;
