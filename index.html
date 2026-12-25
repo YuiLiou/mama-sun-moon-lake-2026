@@ -251,4 +251,5 @@ document.getElementById('gameQuit').addEventListener('click',()=>closeGame());
 document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(!playing())history.pushState({game:1},'');open()}));
 if(playing())open()})();
 </script>
+<script src="unstick.js" defer></script>
 </body></html>
