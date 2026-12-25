@@ -485,7 +485,7 @@ const suspects=()=>KEYS.filter(k=>k!==me&&!S.cleared.includes(k)&&S.clues.every(
 function hideMoney(loot){return new Set(['sofa',...mix(FURN.map(f=>f.id).filter(id=>id!=='sofa'&&movable(id)&&!loot[id])).slice(0,5)])}
 function newGame(){
  const loot={},bad=rnd(KEYS.filter(k=>k!==me));for(const k of CK)loot[rnd(CLUES[k].in)]=k;loot[rnd(['fridge','luggage','stove'])]='snack';
- S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],boat:null,sail:0,lake:rnd(LAKE.filter(k=>k!==me)),lakeDone:false,adrift:false,race:null,beat:false,rode:new Set(),sunk:false,stars:0,bub:0,
+ S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],boat:null,sail:0,lake:rnd(LAKE.filter(k=>k!==me)),lakeDone:false,adrift:false,race:null,song:null,beat:false,rode:new Set(),sunk:false,stars:0,bub:0,
   flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,wide:.62,halo:30,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
  save.add(me);perk(me,true);cam.x=S.x;cam.y=S.y;hud();
@@ -600,7 +600,7 @@ function draw(o){const pool=PRIZE.filter(p=>!p.ok||p.ok());let x=Math.random()*p
    露台欄杆邊可以上船。左右輪流划才會前進，連划同一邊會打轉；湖心有一件隨機的事。
    時間到了還在湖上，就是隱藏結局「湖上失蹤人口」。刻意不寫進玩法說明 */
 const BOAT={id:'boat',n:'小船',cx:34.5*T,by:22.9*T,h:-16},DOCK=[34.5*T,24.9*T],MIDLAKE=[36*T,44*T];
-const LAKE=['bottle','monster','mama']; /* mama 由本人扮演時不會抽到 */
+const LAKE=['bottle','monster','mama','huajiang']; /* mama、huajiang 由本人扮演時不會抽到 */
 const isLake=(x,y)=>x>=28&&y>=23||y>=30;
 const canRow=(x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);return b>=24&&b<56&&a<56&&(a>=28&&x>28*T+14||b>=31&&a>=16)};
 /* 乘客：on 是划船途中的閒聊，mid 是到湖心的對話（一局一次），go 是看完的效果，bye 是上岸時說的。
@@ -632,7 +632,7 @@ function board(k){const s=S,i=s.npc.findIndex(n=>n.k===k),g=i<0?null:s.npc.splic
  if(g){const r=RIDE[k],feed=k==='ange'&&s.snack&&!s.fed;s.boat.lines=(feed?r.fed:r.on).slice();if(feed)perk('ange');if(feed||k==='lulu')s.boat.cap=80}
  touchUI();toast(touch?'輪流點畫面左右兩邊划船':'左右方向鍵輪流按，划船')}
 /* 下船：乘客回到原本的位置 */
-function leave(){const s=S,g=s.boat.guest;if(g)s.npc.push(g);s.boat=s.race=null;s.x=BOAT.cx;s.y=22.6*T;s.dir=3;s.ang=-Math.PI/2;s.bub=0;$('bub').hidden=true;near=null;keys.clear();touchUI()}
+function leave(){const s=S,g=s.boat.guest;if(g)s.npc.push(g);s.boat=s.race=null;if(s.song){s.song=null;s.hold=0}s.x=BOAT.cx;s.y=22.6*T;s.dir=3;s.ang=-Math.PI/2;s.bub=0;$('bub').hidden=true;near=null;keys.clear();touchUI()}
 function ashore(){const k=guest();leave();if(k){const b=RIDE[k].bye;bubble(k,typeof b==='function'?b():b)}else toast('上岸了')}
 /* 呱呱上船會下雨，水滿了船就沉，要一邊划一邊舀水 */
 const BAIL={id:'bail',n:'舀水'},SINK=5;
@@ -652,7 +652,7 @@ function row(dt){const s=S,b=s.boat;b.oar=Math.max(0,b.oar-dt);b.v*=Math.exp(-dt
  if(!b.done&&!racing()&&Math.hypot(b.x-MIDLAKE[0],b.y-MIDLAKE[1])<34){b.done=true;
   if(k){if(!s.rode.has(k)){s.rode.add(k);b.v=0;s.bub=0;$('bub').hidden=true;talk(k,RIDE[k].mid,RIDE[k].go)}}
   else if(!s.lakeDone){s.lakeDone=true;b.v=0;midlake()}}
- if(s.race)raceStep(dt)}
+ if(s.race)raceStep(dt);if(s.song)songStep(dt)}
 /* 跟 LuLu 賽船：從上船選單開始，不用先聊過。從岸邊划到湖心的水燈，先過浮標線的贏；比完照樣會遇到湖心的隨機事件。
    LuLu 每次花的時間不同，中途一定會停下來耍帥一次；第一次贏才有硬幣 */
 const RACE={ready:2.4,cap:78,fast:4.8,slow:6.7,pose:1,from:DOCK[1],goal:MIDLAKE[1]-T,lulu:31.5*T,prize:2};
@@ -677,7 +677,25 @@ function raceEnd(won){const s=S,q=s.race;q.over=true;s.boat.v=0;s.boat.cap=60;s.
  s.boat.ang=Math.atan2(MIDLAKE[1]-s.boat.y,MIDLAKE[0]-s.boat.x);s.boat.v=26; /* 贏了就順勢滑到水燈旁 */
  s.beat=true;if(first){s.coins+=RACE.prize;hud()}tune([523,659,784,1047],.08);
  talk('lulu',['（喘）……吾只是讓你。',first?`這 ${RACE.prize} 枚硬幣拿去。別問吾為什麼同時站在客廳，那是影分身。`:'硬幣？上次已經給過了，闇影也是有預算的。'],()=>toast(`你划了 ${t} 秒${!old||+t<old?'，新紀錄！':`，最快 ${old} 秒`}`))}
+/* 花醬的湖上演唱會：原創的〈花生醬之歌〉。每格八分音符，- 延長、. 休止，一個音配一個字。
+   唱歌時時間定格（背景音樂也會跟著停），划太遠就不唱了 */
+const PEANUT={step:.22,far:110,lines:['月亮圓圓，吐司方方','抹上一層，花生醬香','湖水涼涼，心裡燙燙','吃完這罐，記得再來買～'],
+ lead:`E5 D5 C5 E5 - . G5 A5 G5 E5 - .|F5 E5 D5 F5 - . E5 D5 C5 D5 - .|E5 D5 C5 E5 - . G5 A5 C6 A5 - .|G5 F5 E5 G5 - F5 E5 D5 B4 C5 - -`.split(/[\s|]+/),
+ chord:['C3 G3 E4','A2 E3 C4','D3 A3 F4','G2 D3 B3','C3 G3 E4','F2 C4 A3','G2 D3 B3','C3 G3 E4'].map(c=>c.split(' '))};
+/* 有抖音的歌聲 */
+function sing(f,d,v,when){if(!sound||!AC)return;const t=AC.currentTime+when,g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.012,t+Math.min(d,.3));l.connect(lg);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d*.6);g.gain.linearRampToValueAtTime(.0001,t+d);g.connect(OUT);
+ for(const [k,type,q] of[[1,'triangle',1],[2,'sine',.25]]){const o=AC.createOscillator(),m=AC.createGain();o.type=type;o.frequency.value=f*k;m.gain.value=q;lg.connect(o.frequency);o.connect(m).connect(g);o.start(t);o.stop(t+d)}l.start(t);l.stop(t+d)}
+function songStart(){S.song={t:-.4,i:0};S.hold=PEANUT.lead.length*PEANUT.step+1.4;toast('歌聲太好聽，時間停下來了')}
+function songStep(dt){const s=S,q=s.song,P=PEANUT,b=s.boat;q.t+=dt;
+ if(Math.hypot(b.x-MIDLAKE[0],b.y-MIDLAKE[1])>P.far){s.song=null;s.hold=0;return bubble('huajiang','欸！副歌還沒唱耶，別走啊！')}
+ while(q.i<P.lead.length&&q.i*P.step<=q.t+.05){const i=q.i++,n=P.lead[i],w=Math.max(0,i*P.step-q.t),c=P.chord[i/6|0];
+  if(i%12===0){bubble('huajiang','♪ '+P.lines[i/12]);s.bub=12*P.step+.3}
+  if(n!=='.'&&n!=='-'){let k=1;while(P.lead[i+k]==='-')k++;sing(hz(n),P.step*k+.04,.3,w)}
+  beep(hz(c[i%3]),.4,'triangle',i%6?.09:.15,w)}
+ if(q.t>P.lead.length*P.step+.6){s.song=null;s.hold=0;s.bub=0;$('bub').hidden=true;b.v=0;talk('huajiang',['謝謝大家！這首叫〈花生醬之歌〉，買三罐就送完整版。','我怎麼會同時在屋裡賣花生醬？喔，那邊是分店。'])}}
 function midlake(){const s=S;
+ if(s.lake==='huajiang')return talk('湖面',['咦，湖心有人在唱歌……'],songStart);
  if(s.lake==='bottle'){s.coins+=2;hud();tune([988,1319],.07);return talk('漂流瓶',['水面漂來一個瓶子。裡面沒有信，只有 2 枚硬幣，你收進口袋。','瓶身貼著一張紙條：「許願池暫停營業。老闆」'],null,'coin')}
  if(s.lake==='monster'){tune([98,92,87,82],.16);return talk('湖面',['咕嚕……咕嚕……','一顆大頭浮出水面，看了你一眼。你也看了牠一眼。','牠好像也在等煙火。'],()=>toast('水怪沉下去了'))}
  return talk('mama',['（從岸上大喊）詩呢？說好的湖上吟詩呢？','算了，你先划回來！老闆說船是按分鐘計費的……我聽說的！'])}
@@ -819,6 +837,8 @@ function midview(g,r,cx,cy,t){const s=S,x=Math.round(MIDLAKE[0]-cx),y=Math.round
  if(s.stars>0)for(let i=0;i<70;i++){const q=Math.sin(t*3+i*1.9);if(q<-.2)continue;g.globalAlpha=Math.min(1,s.stars)*(.45+q*.55);const X=(i*61.7)%VW|0,Y=(i*97.3+i*i*3)%VH|0;r(X,Y,1+(i%5===0),1+(i%5===0),i%4?'#fff':'#ffe39a')}g.globalAlpha=s.sail;
  if(s.boat&&s.boat.guest)return void(g.globalAlpha=1);
  if(s.race){const q=s.race;for(let i=0;i<13;i++){const X=RACE.lulu-30+i*12-cx|0,Y=RACE.goal-cy+Math.sin(t*2+i)*1.2|0;r(X,Y,6,5,INK);r(X+1,Y+1,4,3,i%2?'#f4ead0':'#d8453e')}rowboat(g,q.x-cx,q.y-cy+Math.sin(t*1.5+1),Math.PI/2,'lulu',luluAt(q)>=1||q.t>=q.time*.35&&q.t<q.time*.35+RACE.pose?2:0,q.boat)}
+ if(s.lake==='huajiang'){const on=!!s.song;rowboat(g,x+44,y+10,Math.PI,'huajiang',on||s.lakeDone?0:1);
+  if(on)for(let i=0;i<6;i++){const q=(t*.45+i/6)%1,X=x+44+Math.sin(q*6+i*2)*10+(i%2?9:-9)|0,Y=y-14-q*46|0,c=['#ffe39a','#ff9fc0','#9fe0ff'][i%3];g.globalAlpha=s.sail*Math.min(1,(1-q)*2);r(X+3,Y-6,1,8,c);r(X+4,Y-6,2,2,c);r(X,Y,4,3,c)}g.globalAlpha=s.sail}
  if(s.lake==='bottle'&&!s.lakeDone){r(x+18,y+8,9,5,INK);r(x+19,y+9,7,3,'#7fd0b0');r(x+27,y+9,3,3,'#a9764a')}
  if(s.lake==='monster'){const up=dlg&&s.lakeDone?Math.min(1,dlg.i+dlg.n/12):0,X=x+34,Y=y+6;
   if(up>=1){r(X-13,Y-22,26,24,INK);r(X-12,Y-21,24,22,'#3f7a6a');r(X-9,Y-26,4,5,INK);r(X+5,Y-26,4,5,INK);r(X-8,Y-25,2,5,'#5aa58d');r(X+6,Y-25,2,5,'#5aa58d');const e=t%3>.15;for(const q of[-8,3]){r(X+q,Y-16,6,6,e?'#fff':'#2f5a4e');if(e)r(X+q+1,Y-14,3,3,INK)}r(X-5,Y-6,10,2,'#2f5a4e');r(X-16,Y+1,32,2,'#8fb8dc')}
