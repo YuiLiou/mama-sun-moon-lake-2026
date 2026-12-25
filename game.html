@@ -799,7 +799,7 @@ function report(k){
  let node=c;try{const i=new Image;i.src=c.toDataURL('image/png');node=i;reportFile=new File([Uint8Array.from(atob(i.src.split(',')[1]),q=>q.charCodeAt(0))],'detective-report.png',{type:'image/png'});$('saveTip').textContent=touch?'長按報告就能存成圖片。':'在報告上按右鍵就能存成圖片。'}catch{$('saveTip').textContent=''}
  node[node.tagName==='IMG'?'alt':'ariaLabel']=shareText;p.append(node);$('share').textContent='分享結果';$('party2').hidden=save.get().length<KEYS.length;show('report');tune(ok?[523,659,784,1047]:[330,311,294,262],ok?.09:.16)}
 /* 分享：系統分享（含報告圖）→ 複製文字 → 顯示文字讓人自己複製 */
-const shareMsg=()=>shareText+(location.protocol==='https:'?' '+location.href.split(/[?#]/)[0]:'');
+const shareMsg=()=>shareText+(location.protocol==='https:'?' '+location.href.split(/[?#]/)[0]+'?openExternalBrowser=1':''); /* 這個參數讓 LINE 直接用外部瀏覽器打開 */
 function copyOld(m){const e=$('copyBox');e.hidden=false;e.value=m;e.focus();e.select();e.setSelectionRange(0,m.length);try{return document.execCommand('copy')}catch{return false}}
 $('share').onclick=async()=>{const m=shareMsg(),b=$('share');
  if(navigator.share){const tries=[{text:m}];if(reportFile&&navigator.canShare&&navigator.canShare({files:[reportFile]}))tries.unshift({files:[reportFile],text:m});
@@ -828,6 +828,6 @@ if(site){document.documentElement.classList.add('in-site');$('exit').hidden=fals
  addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.defaultPrevented&&!asking&&!memo)site()},true)}
 resize();show('title');requestAnimationFrame(loop);
 </script>
-<script src="unstick.js" defer></script>
+<script src="unstick.js" data-taps="play" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 (() => {
   const meta = document.querySelector('meta[name=viewport]'), vv = window.visualViewport;
   if (!meta || !vv || window !== top || !matchMedia('(pointer: coarse)').matches) return;
-  const normal = meta.content;
+  const normal = meta.content, taps = document.currentScript.dataset.taps !== 'play'; /* 遊戲會一直連點，不能當成點兩下放大 */
   let byHand = false, tries = 0, busy = false, lastTap = 0;
 
   const upright = () => screen.orientation ? screen.orientation.type.startsWith('portrait') : window.orientation === 0;
@@ -22,7 +22,7 @@
 
   /* 兩指縮放或點兩下放大是玩家自己要的，不干涉；轉動手機後重新判斷 */
   addEventListener('touchstart', e => { if (e.touches.length > 1) byHand = true; }, { passive: true, capture: true });
-  addEventListener('touchend', () => { const now = Date.now(); if (now - lastTap < 350) byHand = true; lastTap = now; }, { passive: true, capture: true });
+  addEventListener('touchend', () => { const now = Date.now(); if (taps && now - lastTap < 350) byHand = true; lastTap = now; }, { passive: true, capture: true });
   addEventListener('orientationchange', () => { byHand = false; arrive(); });
   addEventListener('pageshow', arrive);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) arrive(); });
