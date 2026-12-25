@@ -482,7 +482,7 @@ const suspects=()=>KEYS.filter(k=>k!==me&&!S.cleared.includes(k)&&S.clues.every(
 function hideMoney(loot){return new Set(['sofa',...mix(FURN.map(f=>f.id).filter(id=>id!=='sofa'&&movable(id)&&!loot[id])).slice(0,5)])}
 function newGame(){
  const loot={},bad=rnd(KEYS.filter(k=>k!==me));for(const k of CK)loot[rnd(CLUES[k].in)]=k;loot[rnd(['fridge','luggage','stove'])]='snack';
- S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],
+ S={bad,say:testify(bad),said:[],used:0,x:21*T,y:10.6*T,dir:0,ang:Math.PI/2,walk:0,t:180,clues:[],met:new Set([me]),talked:{},chat:{},loot,seen:new Set(),snack:false,fed:false,sh:null,sneaks:0,caught:false,next:SHADOW.first,coins:0,draws:0,money:hideMoney(loot),bright:false,boost:0,cleared:[],boat:null,sail:0,lake:rnd(LAKE.filter(k=>k!==me)),lakeDone:false,adrift:false,
   flash:0,guide:0,glow:0,hold:0,cloud:0,range:112,wide:.62,halo:30,speed:78,map:false,lit:0,tick:0,ending:0,clock:0,search:null,
   npc:KEYS.filter(k=>k!==me).map(k=>({k,x:(CAST[k].at[0]+.5)*T,y:(CAST[k].at[1]+.9)*T,dir:0,down:0}))};
  save.add(me);perk(me,true);cam.x=S.x;cam.y=S.y;hud();
@@ -548,6 +548,7 @@ function interact(){
   return chat(first?[nextLine(k),c.tip]:[nextLine(k)],()=>{if(first&&k!=='ange')perk(k)})}
  if(S.search&&S.search.lock)return;
  if(o.id==='gacha')return gacha(o);
+ if(o.id==='boat')return S.boat?ashore():board();
  if(o.id==='fuse'){
   if(!S.clues.length&&!S.said.length)return talk('配電箱',['總開關跳掉了。現在什麼都還沒查到，復電也只能亂猜。']);
   return ask(`線索 ${S.clues.length}/4、證詞 ${S.said.length}/4。復電後就不能再調查，現在指認嗎？`,finish)}
@@ -591,6 +592,30 @@ function draw(o){const pool=PRIZE.filter(p=>!p.ok||p.ok());let x=Math.random()*p
  /* 小抄要先決定寫誰，其他效果等看完再開始，才不會浪費 */
  const now=p.t?null:p.go();tune([523,659,784,1047],.07);talk('抽到'+p.n,p.t||now,()=>p.t&&p.go&&p.go(),'ball'+PRIZE.indexOf(p))}
 
+/* ───────── 划船彩蛋 ─────────
+   露台欄杆邊可以上船。左右輪流划才會前進，連划同一邊會打轉；湖心有一件隨機的事。
+   時間到了還在湖上，就是隱藏結局「湖上失蹤人口」。刻意不寫進玩法說明 */
+const BOAT={id:'boat',n:'小船',cx:34.5*T,by:22.9*T,h:-16},DOCK=[34.5*T,24.9*T],MIDLAKE=[36*T,44*T];
+const LAKE=['bottle','monster','lulu','mama']; /* lulu、mama 由本人扮演時不會抽到 */
+const isLake=(x,y)=>x>=28&&y>=23||y>=30;
+const canRow=(x,y)=>{const a=Math.floor(x/T),b=Math.floor(y/T);return b>=24&&b<56&&a<56&&(a>=28&&x>28*T+14||b>=31&&a>=16)};
+function board(){const s=S;s.seen.add('boat');s.boat={x:DOCK[0],y:DOCK[1],ang:Math.PI/2,v:0,last:'',oar:0,wake:[],edge:false};s.walk=0;keys.clear();touchUI();splash();toast(touch?'輪流點畫面左右兩邊划船':'左右方向鍵輪流按，划船')}
+function ashore(){const s=S;s.boat=null;s.x=BOAT.cx;s.y=22.6*T;s.dir=3;s.ang=-Math.PI/2;keys.clear();touchUI();toast('上岸了')}
+const splash=()=>hiss(520,.22,.55,.8,'lowpass');
+function stroke(side){const b=S.boat;if(!b||dlg||asking||memo||S.ending||b.oar>.42)return;
+ const turn=side==='l'?-1:1;if(side!==b.last){b.v=Math.min(60,b.v+26);b.ang+=turn*.05}else{b.v=Math.min(60,b.v+5);b.ang+=turn*.5}
+ b.last=side;b.oar=.55;b.wake.push({x:b.x,y:b.y,t:0});if(b.wake.length>9)b.wake.shift();splash()}
+function row(dt){const s=S,b=s.boat;b.oar=Math.max(0,b.oar-dt);b.v*=Math.exp(-dt*.75);for(const w of b.wake)w.t+=dt;
+ const nx=b.x+Math.cos(b.ang)*b.v*dt,ny=b.y+Math.sin(b.ang)*b.v*dt;
+ if(canRow(nx,ny)){b.x=nx;b.y=ny}else{if(b.v>25&&!b.edge&&Math.hypot(nx-DOCK[0],ny-DOCK[1])>120){b.edge=true;toast('再過去就是別人的湖了，回頭吧')}b.v=0}
+ s.x=b.x;s.y=b.y;const c=Math.cos(b.ang),q=Math.sin(b.ang);s.dir=Math.abs(c)>=Math.abs(q)?(c<0?1:2):(q<0?3:0);
+ if(!s.lakeDone&&Math.hypot(b.x-MIDLAKE[0],b.y-MIDLAKE[1])<34){s.lakeDone=true;b.v=0;midlake()}}
+function midlake(){const s=S;
+ if(s.lake==='bottle'){s.coins+=2;hud();tune([988,1319],.07);return talk('漂流瓶',['水面漂來一個瓶子。裡面沒有信，只有 2 枚硬幣，你收進口袋。','瓶身貼著一張紙條：「許願池暫停營業。老闆」'],null,'coin')}
+ if(s.lake==='monster'){tune([98,92,87,82],.16);return talk('湖面',['咕嚕……咕嚕……','一顆大頭浮出水面，看了你一眼。你也看了牠一眼。','牠好像也在等煙火。'],()=>toast('水怪沉下去了'))}
+ if(s.lake==='lulu')return talk('lulu',['吾早已在此等候……其實是划不回去了。','別問我為什麼同時站在客廳。那是影分身。']);
+ return talk('mama',['（從岸上大喊）詩呢？說好的湖上吟詩呢？','算了，你先划回來！老闆說船是按分鐘計費的……我聽說的！'])}
+
 /* ───────── 黑影 ─────────
    藏線索的人會趁玩家離得遠，把還沒找到的線索搬到另一件沒翻過的家具。
    黑影沒有外型、本人也留在原位，所以逮到只會拿到線索，不會知道是誰。
@@ -606,7 +631,7 @@ function route(a,b){const from=new Map([[a,-1]]),q=[a];for(const c of q){if(c===
 const hides=()=>FURN.map(f=>f.id).filter(id=>movable(id)&&!S.seen.has(id)&&!S.loot[id]&&!(S.search&&S.search.o.id===id));
 const away=(x,y)=>Math.hypot(x-S.x,y-S.y);
 /* 手電筒有沒有照到（隔著牆不算） */
-function litUp(x,y){const ox=S.x,oy=S.y-10,dx=x-ox,dy=y-10-oy,d=Math.hypot(dx,dy);if(d>S.halo){if(d>S.range*.92)return false;const a=Math.atan2(dy,dx)-S.ang;if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>S.wide)return false}
+function litUp(x,y){if(S.boat)return false;const ox=S.x,oy=S.y-10,dx=x-ox,dy=y-10-oy,d=Math.hypot(dx,dy);if(d>S.halo){if(d>S.range*.92)return false;const a=Math.atan2(dy,dx)-S.ang;if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))>S.wide)return false}
  for(let i=4;i<d;i+=4)if(wallAt(ox+dx*i/d,oy+dy*i/d+8))return false;return true}
 function prowl(dt){const s=S;let h=s.sh;
  if(!h){if(s.caught||s.sneaks>=SHADOW.max||s.t<15||(s.next-=dt)>0)return;
@@ -642,18 +667,18 @@ function notes(el){const q=c=>el.querySelector(c),f=q('.facts'),y=q('.says');f.t
 function memoOpen(){if(mode!=='play'||S.ending||asking||dlg||memo)return;memo=true;notes($('memo'));$('memoTitle').textContent=`筆記：線索 ${S.clues.length}/4、證詞 ${S.said.length}/4`;$('memoBtn').classList.remove('new');$('memo').hidden=false;$('memo').scrollTop=0;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();$('memoClose').focus()}
 function memoShut(){memo=false;$('memo').hidden=true;document.activeElement&&document.activeElement.blur();touchUI()}
 $('memoBtn').onclick=$('slots').onclick=memoOpen;$('memoClose').onclick=memoShut;
-function finish(){if(S.ending)return;S.search=S.sh=null;S.ending=.001;S.left=Math.max(0,S.t);dlg=null;$('talk').hidden=true;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();tune([392,523,659,784],.12)}
+function finish(){if(S.ending)return;S.adrift=!!S.boat;S.search=S.sh=null;S.ending=.001;S.left=Math.max(0,S.t);dlg=null;$('talk').hidden=true;$('act').hidden=true;$('stick').hidden=true;stickOff();keys.clear();tune([392,523,659,784],.12)}
 
 /* ───────── 操作 ───────── */
 const keys=new Set(),MAP={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 let touch=matchMedia('(pointer: coarse)').matches,joy={x:0,y:0,id:null,bx:0,by:0};
-addEventListener('keydown',e=>{if(mode!=='play')return;if(memo){if(e.code==='Escape'||e.code==='KeyN'&&!e.repeat)memoShut();return}if(e.code==='KeyN'&&!e.repeat)return memoOpen();if(asking){const d=MAP[e.code];if(e.code==='Escape')answer(false);else if(d==='l'||d==='r'){e.preventDefault();if(!e.repeat)$(d==='l'?'yes':'no').focus()}return}if(MAP[e.code]){keys.add(MAP[e.code]);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')&&e.target!==$('exit')&&e.target!==$('memoBtn')){e.preventDefault();if(!e.repeat)interact()}});
+addEventListener('keydown',e=>{if(mode!=='play')return;if(memo){if(e.code==='Escape'||e.code==='KeyN'&&!e.repeat)memoShut();return}if(e.code==='KeyN'&&!e.repeat)return memoOpen();if(asking){const d=MAP[e.code];if(e.code==='Escape')answer(false);else if(d==='l'||d==='r'){e.preventDefault();if(!e.repeat)$(d==='l'?'yes':'no').focus()}return}if(MAP[e.code]){const d=MAP[e.code];if(S.boat&&!e.repeat&&(d==='l'||d==='r'))stroke(d);keys.add(d);e.preventDefault()}else if(['Space','Enter','KeyE'].includes(e.code)&&e.target!==$('snd')&&e.target!==$('exit')&&e.target!==$('memoBtn')){e.preventDefault();if(!e.repeat)interact()}});
 addEventListener('keyup',e=>keys.delete(MAP[e.code]));addEventListener('blur',()=>{keys.clear();stickOff()});
-function touchUI(){if(mode!=='play'||S.ending||asking||memo)return;$('act').hidden=false;$('stick').hidden=!touch;if(touch&&joy.id===null)stickHome()}
+function touchUI(){if(mode!=='play'||S.ending||asking||memo)return;$('act').hidden=false;$('stick').hidden=!touch||!!S.boat;if(touch&&joy.id===null)stickHome()}
 function stickHome(){const s=$('stick');s.classList.add('idle');s.style.left='calc(88px + env(safe-area-inset-left))';s.style.top=innerHeight-90+'px';s.firstElementChild.style.transform=''}
 function stickOff(){joy.id=null;joy.x=joy.y=0;stickHome()}
 const view=$('view');
-view.addEventListener('pointerdown',e=>{if(mode!=='play'||dlg||asking||memo||S.ending)return;if(e.pointerType!=='mouse'&&!touch){touch=true;touchUI()}if(e.pointerType==='mouse'&&!touch)return;if(joy.id!==null)return;joy.id=e.pointerId;joy.bx=e.clientX;joy.by=e.clientY;try{view.setPointerCapture(e.pointerId)}catch{}const s=$('stick');s.classList.remove('idle');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px'});
+view.addEventListener('pointerdown',e=>{if(mode!=='play'||dlg||asking||memo||S.ending)return;if(S.boat){if(e.pointerType!=='mouse')touch=true;return stroke(e.clientX<innerWidth/2?'l':'r')}if(e.pointerType!=='mouse'&&!touch){touch=true;touchUI()}if(e.pointerType==='mouse'&&!touch)return;if(joy.id!==null)return;joy.id=e.pointerId;joy.bx=e.clientX;joy.by=e.clientY;try{view.setPointerCapture(e.pointerId)}catch{}const s=$('stick');s.classList.remove('idle');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px'});
 view.addEventListener('pointermove',e=>{if(e.pointerId!==joy.id)return;let x=e.clientX-joy.bx,y=e.clientY-joy.by;const d=Math.hypot(x,y),m=44;if(d>m){x*=m/d;y*=m/d}$('stick').firstElementChild.style.transform=`translate(${x}px,${y}px)`;joy.x=d<8?0:x/m;joy.y=d<8?0:y/m});
 for(const t of['pointerup','pointercancel'])view.addEventListener(t,e=>{if(e.pointerId===joy.id)stickOff()});
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
@@ -670,7 +695,8 @@ function update(dt){
  if(s.ending){s.ending+=dt;s.lit=Math.min(1,s.ending/.8);if(s.ending>2)accuse();return}
  if(asking||memo)return;
  if(dlg){const l=dlg.lines[dlg.i];if(dlg.n<l.length){const p=dlg.n;dlg.n=Math.min(l.length,dlg.n+dt*36);$('talk').querySelector('p').textContent=l.slice(0,dlg.n|0);if((dlg.n|0)>(p|0)&&(dlg.n|0)%3===0)beep(FACE[dlg.who]?300+KEYS.indexOf(dlg.who)*35:440,.04,'square',.14)}return}
- let mx=(keys.has('r')?1:0)-(keys.has('l')?1:0)+joy.x,my=(keys.has('d')?1:0)-(keys.has('u')?1:0)+joy.y;const m=Math.hypot(mx,my);
+ s.sail=clamp(s.sail+(s.boat?dt:-dt)*1.6,0,1);if(s.boat)row(dt);if(dlg)return;
+ let mx=(keys.has('r')?1:0)-(keys.has('l')?1:0)+joy.x,my=(keys.has('d')?1:0)-(keys.has('u')?1:0)+joy.y;if(s.boat)mx=my=0;const m=Math.hypot(mx,my);
  /* 按下調查時搖桿的位置當基準：手指沒放開或只是輕放都不算離開；放回中間後再推才算 */
  if(s.search){const q=s.search,p=q.t;if(!q.from)q.from=[mx,my];if(m<.3)q.from=[0,0];if(!q.lock&&m>.5&&Math.hypot(mx-q.from[0],my-q.from[1])>.5){s.search=null;toast('翻找中斷了')}else{q.t+=dt;if((p*5|0)!==(q.t*5|0))hiss(1800+Math.random()*1400,.09,.7)}}
  if(m>.15&&!s.search){if(m>1){mx/=m;my/=m}const v=s.speed*dt,nx=s.x+mx*v,stuck=block(s.x,s.y);
@@ -684,18 +710,18 @@ function update(dt){
  prowl(dt);if(dlg)return;
  const c=Math.ceil(s.t);if(c!==s.tick){s.tick=c;const e=$('time');e.textContent=`${c/60|0}:${String(Math.max(0,c)%60).padStart(2,'0')}`;e.classList.toggle('low',c<=30);if(c<=10&&c>0)beep(880,.07)}
  $('time').classList.toggle('hold',s.hold>0);
- if(s.t<=0){toast('復電了！');return finish()}
+ if(s.t<=0){toast(s.boat?'復電了！……但你還在湖上':'復電了！');return finish()}
  s.lit+=((s.flash>.4?1:0)-s.lit)*Math.min(1,dt*(s.flash>.4?14:4));
  if(s.search&&s.search.t>=(s.search.len||SEARCH)){const{o,lock}=s.search;s.search=null;return lock?draw(o):reveal(o)}
- if(s.search)near=s.search.o;else{
+ if(s.search)near=s.search.o;else if(s.boat)near=Math.hypot(DOCK[0]-s.x,DOCK[1]-s.y)<34?BOAT:null;else{
  /* 最近可互動對象 */
  near=null;let best=30;const fx=Math.cos(s.ang)*8,fy=Math.sin(s.ang)*8;
  const test=(o,x,y,extra=0)=>{const d=Math.hypot(x-s.x-fx,y-s.y-fy)-extra;if(d<best){best=d;near=o}};
  for(const n of s.npc)test(n,n.x,n.y,4);
  /* 沒查過的家具優先 */
  for(const f of FURN){const x=clamp(s.x,f.x*T,(f.x+f.w)*T),y=clamp(s.y-3,f.y*T,f.by);if(Math.hypot(x-s.x,y-s.y+3)<18)test(f,x,y,s.seen.has(f.id)?-9:0)}
- if(Math.hypot(FUSE.cx-s.x,FUSE.by-s.y)<24)test(FUSE,FUSE.cx,FUSE.by);}
- $('act').classList.toggle('on',!!near);$('act').textContent=s.search?s.search.lock?'轉蛋中':'翻找中':near&&near.k?'對話':'調查';
+ if(Math.hypot(FUSE.cx-s.x,FUSE.by-s.y)<24)test(FUSE,FUSE.cx,FUSE.by);if(Math.hypot(BOAT.cx-s.x,BOAT.by-s.y)<22)test(BOAT,BOAT.cx,BOAT.by);}
+ $('act').classList.toggle('on',!!near);$('act').textContent=s.search?s.search.lock?'轉蛋中':'翻找中':near&&near.k?'對話':near===BOAT?s.boat?'上岸':'上船':'調查';
  cam.x+=(s.x-cam.x)*Math.min(1,dt*10);cam.y+=(s.y-cam.y)*Math.min(1,dt*10);
 }
 
@@ -705,32 +731,53 @@ function person(g,k,x,y,dir,f){g.fillStyle='#00000055';g.fillRect(x-7,y-1,14,3);
 function shade(r,h,cx,cy){const x=Math.round(h.x-cx),y=Math.round(h.y-cy),k=(h.step*2|0)%2,l=h.dir;r(x-6,y-1,12,3,'#00000066');
  for(const[e,c]of[[1,'#5b5478'],[0,'#0d0a16']]){r(x-4-e+l,y-25-e,8+e*2,8+e*2,c);r(x-5-e,y-18-e,10+e*2,12+e*2,c);r(x-4-e,y-7-e,3+e*2,(k?7:5)+e*2,c);r(x+1-e,y-7-e,3+e*2,(k?5:7)+e*2,c)}
  r(x-l*7-1,y-17+k,3,8,'#0d0a16')}
-function water(g,r,cx,cy,t){for(let y=23;y<MH;y++)for(let x=28;x<MW;x++){const X=x*T-cx,Y=y*T-cy;if(X<-T||Y<-T||X>VW||Y>VH)continue;r(X,Y,T,T,y%2?'#1c3a5e':'#1a3557');const o=(Math.sin(t*1.2+x*1.7+y*2.3)*5+5)|0;r(X+o,Y+4,5,1,'#34608c');r(X+10-o,Y+11,4,1,'#28507a')}
+const [hullC,hull]=mk(40,20);{const r=rect(hull);r(5,2,27,16,INK);r(32,4,3,12,INK);r(35,6,2,8,INK);r(6,3,26,14,'#a5703f');r(32,5,2,10,'#a5703f');r(34,7,2,6,'#a5703f');r(8,5,24,10,'#6b452e');r(10,5,3,10,'#c98a4a');r(24,5,3,10,'#c98a4a')}
+/* 小船：k 是坐在船上的人 */
+function rowboat(g,x,y,ang,k,dir,b){x=Math.round(x);y=Math.round(y);const a=Math.round(ang/(Math.PI/8))*(Math.PI/8);g.save();g.translate(x,y);g.rotate(a);
+ if(b){const f=b.oar>0?Math.sin((1-b.oar/.55)*Math.PI)*.7:0;for(const q of[-1,1]){const on=b.last===(q<0?'l':'r');g.save();g.translate(0,q*8);g.rotate(q*(1.35-(on?f:0)));g.fillStyle=INK;g.fillRect(0,-1,17,3);g.fillStyle='#e0b04e';g.fillRect(0,0,16,1);g.fillRect(13,-1,4,3);g.restore()}}
+ g.drawImage(hullC,-20,-10);g.restore();if(k)g.drawImage(IMG[k],0,dir*32,32,24,x-16,y-24,32,24)}
+function water(g,r,cx,cy,t){const s=S;
+ for(let y=Math.max(23,Math.floor(cy/T));y*T-cy<VH;y++)for(let x=Math.floor(cx/T);x*T-cx<VW;x++){if(!isLake(x,y))continue;const far=x>=MW||y>=MH||x<28;if(far){if(!s.sail)continue;g.globalAlpha=s.sail}
+  const X=x*T-cx,Y=y*T-cy;r(X,Y,T,T,y%2?'#1c3a5e':'#1a3557');const o=(Math.sin(t*1.2+x*1.7+y*2.3)*5+5)|0;r(X+o,Y+4,5,1,'#34608c');r(X+10-o,Y+11,4,1,'#28507a');g.globalAlpha=1}
  for(let i=0;i<7;i++){const w=6+Math.sin(t*2+i)*4|0;r(36*T-cx-w,(24+i*.8)*T-cy|0,w*2,1,'#e9dfae')}
- const bx=(31*T+Math.sin(t*.3)*8-cx)|0,by=(26*T+Math.sin(t)*1-cy)|0;r(bx,by,34,7,INK);r(bx+2,by+1,30,4,'#a5553c');r(bx+8,by-8,16,8,INK);r(bx+9,by-7,14,6,'#f0c96d')}
+ if(!s.boat)rowboat(g,DOCK[0]-cx,DOCK[1]-cy+Math.sin(t)*1,0);
+ if(s.sail)midview(g,r,cx,cy,t)}
+/* 湖心：一盞水燈當目標，加上這一局的客人 */
+function midview(g,r,cx,cy,t){const s=S,x=Math.round(MIDLAKE[0]-cx),y=Math.round(MIDLAKE[1]-cy+Math.sin(t*1.5)*1.5);g.globalAlpha=s.sail;
+ if(s.boat)for(const w of s.boat.wake){if(w.t>1.6)continue;const q=4+w.t*12|0;g.globalAlpha=s.sail*(1-w.t/1.6)*.7;r(w.x-cx-q|0,w.y-cy|0,q*2,1,'#8fb8dc');r(w.x-cx-q/2|0,(w.y-cy|0)+3,q,1,'#5f8fbc')}g.globalAlpha=s.sail;
+ const gl=g.createRadialGradient(x,y,2,x,y,34);gl.addColorStop(0,'rgba(255,205,110,.55)');gl.addColorStop(1,'rgba(255,205,110,0)');g.fillStyle=gl;g.fillRect(x-34,y-34,68,68);
+ r(x-6,y+4,12,3,INK);r(x-5,y-6,10,10,INK);r(x-4,y-5,8,9,'#ff9a4a');r(x-2,y-4,4,7,'#ffe39a');
+ if(s.lake==='lulu')rowboat(g,x+44,y+10,Math.PI,'lulu',1);
+ if(s.lake==='bottle'&&!s.lakeDone){r(x+18,y+8,9,5,INK);r(x+19,y+9,7,3,'#7fd0b0');r(x+27,y+9,3,3,'#a9764a')}
+ if(s.lake==='monster'){const up=dlg&&s.lakeDone?Math.min(1,dlg.i+dlg.n/12):0,X=x+34,Y=y+6;
+  if(up>=1){r(X-13,Y-22,26,24,INK);r(X-12,Y-21,24,22,'#3f7a6a');r(X-9,Y-26,4,5,INK);r(X+5,Y-26,4,5,INK);r(X-8,Y-25,2,5,'#5aa58d');r(X+6,Y-25,2,5,'#5aa58d');const e=t%3>.15;for(const q of[-8,3]){r(X+q,Y-16,6,6,e?'#fff':'#2f5a4e');if(e)r(X+q+1,Y-14,3,3,INK)}r(X-5,Y-6,10,2,'#2f5a4e');r(X-16,Y+1,32,2,'#8fb8dc')}
+  else if(!s.lakeDone||dlg)for(let i=0;i<5;i++){const q=(t*1.4+i*.37)%1;r(X-9+i*4,Y-q*8|0,2,2,'#a9d4f0')}}
+ g.globalAlpha=1}
 function lightPath(g,cx,cy){const s=S,ox=s.x,oy=s.y-10,H=s.wide,N=H>.7?90:56;g.beginPath();g.moveTo(ox-cx,oy-cy);
  for(let i=0;i<=N;i++){const a=s.ang-H+2*H*i/N,c=Math.cos(a),q=Math.sin(a);let d=0,inside=0;while(d<s.range){d+=4;if(wallAt(ox+c*d,oy+q*d)){inside+=4;if(inside>16)break}else if(inside)break}g.lineTo(ox+c*d-cx,oy+q*d-cy)}g.closePath()}
 function steps(g,x,y,r,a,hi){const q=g.createRadialGradient(x,y,0,x,y,r);(hi?[[0,1],[.8,1],[.8,.8],[.92,.8],[.92,.5],[1,.5]]:[[0,1],[.6,1],[.6,.7],[.82,.7],[.82,.35],[1,.35]]).forEach(([p,v])=>q.addColorStop(p,`rgba(0,0,0,${v*a})`));return q}
 /* 下雪：只在室外。純裝飾，不影響走路和線索；減少動態效果時靜止 */
 function snow(g,X,Y,W,H,n,t,al,big=2){if(REDUCED)t=0;g.fillStyle='#eef4ff';for(let i=0;i<n;i++){const z=i%3,s=z===2?big:1,x=((i*47.3+Math.sin(t*.9+i)*5+t*3)%W+W)%W,y=(i*31.7+t*(9+z*7))%H;g.globalAlpha=al*(.55+z*.2);g.fillRect(X+x|0,Y+y|0,s,s)}g.globalAlpha=1}
-function outside(g,cx,cy,t){const X=28*T-cx,Y=19*T-cy;
+function outside(g,cx,cy,t){
+ if(S.sail){g.save();g.beginPath();g.rect(42*T-cx,23*T-cy,VW+900,7*T);g.rect(-900,30*T-cy,VW+1800,VH+900);g.clip();snow(g,0,0,VW,VH,60,t,.8*S.sail);g.restore()}const X=28*T-cx,Y=19*T-cy;
  if(X<VW&&Y<VH&&X+14*T>0&&Y+11*T>0){g.save();g.beginPath();g.rect(X+T,Y,11*T,4*T);g.rect(X,Y+4*T,14*T,7*T);g.clip();snow(g,X,Y,14*T,11*T,110,t,.9);g.restore()}
  for(const w of WINS){const x=w*T+1-cx|0,y=2*T+2-cy;if(x>VW||x<-24||y>VH||y<-7)continue;g.save();g.beginPath();g.rect(x,y,11,7);g.rect(x+12,y,12,7);g.clip();g.fillStyle='rgba(96,136,196,.28)';g.fillRect(x,y,24,7);snow(g,x,y,24,7,9,t*.6+w,.85,1);g.restore()}}
 function render(){
  const s=S,t=s.clock,g=cv,r=rect(g);let cx=Math.round(cam.x-VW/2),cy=Math.round(cam.y-12-VH/2);
  const top=Math.ceil(64/scale);cx=VW>MW*T?-(VW-MW*T>>1):clamp(cx,0,MW*T-VW);cy=VH>MH*T+top?-(VH-MH*T>>1):clamp(cy,-top,MH*T-VH+(touch?40:0));
+ if(s.sail){const e=s.sail*s.sail*(3-2*s.sail);cx=Math.round(cx+(cam.x-VW/2-cx)*e);cy=Math.round(cy+(cam.y-12-VH/2-cy)*e)}
  r(0,0,VW,VH,'#0a0f1a');g.drawImage(bgC,-cx,-cy);water(g,r,cx,cy,t);g.drawImage(bgC,28*T,22*T,12*T,T,28*T-cx,22*T-cy,12*T,T);
  const list=[...FURN.map(f=>({y:f.by-(f.d*T/2),d:()=>g.drawImage(f.img,f.x*T-cx+(s.search&&s.search.lock&&s.search.o===f?Math.round(Math.sin(t*40)):0),f.by-f.h-cy)})),
   ...s.npc.map(n=>({y:n.y,d:()=>{const x=Math.round(n.x-cx),y=Math.round(n.y-cy);if(n.down){g.save();g.translate(x+4,y-6);g.rotate(Math.PI/2);g.drawImage(IMG[n.k],0,0,32,32,-16,-16,32,32);g.restore()}else person(g,n.k,x,y,n.dir,0)}})),
   ...(s.sh&&s.sh.wait<=0?[{y:s.sh.y,d:()=>shade(r,s.sh,cx,cy)}]:[]),
-  {y:s.y,d:()=>person(g,me,Math.round(s.x-cx),Math.round(s.y-cy),s.dir,s.walk?(s.walk|0)%4:0)}].sort((a,b)=>a.y-b.y);
+  s.boat?{y:s.y,d:()=>rowboat(g,s.x-cx,s.y-cy+Math.sin(t*1.5),s.boat.ang,me,s.dir,s.boat)}:{y:s.y,d:()=>person(g,me,Math.round(s.x-cx),Math.round(s.y-cy),s.dir,s.walk?(s.walk|0)%4:0)}].sort((a,b)=>a.y-b.y);
  list.forEach(o=>o.d());
  /* 黑暗 */
  let dark=.95*(1-s.lit);const low=s.t<30&&!s.ending&&!REDUCED&&Math.sin(t*2.1)>.93;if(low)dark*=.6;
  if(dark>.01){dk.globalCompositeOperation='source-over';dk.clearRect(0,0,VW,VH);dk.fillStyle=`rgba(7,11,24,${dark})`;dk.fillRect(0,0,VW,VH);dk.globalCompositeOperation='destination-out';
-  dk.fillStyle='rgba(0,0,0,.42)';dk.fillRect(28*T-cx,19*T-cy,14*T,11*T);
+  dk.fillStyle='rgba(0,0,0,.42)';dk.fillRect(28*T-cx,19*T-cy,14*T,11*T);if(s.sail){dk.fillStyle=`rgba(0,0,0,${.42*s.sail})`;dk.fillRect(42*T-cx,23*T-cy,VW+900,7*T);dk.fillRect(-900,30*T-cy,VW+1800,VH+900);const x=MIDLAKE[0]-cx,y=MIDLAKE[1]-cy;dk.fillStyle=steps(dk,x,y,70,.8*s.sail);dk.beginPath();dk.arc(x,y,70,0,7);dk.fill()}
   const px=s.x-cx,py=s.y-10-cy,dim=s.cloud>0&&(t*1.3%1<.3)?.45:1;
-  dk.fillStyle=steps(dk,px,py,s.range,dim,s.wide>.7);lightPath(dk,cx,cy);dk.fill();dk.fillStyle=steps(dk,px,py+4,s.halo,.8);dk.beginPath();dk.arc(px,py+4,s.halo,0,7);dk.fill();
+  if(!s.boat){dk.fillStyle=steps(dk,px,py,s.range,dim,s.wide>.7);lightPath(dk,cx,cy);dk.fill()}const halo=s.boat?Math.max(56,s.halo):s.halo;dk.fillStyle=steps(dk,px,py+4,halo,.8);dk.beginPath();dk.arc(px,py+4,halo,0,7);dk.fill();
   g.drawImage(dkC,0,0)}
  outside(g,cx,cy,t);
  /* 黑暗中的小光點 */
@@ -744,12 +791,13 @@ function render(){
  if(s.cloud>0){r(px-9,py-41,18,6,'#6b7486');r(px-5,py-44,10,4,'#7f899c');r(px-9,py-36,18,1,'#4d5567');for(let i=0;i<4;i++)r(px-7+i*5,py-34+((t*20+i*5)%8|0),1,3,'#8fd0ff')}
  if(s.guide>0&&!s.ending){let b=null,bd=1e9;if(s.clues.length===4)b=FUSE;else for(const id in s.loot)if(s.loot[id]!=='snack'){const d=Math.hypot(F[id].cx-s.x,F[id].by-s.y);if(d<bd){bd=d;b=F[id]}}
   if(b){const a=Math.atan2(b.by-8-s.y+12,b.cx-s.x),o=30+Math.sin(t*6)*2;g.save();g.translate(px+Math.cos(a)*o,py-12+Math.sin(a)*o);g.rotate(a);for(const[e,c]of[[2,INK],[0,'#f0c96d']]){g.fillStyle=c;g.beginPath();g.moveTo(7+e,0);g.lineTo(-4-e,-6-e);g.lineTo(-1-e/2,0);g.lineTo(-4-e,6+e);g.fill()}g.restore()}}
+ if(s.boat&&s.lakeDone&&!s.ending&&Math.hypot(DOCK[0]-s.x,DOCK[1]-s.y)>70){const a=Math.atan2(DOCK[1]-s.y,DOCK[0]-s.x);for(let i=0;i<3;i++)r(px+Math.cos(a)*(34+i*5)-1|0,py-6+Math.sin(a)*(34+i*5)-1|0,3,3,'#f0c96d')}
  /* 腳步聲的方向（關掉聲音也看得到），以及照住黑影的進度 */
  if(s.sh&&!s.ending){const h=s.sh,a=Math.atan2(h.y-s.y,h.x-s.x);if(h.ring>0&&!h.lit){for(let i=0;i<3;i++){const o=30+i*6,q=(i+1)*.12;for(const j of[-1,0,1])r(px+Math.cos(a+j*q)*o-1|0,py-12+Math.sin(a+j*q)*o-1|0,2,2,'#c3a1ff')}}
   if(h.heat>0){const x=Math.round(h.x-cx),y=Math.round(h.y-cy);r(x-13,y-36,26,6,INK);r(x-11,y-34,22,2,'#3a4c66');r(x-11,y-34,22*Math.min(1,h.heat/SHADOW.hold)|0,2,'#c3a1ff')}}
  if(s.search){const w=22*Math.min(1,s.search.t/(s.search.len||SEARCH))|0;r(px-13,py-39,26,6,INK);r(px-11,py-37,22,2,'#3a4c66');r(px-11,py-37,w,2,'#f0c96d')}
  else if(near&&!dlg&&!s.ending){const x=Math.round((near.k?near.x:clamp(s.x,near.cx-((near.w||1)*T/2-6),near.cx+((near.w||1)*T/2-6)))-cx),y=Math.round((near.k?near.y-34:near.by-(near.h||14))-cy)-9+(Math.sin(t*5)>0?1:0),done=near.k?S.talked[near.k]:S.seen.has(near.id);r(x-4,y-2,9,11,INK);r(x-3,y-1,7,9,done?'#8e98a8':'#f0c96d');r(x,y,1,4,INK);r(x,y+5,1,2,INK)}
- if(s.map&&!s.ending){const X=VW-MW-6,Y=top+6;r(X-2,Y-2,MW+4,MH+4,'#0b1320');r(X-1,Y-1,MW+2,MH+2,'#26364f');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const f=floor[at(x,y)];if(f)r(X+x,Y+y,1,1,f===6?'#23446c':'#8194ad')}for(const n of s.npc)if(!s.talked[n.k])r(X+(n.x/T|0),Y+(n.y/T|0)-1,2,2,'#f0c96d');r(X+27,Y+13,1,1,'#ff5a52');r(X+18,Y+19,1,1,'#5fd0ff');if(t%.6<.4)r(X+(s.x/T|0)-1,Y+(s.y/T|0)-1,3,3,'#fff')}
+ if(s.map&&!s.ending){const X=VW-MW-6,Y=top+6;r(X-2,Y-2,MW+4,MH+4,'#0b1320');r(X-1,Y-1,MW+2,MH+2,'#26364f');for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const f=floor[at(x,y)];if(f)r(X+x,Y+y,1,1,f===6?'#23446c':'#8194ad')}for(const n of s.npc)if(!s.talked[n.k])r(X+(n.x/T|0),Y+(n.y/T|0)-1,2,2,'#f0c96d');r(X+27,Y+13,1,1,'#ff5a52');r(X+18,Y+19,1,1,'#5fd0ff');if(t%.6<.4)r(X+Math.min(MW-2,s.x/T|0)-1,Y+Math.min(MH-2,s.y/T|0)-1,3,3,'#fff')}
 }
 let last=0;function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(asleep){requestAnimationFrame(loop);return}if(mode==='play'){update(dt);if(mode==='play')render()}else if(mode==='party')party(dt);requestAnimationFrame(loop)}
 
@@ -771,7 +819,7 @@ function witness(){const c='wig',i=CLUES[c].f;for(const id in S.loot)if(S.loot[i
 function accuse(){const n=S.clues.length,m=S.said.length;$('found').textContent=n||m?`線索 ${n}/4、證詞 ${m}/4。`+(m?'誰在說謊？':''):'什麼都沒查到，只能憑直覺了。';notes($('accuse'));
  document.querySelectorAll('#who button').forEach(b=>b.hidden=b.dataset.k===me);aimAt(null);show('accuse')}
 /* 查到只剩一位才算推理成功，否則就是猜中的 */
-function rank(ok,k){return ok?(suspects().length>1?'直覺型偵探':S.used<=FAST?'神速名偵探':'明潭名偵探'):k==='jincheng'?'又冤枉晉丞了':S.clues.length||S.said.length?'冤案製造者':'迷路的旅客'}
+function rank(ok,k){return S.adrift?'湖上失蹤人口':ok?(suspects().length>1?'直覺型偵探':S.used<=FAST?'神速名偵探':'明潭名偵探'):k==='jincheng'?'又冤枉晉丞了':S.clues.length||S.said.length?'冤案製造者':'迷路的旅客'}
 const FAST=60; /* 含聊天扣的時間 */
 
 /* 偵探報告：畫成圖片，手機可長按儲存 */
@@ -788,6 +836,7 @@ function report(k){
  txt('CASE NO. 2026-1231',40,56,20,'#7a5a3a');txt(ok?'已破案':'未破案',W-40,58,24,'#b3323e','right');txt('偵探報告',40,116,48);r(40,136,W-80,3,INK);
  r(40,160,176,176,'#33435a');g.drawImage(FACE[me],40,160,176,176);
  txt('偵探',240,190,20,'#7a5a3a');txt(CAST[me].n,240,230,36);txt('稱號',240,276,20,'#7a5a3a');txt(rank(ok,k),240,318,36,'#b3323e');
+ if(s.adrift){g.save();g.translate(506,232);g.rotate(-.16);g.strokeStyle='#b3323e';g.lineWidth=5;g.strokeRect(-92,-34,184,62);txt('偵探已漂走',0,11,32,'#b3323e','center');g.restore()}
  r(40,360,W-80,2,'#b79f6c');txt(`線索 ${s.clues.length}/4`,40,402,26);txt(`證詞 ${s.said.length}/4`,W-40,402,26,INK,'right');
  CK.forEach((q,i)=>{const x=40+i*142,on=s.clues.includes(q);r(x,420,134,112,on?'#fbf0d2':'#d6c492');g.globalAlpha=on?1:.18;g.drawImage(icon(q),x+35,428,64,64);g.globalAlpha=1;txt(on?CLUES[q].n:'未找到',x+67,520,on&&CLUES[q].n.length>5?18:20,on?INK:'#7a6a45','center')});
  txt(ok?`破案時間 ${sec} 秒`:`搜查了 ${sec} 秒`,40,580,26);r(40,604,W-80,2,'#b79f6c');
