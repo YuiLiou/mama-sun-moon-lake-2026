@@ -131,7 +131,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
 <div id="cost" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><p id="askText"></p><div class="row" style="margin:12px 0 0"><button class="go" id="yes" type="button">復電指認</button><button class="alt" id="no" type="button">再找一下</button></div></div>
-<div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" hidden><h2 id="memoTitle">筆記</h2><div class="facts"></div><div class="says"></div><p class="none"></p><p class="none" id="memoRule">4 份證詞裡有 1 份是謊話，說謊的就是藏線索的人。</p><div class="row" style="margin:8px 0 0"><button class="go" id="memoClose" type="button">繼續調查</button></div></div>
+<div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle" hidden><h2 id="memoTitle">筆記</h2><div class="facts"></div><div class="says"></div><p class="none"></p><p class="none" id="memoRule">只有藏線索的人會說謊：可能給假證詞，也可能裝作沒看到。</p><div class="row" style="margin:8px 0 0"><button class="go" id="memoClose" type="button">繼續調查</button></div></div>
 <div id="stick" class="idle" hidden><b></b></div>
 <button id="act" type="button" hidden>調查</button>
 <button id="talk" type="button" hidden><img class="px" alt=""><canvas class="px" width="16" height="16"></canvas><span><b></b><p aria-live="polite"></p></span></button>
@@ -140,7 +140,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
   <section>
   <h1>三分鐘停電</h1>
   <p class="lead">18:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
-  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>聊天花 3 秒，4 份證詞有 1 份是謊話</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
+  <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>聊天花 3 秒，只有藏線索的人會說謊</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
   </section>
   <section>
   <h2>選角色</h2>
@@ -459,18 +459,21 @@ let asleep=false,S=null,me='mama',mode='title',dlg=null,near=null;
 const save={get(){try{return JSON.parse(localStorage.getItem('blackout')||'[]').filter(k=>CAST[k])}catch{return[]}},add(k){try{localStorage.setItem('blackout',JSON.stringify([...new Set([...save.get(),k])]))}catch{}}};
 
 const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* 證詞對得上時，誰可能是藏線索的人：別人的證詞都是真的，只有自己的是假的 */
+/* 證詞對得上時，誰可能是藏線索的人：別人的證詞都是真的，只有自己的是假的（說沒看到的人，就是別人全都說對） */
 const fits=(k,ws,say)=>ws.every(w=>(LOOK[k][say[w][0]]===say[w][1])===(w!==k));
-/* 每局 4 份證詞：3 個人說真話，藏線索的人說謊。只靠證詞一定還剩兩人以上，至少要再找到一個線索 */
+/* 每局 4 份證詞，只講 3 項外型（有一項兩個人都講）。藏線索的人一定說謊，分兩種：
+   混在證人裡給假證詞，或是裝作沒看到（這時 4 份證詞都是真的）。只靠證詞至少還剩三人，要再找線索 */
+const MUTE=.4;
 function testify(bad){
- const rest=KEYS.filter(k=>k!==me&&k!==bad);let say;
- for(let n=0;n<3000;n++){say={};const f=mix([0,1,2,3]);mix(rest).slice(0,3).forEach((k,i)=>say[k]=[f[i],LOOK[bad][f[i]]]);
-  const g=rnd(f),lies=rest.map(k=>LOOK[k][g]).filter(v=>v!==LOOK[bad][g]);if(!lies.length)continue;say[bad]=[g,rnd(lies)];
-  const ws=Object.keys(say);if(ws.filter(k=>fits(k,ws,say)).length>1)break}
+ const rest=KEYS.filter(k=>k!==me&&k!==bad),mute=Math.random()<MUTE;let say;
+ for(let n=0;n<3000;n++){say={};const q=mix([0,1,2,3]).slice(0,3),f=mix([...q,rnd(q)]),g=f[3]; /* 重複的那項要打亂，才不會變成說謊的記號 */
+  mix(rest).slice(0,mute?4:3).forEach((k,i)=>say[k]=[f[i],LOOK[bad][f[i]]]);
+  if(!mute){const lies=rest.map(k=>LOOK[k][g]).filter(v=>v!==LOOK[bad][g]);if(!lies.length)continue;say[bad]=[g,rnd(lies)]}
+  const ws=Object.keys(say);if(KEYS.filter(k=>k!==me&&fits(k,ws,say)).length>2)break}
  for(const k in say)say[k].push(rnd(WIT[k].see)(SEEN[say[k][0]](say[k][1])));
  return say}
 /* 依目前的線索和證詞還剩哪些嫌疑人。只用來決定稱號，不顯示給玩家 */
-const suspects=()=>KEYS.filter(k=>k!==me&&!S.cleared.includes(k)&&S.clues.every(c=>LOOK[k][CLUES[c].f]===LOOK[S.bad][CLUES[c].f])&&(S.said.includes(k)||S.said.length<4&&!S.talked[k])&&fits(k,S.said,S.say));
+const suspects=()=>KEYS.filter(k=>k!==me&&!S.cleared.includes(k)&&S.clues.every(c=>LOOK[k][CLUES[c].f]===LOOK[S.bad][CLUES[c].f])&&fits(k,S.said,S.say));
 
 /* 每局 6 枚硬幣，沙發固定有 1 枚；路由器和扭蛋機不放 */
 function hideMoney(loot){return new Set(['sofa',...mix(FURN.map(f=>f.id).filter(id=>id!=='sofa'&&movable(id)&&!loot[id])).slice(0,5)])}
@@ -575,8 +578,8 @@ const PRIZE=[
  {w:15,n:'花生醬試吃包',t:['「花生醬試吃包。喜歡的話，請洽花醬。」','吃完了。很香，但是對破案沒有幫助。']},
  {w:10,n:'衰運烏雲',t:['「再接再厲。」','扭蛋裡飄出一朵烏雲，跟上你了。'],go(){S.cloud=Math.max(S.cloud,10)}}
 ];
-/* 還不知道清白的無辜者：說沒看到的人已經排除了，不重複告訴玩家 */
-const innocent=()=>KEYS.filter(k=>k!==me&&k!==S.bad&&!S.cleared.includes(k)&&!(S.talked[k]&&!S.say[k]));
+/* 小抄還沒寫過的無辜者 */
+const innocent=()=>KEYS.filter(k=>k!==me&&k!==S.bad&&!S.cleared.includes(k));
 function gacha(o){const left=DRAWS-S.draws;
  if(left<=0)return talk(o.n,['扭蛋賣完了，只剩一張紙條：「感謝惠顧。老闆」']);
  if(S.coins<PRICE)return talk(o.n,['全棟停電，只有這台扭蛋機還亮著。',`投 ${PRICE} 枚十元硬幣轉一次，你有 ${S.coins} 枚。翻家具可以撿到硬幣。`]);
@@ -775,6 +778,7 @@ function report(k){
  $('verdict').textContent=ok?'抓對了！':'抓錯了……';$('verdict').className=ok?'':'bad';
  $('confess').textContent=ok?`${CAST[k].n}：「${rnd(CHAT[k].own)}」`:`${CAST[k].n}：「${rnd(CHAT[k].plea)}」`+'\n'+`線索其實是${CAST[S.bad].n}藏的。`;
  if(S.said.includes(S.bad)){const[f,v]=S.say[S.bad];$('confess').textContent+=`\n${CAST[S.bad].n}說「那個人${SEEN[f](v)}」，那是謊話。`}
+ else if(S.talked[S.bad])$('confess').textContent+=`\n${CAST[S.bad].n}說「沒看到」，那是謊話。`;
  const s=S,W=640,H=880,[c,g]=mk(W,H),r=rect(g),SANS='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
  const txt=(t,x,y,z,col=INK,al='left',w=700)=>{g.font=`${w} ${z}px ${SANS}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
  r(0,0,W,H,'#ead9ae');r(0,0,W,12,'#b3323e');r(0,H-12,W,12,'#b3323e');
