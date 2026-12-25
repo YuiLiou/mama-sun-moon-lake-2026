@@ -449,9 +449,12 @@ function music(){if(!sound||!AC||AC.state!=='running')return;const now=AC.curren
   const f=BGM[bgmI%BGM.length],v=dlg?.1:.2;if(f){beep(f,.3,'triangle',v,0,bgmAt);beep(f*2,.09,'square',v*.2,0,bgmAt)}bgmI++;bgmAt+=S.t<=30?.17:.25}}
 const sndUI=()=>$('snd').textContent=sound?'聲音開':'聲音關';
 $('snd').onclick=()=>{sound=!sound;sndUI();try{localStorage.setItem('blackout-sound',sound?'on':'off')}catch{}audioOn();if(OUT)OUT.gain.value=sound?1:0;if(sound)beep(660,.12)};sndUI();
-/* 切走再回來時，手機會暫停音訊，下一次觸碰就恢復 */
-for(const e of['pointerdown','touchend','keydown'])addEventListener(e,()=>{if(AC&&AC.state!=='running')audioOn()},{passive:true});
-document.addEventListener('visibilitychange',()=>{if(AC)document.hidden||asleep?AC.suspend():audioOn()});
+/* 切走再回來時，手機會中斷音訊。iPhone 有時叫不醒，或顯示 running 卻沒有聲音，
+   所以切走過就換一個新的音訊環境；手機規定要在觸碰放開時才能開聲音 */
+let stale=false;
+function revive(){if(!AC||asleep||document.hidden)return;if(stale){stale=false;const old=AC;AC=null;bgmAt=0;try{old.close().catch(()=>{})}catch{}audioOn()}else if(AC.state!=='running')audioOn()}
+for(const e of['touchend','click','keydown'])addEventListener(e,revive,{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){stale=true;AC.suspend()}else if(!asleep)audioOn()});
 
 /* ───────── 狀態 ───────── */
 const IMG={},FACE={};
@@ -825,5 +828,6 @@ if(site){document.documentElement.classList.add('in-site');$('exit').hidden=fals
  addEventListener('keydown',e=>{if(e.code==='Escape'&&!e.defaultPrevented&&!asking&&!memo)site()},true)}
 resize();show('title');requestAnimationFrame(loop);
 </script>
+<script src="unstick.js" defer></script>
 </body>
 </html>
