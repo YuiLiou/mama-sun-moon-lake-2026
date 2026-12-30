@@ -187,8 +187,9 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
  <article class="dossier">
   <div class="dossier-tab">CASE FILE 02</div>
   <div class="case-meta"><span>CASE NO. 2026-1231-02</span><span>TIME：23:00–23:59</span><span class="unsolved">STATUS：UNSOLVED</span></div>
+  <div class="seal" aria-hidden="true"><b>機密</b><small>CONFIDENTIAL</small></div>
   <h3><span class="t">23:00</span>｜今年最後一張大合照</h3>
-  <p>跨年夜，大家回到民宿，等著一起倒數。呱呱得了流感，裹著毯子縮在沙發上。</p>
+  <p>跨年夜，大家回到民宿，等著一起倒數。呱呱得了 A 流，裹著毯子縮在沙發上。</p>
   <p>你是<strong>茶哥</strong>，傳說級攝影師，黃金底片記憶卡的主人。23:59，你要替所有人拍下今年最後一張大合照。</p>
   <p>可是今晚，好像有哪裡不對勁。<strong>同一個 23:00，來了一次又一次。</strong></p>
   <p>民宿裡的九個人，每個人都有一件事沒說。去問話、找線索，四輪之後說出真相。猜錯人，就會重來。</p>
@@ -227,8 +228,8 @@ const t=setInterval(tick,1000);tick();})();
 </script>
 <script>
 (()=>{const sec=document.getElementById('mystery'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* 案件前導打字機：逐一打出標題與段落，點擊檔案紙可直接顯示全文 */
-const dos=document.querySelector('.dossier'),blocks=[...dos.querySelectorAll('h3,p,.sign')];
+/* 案件前導打字機：逐一打出標題與段落，點擊檔案紙可直接顯示全文。每一份檔案各自捲到才開始 */
+document.querySelectorAll('.dossier').forEach(dos=>{const blocks=[...dos.querySelectorAll('h3,p,.sign')];
 if(!RM){const nodes=blocks.map(b=>{const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push([w.currentNode,w.currentNode.data]);return a});
 dos.style.minHeight=dos.offsetHeight+'px';dos.classList.add('seal-wait');nodes.flat().forEach(([n])=>n.data='');blocks.forEach(b=>b.classList.add('tw-wait'));let skip=false,started=false;
 const done=()=>{nodes.flat().forEach(([n,t])=>n.data=t);blocks.forEach(b=>b.classList.remove('tw-wait','tw-cur'));dos.classList.remove('typing','seal-wait');dos.style.minHeight='';dos.classList.add('stamped')};
@@ -237,7 +238,7 @@ const run=async()=>{dos.classList.add('typing');for(let i=0;i<blocks.length;i++)
 for(const[n,t]of nodes[i])for(const ch of t){if(skip)return;n.data+=ch;await wait(/[，。！？、；]/.test(ch)?220:i?32:70)}
 b.classList.remove('tw-cur');await wait(i?380:600)}await wait(250);if(!skip)done()};
 dos.addEventListener('click',()=>{if(dos.classList.contains('typing')||!started){skip=true;started=true;done()}});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();run()}},{threshold:.35}).observe(dos)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;o.disconnect();run()}},{threshold:.35}).observe(dos)}});
 /* 霧氣 */
 const cv=document.getElementById('wwFog');if(RM||!cv.getContext)return;const ctx=cv.getContext('2d');let W,H,ps,on=false,raf;
 const init=()=>{const r=cv.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;ps=Array.from({length:Math.round(W/40)+10},()=>({x:Math.random()*W,y:Math.random()*H,r:80+Math.random()*160,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.15,a:.03+Math.random()*.05,red:Math.random()<.35}))};
