@@ -256,9 +256,10 @@ d.querySelector('.lb-close').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>img.removeAttribute('src'));})();
 </script>
 <script>
-/* 小遊戲在主網頁上全螢幕打開。返回鍵、Esc、遊戲裡的關閉鈕都走 dialog 的 close；玩到一半關掉會暫停，下次接著玩 */
+/* 小遊戲在主網頁上全螢幕打開。返回鍵、Esc、遊戲裡的關閉鈕都走 dialog 的 close；玩到一半關掉會暫停，下次接著玩。
+   打開時網址是 #game，可以直接傳給別人 */
 (()=>{const box=document.getElementById('gameBox'),wait=document.getElementById('gameWait'),go=document.querySelector('.game-go');if(!box.showModal)return;
-let frame=null,jump='';const playing=()=>!!(history.state&&history.state.game),call=v=>{try{return frame.contentWindow.sleep(v)}catch{return false}};
+let frame=null,jump='';const playing=()=>location.hash==='#game',call=v=>{try{return frame.contentWindow.sleep(v)}catch{return false}};
 const drop=()=>{if(frame)frame.remove();frame=null;box.classList.remove('ready')};
 function open(){if(box.open)return;box.showModal();
  if(frame){call(false);frame.contentWindow.focus();return}
@@ -270,8 +271,9 @@ box.addEventListener('close',()=>{const keep=call(true)===true;if(!keep)drop();g
 addEventListener('popstate',()=>{if(playing())open();else if(box.open)box.close();else land()});
 window.closeGame=id=>{jump=id||'';if(box.open)box.close()};
 document.getElementById('gameQuit').addEventListener('click',()=>closeGame());
-document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(!playing())history.pushState({game:1},'');open()}));
-if(playing())open()})();
+document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();if(!playing())history.pushState({game:1},'','#game');open()}));
+/* 從 #game 的網址直接進來：前面先墊一頁主網頁，關掉遊戲才會留在網站裡 */
+if(playing()){if(!(history.state&&history.state.game)){history.replaceState(null,'',location.pathname+location.search);history.pushState({game:1},'','#game')}open()}})();
 </script>
 <script src="unstick.js" defer></script>
 </body></html>
