@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1320">
 <meta name="robots" content="noindex">
-<meta name="description" content="18:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
+<meta name="description" content="19:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="馬馬娛樂公司">
 <meta property="og:title" content="三分鐘停電｜黃金底片失竊案">
-<meta property="og:description" content="18:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
+<meta property="og:description" content="19:55，民宿停電三分鐘。拿起手電筒，找出是誰趁黑藏了線索。">
 <meta property="og:url" content="https://yuiliou.github.io/mama-sun-moon-lake-2026/game.html">
 <meta property="og:image" content="https://yuiliou.github.io/mama-sun-moon-lake-2026/og-cover.jpg?v=2">
 <meta property="og:locale" content="zh_TW">
@@ -142,7 +142,7 @@ h1{font-size:2rem}h2{font-size:1.25rem}.lead{margin:4px auto 8px;line-height:1.4
 <div class="scr" id="title"><div>
   <section>
   <h1>三分鐘停電</h1>
-  <p class="lead">18:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
+  <p class="lead">19:55，民宿全棟停電。<br>其他 10 人裡，有 1 人趁黑藏了線索。<br>三分鐘內，找出是誰藏的！</p>
   <ol class="how"><li>翻家具、照住黑影，找出外型線索</li><li>聊天花 3 秒，只有藏線索的人會說謊</li><li>到走廊的配電箱復電，指認說謊的人</li></ol>
   </section>
   <section>
@@ -937,7 +937,7 @@ function report(k){
  txt(ok?`破案時間 ${sec} 秒`:`搜查了 ${sec} 秒`,40,580,26);r(40,604,W-80,2,'#b79f6c');
  r(40,628,144,144,'#33435a');g.drawImage(FACE[k],40,628,144,144);
  txt('指認對象 '+CAST[k].n,208,668,24,'#7a5a3a');txt(ok?'抓對了！':'抓錯了……',208,738,56,ok?'#2f7a48':'#b3323e');
- r(40,796,W-80,2,'#b79f6c');txt('黃金底片的真相，12/31 19:00 現場揭曉',W/2,836,22,'#7a5a3a','center');
+ r(40,796,W-80,2,'#b79f6c');txt('黃金底片的真相，12/31 20:00 現場揭曉',W/2,836,22,'#7a5a3a','center');
  reportFile=null;
  $('copyBox').hidden=true;const p=$('paper');p.textContent='';shareText=`我在《三分鐘停電》${ok?`只花 ${sec} 秒就查出是${CAST[k].n}藏了線索`:`冤枉了${CAST[k].n}`}，獲得稱號「${rank(ok,k)}」！`+(typeof s.adrift==='string'?`（和${CAST[s.adrift].n}一起漂走了）`:'')+(s.beat?'（還在湖上划贏了 LuLu）':'');
  let node=c;try{const i=new Image;i.src=c.toDataURL('image/png');node=i;reportFile=new File([Uint8Array.from(atob(i.src.split(',')[1]),q=>q.charCodeAt(0))],'detective-report.png',{type:'image/png'});$('saveTip').textContent=touch?'長按報告就能存成圖片。':'在報告上按右鍵就能存成圖片。'}catch{$('saveTip').textContent=''}
