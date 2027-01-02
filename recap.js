@@ -4,7 +4,7 @@
 {day:'12/31',name:'水社碼頭',line:'最後的黃昏，網紅集結水社碼頭！',sky:'#70485f',orb:'#f4a878',ph:[[1706,960,'大家在碼頭用身體排出 2026 到 2027 的數字'],[1706,960,'大家在夕陽下的碼頭拉著紅布條合照']]},
 {day:'12/31',name:'年終晚餐',line:'今年最後一餐，安哥有吃飽嗎？',sky:'#7d2934',orb:'#eef1f6',ph:[[1477,1108,'大家圍著圓桌吃晚餐的自拍']]},
 {day:'12/31',name:'花醬慶生',line:'小聲一點，游ㄚ嬤要看摔角啦。',sky:'#794616',orb:'#eef1f6',ph:[[1108,1477,'壽星和草莓蛋糕合照'],[1800,1350,'大家圍在桌邊擺姿勢，桌上有生日禮物'],[1800,1350,'大家圍著生日蛋糕合照']]},
-{day:'12/31',name:'劇本殺',line:'好人為什麼這麼難玩，到底有幾個共犯？',sky:'#343a5e',orb:'#eef1f6',ph:[[1477,1108,'大家圍坐在民宿房間裡玩劇本殺'],[1800,1350,'桌上攤開的角色劇本和線索卡']]},
+{day:'12/31',name:'劇本殺',line:'好人為什麼這麼難玩，到底有幾個共犯？',sky:'#343a5e',orb:'#eef1f6',ph:[[1477,1108,'大家圍坐在民宿房間裡玩劇本殺'],[1800,1350,'桌上攤開的角色劇本和線索卡'],[1800,1350,'民宿客廳，木頭沙發、茶几和擺滿收藏的電視櫃']]},
 {day:'12/31',name:'跨年煙火',line:'不要在煙火底下告白，聽不到啦～',sky:'#0b1421',orb:'#eef1f6',ph:[[1800,1200,'大家抬頭看滿天的金色煙火'],[1800,1200,'兩團煙火同時在人群上方炸開'],[1800,1200,'兩顆圓形煙火並排在夜空中'],[1800,1200,'煙火像雨一樣從天上落下']]},
 {day:'1/1',name:'跨年日出',line:'睡不到三個小時，不要裝睡偷抱人啦！',sky:'#514a70',orb:'#f9b98c',ph:[[1280,856,'天剛亮，大家並排看著湖面的背影'],[1280,720,'日出時大家在湖邊的自拍'],[1706,960,'太陽從山後透出光，湖面映著雲']]},
 {day:'1/1',name:'舟遊湖光',line:'馬頭在碼頭跟馬頭合照。',sky:'#0c6468',orb:'#f6c96b',ph:[[1108,1477,'大家從船邊探出身子比耶'],[1477,1108,'大家在碼頭上船前的自拍'],[1477,1108,'船艙內外的人一起對鏡頭比耶'],[1108,1477,'手勢托著船頂上的金色馬像']]},
@@ -57,12 +57,13 @@ async function deal(i,my){const s=STOPS[i],rects=fit(s.ph),els=s.ph.map((p,k)=>{
 function place(e,r){e.rect=r;Object.assign(e.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});e.firstChild.sizes=Math.ceil(r.w)+'px'}
 
 /* 排版：照片不裁切、順序不變，試過所有分排與分欄方式，選看起來最大的一種 */
+/* 兩種排法差不多大時，讓第一張照片比較大 */
 function fit(ph){const W=stage.clientWidth,H=stage.clientHeight,g=tall()?6:10,n=ph.length,q=ph.map(p=>p[0]/p[1]);let best=null,top=-1;
  for(const rows of[true,false])for(let m=0;m<1<<(n-1);m++){const gs=[[0]];for(let k=1;k<n;k++)m>>(k-1)&1?gs.push([k]):gs.at(-1).push(k);
   const L=rows?W:H,C=rows?H:W,sum=gs.map(a=>a.reduce((t,k)=>t+(rows?q[k]:1/q[k]),0));
   const inv=sum.reduce((t,v)=>t+1/v,0),pad=gs.reduce((t,a,j)=>t+g*(a.length-1)/sum[j],0);
   const len=Math.min(L,(C-g*(gs.length-1)+pad)/inv),th=gs.map((a,j)=>(len-g*(a.length-1))/sum[j]);if(th.some(v=>v<=0))continue;
-  const score=gs.reduce((t,a,j)=>t+a.reduce((u,k)=>u+Math.sqrt(rows?q[k]:1/q[k])*th[j],0),0);if(score<=top*(rows?1:1.01))continue;top=score;
+  const score=gs.reduce((t,a,j)=>t+a.reduce((u,k)=>u+Math.sqrt(rows?q[k]:1/q[k])*th[j],0),0)+.03*Math.sqrt(rows?q[0]:1/q[0])*th[0];if(score<=top*(rows?1:1.01))continue;top=score;
   const deep=th.reduce((t,v)=>t+v,0)+g*(gs.length-1);let c=(C-deep)/2;best=[];
   gs.forEach((a,j)=>{let l=(L-len)/2;a.forEach(k=>{const s=th[j]*(rows?q[k]:1/q[k]);best[k]=rows?{x:l,y:c,w:s,h:th[j]}:{x:c,y:l,w:th[j],h:s};l+=s+g});c+=th[j]+g})}
  cap.style.paddingLeft=tall()?'':Math.min(...best.map(r=>r.x))+'px';

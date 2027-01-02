@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 .rc-cap{min-height:3.3em;display:flex;align-items:baseline;gap:18px;font-size:1.06rem}.rc-cap time{flex:none;font:900 1.5rem/1.2 var(--serif)}.rc-cap p{margin:0;flex:1}
 /* 文案只在逗號後面換行 */
 .rc-cap p span{display:inline-block}.rc-cap .long{text-wrap:balance}
-.rc-hint{flex:none;font-size:.9rem;opacity:.85;transition:opacity .5s}.used .rc-hint{opacity:0}.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rc-hint{flex:none;font-size:.9rem;opacity:.85;transition:opacity .5s}.used .rc-hint{display:none}.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bgm{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}#recap .bgm{flex:none;align-self:center;height:40px;padding:0 16px;border-radius:20px;background:#ffffff2b;font-size:.95rem;touch-action:manipulation}#recap .bgm:hover{background:#ffffff42}#recap .bgm:focus-visible{border-radius:20px}.bgm svg{fill:currentColor}.bgm .pa,.bgm.on .pl{display:none}.bgm.on .pa{display:inline}
 .bgm-float{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));height:46px;padding:0 18px;border:1px solid var(--line);border-radius:23px;background:var(--panel);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 6px 20px #0006}.bgm-float[hidden]{display:none}.bgm-float.up{bottom:calc(64px + env(safe-area-inset-bottom))}.bgm-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.credit{margin:18px 0 44px;font-size:.82rem}
 /* 直式畫面：轉盤移到下緣，選中的行程在最上方；左右滑轉盤，上下滑照常捲動網頁 */
@@ -310,7 +310,7 @@ document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('
 /* 從 #game 的網址直接進來：前面先墊一頁主網頁，關掉遊戲才會留在網站裡 */
 if(playing()){if(!(history.state&&history.state.game)){history.replaceState(null,'',location.pathname+location.search);history.pushState({game:1},'','#game')}open()}})();
 </script>
-<script src="recap.js" defer></script>
+<script src="recap.js?v=2" defer></script>
 <script src="bgm.js?v=2" defer></script>
 <script src="unstick.js" defer></script>
 </body></html>
