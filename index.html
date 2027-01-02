@@ -81,8 +81,42 @@ section{padding:54px 0;scroll-margin-top:47px}.section-title{text-wrap:balance;f
 footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px solid var(--line);font-size:.9rem}
 .nobr{display:inline-block}
 @media(max-width:680px){nav .wrap{width:100%;padding:0 6px;gap:0}nav a{flex:1 1 auto;padding:0 4px}nav a:first-child{margin-left:0}.grid{grid-template-columns:1fr}.hero{padding:56px 0 42px}.event{grid-template-columns:70px 1fr;gap:10px}.card{padding:17px}}
-@media(max-width:365px){nav a{padding:0 2px;font-size:.86rem}}
-@media print{nav{display:none}body{background:#fff;color:#111}.card,.highlight{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.muted,.event p,footer{color:#444}}
+@media(max-width:400px){nav a{padding:0 2px;font-size:.86rem}}@media(max-width:335px){nav a{padding:0 1px;font-size:.8rem}}
+@media print{nav,#recap{display:none}body{background:#fff;color:#111}.card,.highlight{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.muted,.event p,footer{color:#444}}
+/* 跨年回顧：轉盤的尺寸都從半徑 --R 推出來，跟著區塊大小縮放；recap.js 只改角度、天色和日月的顏色。標題字型只含站名用到的字，改站名要重新產生 */
+@font-face{font-family:"Recap Serif";font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/l/font?kit=XLYzIZb5bJNDGYxLBibeHZ0BnHwmuanx8cUaGX_zN-pGOWYMrluPuO1bhJHNm9oPDeniV5prEibArPoWmfm0qwvUrRhKcr_i5P-6JrSknyUeqiOMUJz2i7XeKFO9MNlKhNAWGvCqToeDk3hkpyj0SHr1rlsbzelyAwMHJhj5yl77gBSdAoNxwlH7bqqnB_O-eAzSF55WtO_L6lNttoXfkrDmZJmM0ySuQdcLdJ_UDslazgE&skey=dafe25338141b30f&v=v37) format("woff2")}
+#recap{--sky:#14508f;--orb:#f6c96b;--serif:"Recap Serif","Songti TC","PMingLiU",serif;position:relative;height:clamp(340px,calc(100vh - 47px),960px);padding:0;overflow:hidden;background:var(--sky);color:#fff;line-height:1.6}@supports(height:1svh){#recap{height:clamp(340px,calc(100svh - 47px),960px)}}
+#recap button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.rc{position:relative;width:min(100%,1600px);height:100%;margin:auto;container-type:size}.rc-w{--R:min(44cqh,29cqw);--hub:calc(var(--R)*.27);--cx:calc(var(--hub) + 28px);--cy:50cqh;position:absolute;inset:0}
+.rc-dial{position:absolute;z-index:1;inset:0 auto 0 0;width:calc(var(--cx) + var(--R) + 26px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.rc-dial.drag{cursor:grabbing}
+/* 深色半圈是 2026，淺色半圈是 2027 */
+.rc-disk{position:absolute;left:calc(var(--cx) - var(--R));top:calc(var(--cy) - var(--R));width:calc(var(--R)*2);height:calc(var(--R)*2);border-radius:50%;background:conic-gradient(from 75deg,#0000003d 0 180deg,#ffffff1f 180deg 360deg)}
+.rc-stops{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;margin:0;padding:0;list-style:none}.rc-stops li{position:absolute;left:0;top:0;width:0;height:0}
+#recap .rc-stops button{position:absolute;right:calc((var(--R) - 24px)*-1);top:0;padding:6px 0;white-space:nowrap;font:900 calc((var(--R)*.73 - 42px)/6)/1.2 var(--serif);transform:translateY(-50%) scale(var(--k,.6));transform-origin:100% 50%}#recap button:focus-visible{outline:3px solid var(--orb);outline-offset:3px;border-radius:4px}
+.rc-hub{position:absolute;z-index:1;left:calc(var(--cx) - var(--hub));top:calc(var(--cy) - var(--hub));width:calc(var(--hub)*2);height:calc(var(--hub)*2);border-radius:50%;display:grid;place-items:center;background:var(--orb);color:#0b1421;pointer-events:none}.rc-hub h2{margin:0;font:900 calc(var(--hub)*.62)/1.12 var(--serif)}.rc-hub h2 span{display:block}
+.rc-needle{position:absolute;left:calc(var(--cx) + var(--R) + 4px);top:calc(var(--cy) - 11px);border:11px solid transparent;border-right:17px solid var(--orb);border-left:0;pointer-events:none}
+.rc-steps{display:none}
+.rc-show{position:absolute;inset:0 0 0 calc(var(--cx) + var(--R) + 26px);padding:36px 40px 30px 26px;display:flex;flex-direction:column;gap:20px;touch-action:pan-y}.rc-stage{position:relative;flex:1;min-height:0}
+#recap .rc-ph{position:absolute;display:block;border-radius:3px;overflow:hidden;background:#ffffff1a;cursor:zoom-in;box-shadow:0 10px 34px #00000047;will-change:transform}.rc-ph img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.rc-cap{min-height:3.3em;display:flex;align-items:baseline;gap:18px;font-size:1.06rem}.rc-cap time{flex:none;font:900 1.5rem/1.2 var(--serif)}.rc-cap p{margin:0;flex:1}
+/* 文案只在逗號後面換行 */
+.rc-cap p span{display:inline-block}.rc-cap .long{text-wrap:balance}
+.rc-hint{flex:none;font-size:.9rem;opacity:.85;transition:opacity .5s}.used .rc-hint{opacity:0}.rc-hint .tall{display:none}.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 直式畫面：轉盤移到下緣，選中的行程在最上方；左右滑轉盤，上下滑照常捲動網頁 */
+@container(max-aspect-ratio:1/1){.rc-dial,.rc-show,.rc-hub{--band:150px;--R:clamp(270px,76cqw,520px)}
+.rc-dial{inset:auto 0 0;width:auto;height:calc(var(--band) + 24px);overflow:hidden;touch-action:pan-y;--cx:50cqw;--cy:calc(var(--R) + 24px)}
+.rc-disk{background:conic-gradient(from -15deg,#0000003d 0 180deg,#ffffff1f 180deg 360deg)}
+#recap .rc-stops button{right:auto;left:0;top:calc((var(--R) - 16px)*-1);padding:14px 12px;margin-top:-4px;font-size:clamp(25px,7.4cqw,46px);transform:translateX(-50%) scale(var(--k,.6));transform-origin:50% 0}
+.rc-needle{left:calc(50cqw - 11px);top:3px;border:11px solid transparent;border-top:16px solid var(--orb);border-bottom:0}
+.rc-steps{position:absolute;inset:auto 0 12px;display:flex;justify-content:center;gap:12px;pointer-events:none}#recap .rc-step{min-width:112px;height:48px;border-radius:24px;background:#ffffff2b;pointer-events:auto;touch-action:manipulation}#recap .rc-step:active{background:#ffffff52}
+.rc-hub{left:16px;top:14px;width:auto;height:auto;background:none;color:var(--orb);border-radius:0}.rc-hub h2{font-size:1.65rem}.rc-hub h2 span{display:inline}
+.rc-show{inset:0 0 calc(var(--band) + 24px);padding:62px 12px 6px;gap:12px}.rc-cap{min-height:3.2em;gap:12px;font-size:1rem;padding:0 4px}.rc-cap time{font-size:1.3rem}
+.rc-hint{position:absolute;right:16px;top:20px}.rc-hint .tall{display:inline}.rc-hint .wide{display:none}}
+@container(max-width:430px){.rc-cap .long{font-size:.9rem}}
+@container(max-height:430px) and (min-aspect-ratio:1/1){.rc-show{padding:14px 16px 10px 14px;gap:8px}.rc-cap{min-height:1.6em;font-size:.9rem}.rc-cap time{font-size:1.1rem}.rc-hint{display:none}}
+.rc-box{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060a11f2;color:#fff;touch-action:pinch-zoom}.rc-box[open]{display:grid;place-items:center}.rc-box::backdrop{background:none}html:has(.rc-box[open]){overflow:hidden}
+.rc-box img{grid-area:1/1;max-width:calc(100vw - 24px);max-height:calc(100vh - 128px);object-fit:contain}.rc-box button{position:fixed;min-width:48px;height:48px;padding:0 16px;border:0;border-radius:24px;background:#ffffff24;color:inherit;font:inherit;cursor:pointer}.rc-box button:hover{background:#ffffff3d}.rc-box button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rc-x{top:calc(12px + env(safe-area-inset-top));right:12px}.rc-pv,.rc-nx{bottom:calc(14px + env(safe-area-inset-bottom))}.rc-pv{left:calc(50% - 126px)}.rc-nx{left:calc(50% + 38px)}.rc-ct{position:fixed;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums}.rc-box.one :is(.rc-pv,.rc-nx,.rc-ct){display:none}
 </style>
 </head>
 <body>
@@ -95,7 +129,14 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
   <div class="newyear-wish">🎆 新年快樂！歡迎來到 2027 🎆</div>
  </div>
 </header>
-<nav aria-label="網站導覽"><div class="wrap"><a href="#cast">卡司</a><a href="#countdown">行程</a><a href="#transport">交通</a><a href="#stay">住宿</a><a href="#mystery">劇本殺</a><a href="#lasthour">劇本殺II</a><a href="game.html">遊戲</a><a href="#newyear">元旦</a></div></nav>
+<nav aria-label="網站導覽"><div class="wrap"><a href="#recap">回顧</a><a href="#cast">卡司</a><a href="#countdown">行程</a><a href="#transport">交通</a><a href="#stay">住宿</a><a href="#mystery">劇本殺</a><a href="#lasthour">劇本殺II</a><a href="game.html">遊戲</a><a href="#newyear">元旦</a></div></nav>
+<section id="recap" aria-label="跨年回顧"><div class="rc"><div class="rc-w">
+ <div class="rc-dial" role="group" aria-label="選擇行程"><div class="rc-disk"></div><ol class="rc-stops"></ol><div class="rc-needle"></div><div class="rc-steps"><button type="button" class="rc-step" data-d="-1">上一站</button><button type="button" class="rc-step" data-d="1">下一站</button></div></div>
+ <div class="rc-hub"><h2 aria-label="跨年回顧"><span>跨年</span><span>回顧</span></h2></div>
+ <div class="rc-show"><div class="rc-stage"></div><div class="rc-cap"><time></time><p></p><span class="rc-hint"><span class="wide">在轉盤上滾動選行程，點照片放大</span><span class="tall">左右滑換站，點照片放大</span></span></div></div>
+ <div class="rc-sr" role="status"></div>
+</div></div></section>
+<dialog class="rc-box" id="recapBox" aria-label="放大照片"><img alt=""><button type="button" class="rc-x">關閉</button><button type="button" class="rc-pv">上一張</button><span class="rc-ct"></span><button type="button" class="rc-nx">下一張</button></dialog>
 <main class="wrap">
 <section id="cast">
  <h2 class="section-title">超強卡司</h2>
@@ -263,5 +304,6 @@ document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('
 /* 從 #game 的網址直接進來：前面先墊一頁主網頁，關掉遊戲才會留在網站裡 */
 if(playing()){if(!(history.state&&history.state.game)){history.replaceState(null,'',location.pathname+location.search);history.pushState({game:1},'','#game')}open()}})();
 </script>
+<script src="recap.js" defer></script>
 <script src="unstick.js" defer></script>
 </body></html>
