@@ -32,7 +32,7 @@ section{padding:54px 0;scroll-margin-top:47px}.section-title{text-wrap:balance;f
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border-radius:12px;padding:20px}.card h3{margin:0 0 8px;color:var(--gold)}.muted{color:var(--muted)}.warning{border:1px solid #b87944;background:#3a2b24;color:#ffe0b7;border-radius:14px;padding:14px 18px;margin:18px 0}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);font-size:.84rem;margin:3px}
 .tap{display:inline-flex;align-items:center;min-height:44px}.price{font-size:1.35rem;color:var(--gold);font-weight:800}
 .highlight{background:linear-gradient(120deg,#263e58,#172a40);border:1px solid #45617b;border-radius:12px;padding:24px;text-align:center;margin:22px 0}.highlight strong{display:block;color:var(--gold);font-size:clamp(1.35rem,4vw,2rem);line-height:1.4}
-.timeline{display:grid;gap:0}.event{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.time{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}.event p{margin:2px 0 0;color:var(--muted)}
+.timeline{display:grid;gap:0}.event{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.time{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}.event p{margin:2px 0 0;color:var(--muted)}.day{margin-top:56px;scroll-margin-top:72px}.day .section-title{margin-bottom:8px}
 /* 首頁第一頁：標題在夜空，看煙火的人影留在下方 */
 .hero{min-height:min(calc(100svh - 48px),68vw);padding:clamp(28px,7svh,72px) 0 0}.hero p{color:#f0f4f9}.hero .newyear-wish{font-size:clamp(1.05rem,5.4vw,1.9rem);text-shadow:0 2px 14px #000,0 0 3px #000c}
 @media(max-aspect-ratio:1/1){.hero{min-height:calc(100svh - 48px);padding:clamp(28px,5svh,72px) 0 0}.hero::before{background-image:url("images/hero-crowd-m.webp");background-position:48% 100%}.hero::after{background:radial-gradient(ellipse 95% 42% at 50% 30%,#0b1421a6,#0b142173 60%,transparent 100%),linear-gradient(transparent 86%,var(--bg) 100%)}}
@@ -84,7 +84,7 @@ section{padding:54px 0;scroll-margin-top:47px}.section-title{text-wrap:balance;f
 footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px solid var(--line);font-size:.9rem}
 .nobr{display:inline-block}
 @media(max-width:680px){nav .wrap{width:100%;padding:0 6px;gap:0}nav a{flex:1 1 auto;padding:0 4px}nav a:first-child{margin-left:0}.grid{grid-template-columns:1fr}.hero{padding:56px 0 42px}.event{grid-template-columns:70px 1fr;gap:10px}.card{padding:17px}}
-@media(max-width:400px){nav a{padding:0 2px;font-size:.86rem}}@media(max-width:335px){nav a{padding:0 1px;font-size:.8rem}}
+@media(max-width:425px){nav a{padding:0 2px;font-size:.86rem}}@media(max-width:355px){nav a{padding:0 1px;font-size:.8rem}}
 @media print{nav,#recap{display:none}body{background:#fff;color:#111}.card,.highlight{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.muted,.event p,footer{color:#444}}
 /* 跨年回顧：轉盤的尺寸都從半徑 --R 推出來，跟著區塊大小縮放；recap.js 只改角度、天色和日月的顏色。標題字型只含站名用到的字，改站名要重新產生 */
 @font-face{font-family:"Recap Serif";font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/l/font?kit=XLYzIZb5bJNDGYxLBibeHZ0BnHwmuanx8cUaGX_zN-pGOWYMrluPuO1bhJHNm9oPDeniV5prEibArPoWmfm0qwvUrRhKcr_i5P-6JrSknyUeqiOMUJz2i7XeKFO9MNlKhNAWGvCqToeDk3hkpyj0SHr1rlsbzelyAwMHJhj5yl77gBSdAoNxwlH7bqqnB_O-eAzSF55WtO_L6lNttoXfkrDmZJmM0ySuQdcLdJ_UDslazgE&skey=dafe25338141b30f&v=v37) format("woff2")}
@@ -132,7 +132,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
   <div class="newyear-wish">🎆 新年快樂！歡迎來到 2027 🎆</div>
  </div>
 </header>
-<nav aria-label="網站導覽"><div class="wrap"><a href="#recap">回顧</a><a href="#cast">卡司</a><a href="#countdown">行程</a><a href="#transport">交通</a><a href="#stay">住宿</a><a href="#mystery">劇本殺</a><a href="#lasthour">劇本殺II</a><a href="game.html">遊戲</a><a href="#newyear">元旦</a></div></nav>
+<nav aria-label="網站導覽"><div class="wrap"><a href="#recap">回顧</a><a href="#cast">卡司</a><a href="#countdown">行程</a><a href="#mystery">劇本殺</a><a href="#lasthour">劇本殺II</a><a href="game.html">三分鐘停電</a><a href="#transport">交通</a><a href="#stay">住宿</a></div></nav>
 <section id="recap" aria-label="跨年回顧"><div class="rc"><div class="rc-w">
  <div class="rc-dial" role="group" aria-label="選擇行程"><div class="rc-disk"></div><ol class="rc-stops"></ol><div class="rc-needle"></div><div class="rc-steps"><button type="button" class="rc-step" data-d="-1">上一站</button><button type="button" class="rc-step" data-d="1">下一站</button></div></div>
  <div class="rc-hub"><h2 aria-label="跨年回顧"><span>跨年</span><span>回顧</span></h2></div>
@@ -167,23 +167,16 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
   <div class="event"><div class="time">00:00</div><div><b>雙主場跨年煙火秀</b><p>兩大碼頭同步施放煙火，迎接 2027！</p></div></div>
  </div>
  <div class="warning">⚠️ <b>交通提醒：</b>預計 16:00 起環湖公路將有交通管制，請預留移動時間並配合現場交管。</div>
-</section>
-<section id="transport">
- <h2 class="section-title">交通方案</h2>
- <div class="grid">
-  <article class="card"><h3>🚄 大部隊｜高鐵＋共乘</h3><p>搭乘左營出發高鐵抵達台中，<b>13:00 台中高鐵站集合</b>，再共乘前往民宿。</p><span class="pill">建議方案</span></article>
-  <article class="card"><h3>🚌 備案｜大眾運輸</h3><p>台中高鐵站轉搭南投客運 6670「台灣好行－日月潭線」，車程約 2 小時。</p><p class="muted">建議 15:00 前搭車，並出發前再次確認班次。</p></article>
+ <div class="day" id="newyear">
+ <h2 class="section-title">2027/01/01 元旦特別節目</h2>
+ <p class="muted">行程將依照團員體力滾動式調整，保留彈性，開心玩最重要！</p>
+ <div class="timeline">
+  <div class="event"><div class="time">05:30</div><div><b>元日初旭</b><p>預計 05:30 抵達<strong>朝霧碼頭</strong>卡位，曙光時間約 06:10。距離民宿約一公里。</p></div></div>
+  <div class="event"><div class="time">11:00</div><div><b>舟遊湖光</b><p>與好友乘船遊訪日月潭。傳聞網紅馬馬喜歡在湖上吟詩作對。</p><p><b>路線：</b>水社碼頭 → 玄光寺碼頭 → 伊達邵碼頭 → 水社碼頭</p><p><b>船票：</b>NT$180</p></div></div>
+  <div class="event"><div class="time">12:00</div><div><b>美食巡禮</b><p>前往日月潭美食一級戰區「伊達邵碼頭」。</p><p><b>網紅推薦：</b>烤小米麻糬、小米甜甜圈、小米酒、清蒸鱸魚、紅茶冰淇淋。</p></div></div>
+  <div class="event"><div class="time">15:00</div><div><b>御風而行</b><p>使用新台幣的力量，乘風欣賞午後日月潭美景。</p><p><b>松錳租車參考價格：</b></p><p>普通跑車：NT$150<br>電動力單人車：NT$400<br>電動協力車：NT$600</p></div></div>
  </div>
-</section>
-<section id="stay">
- <h2 class="section-title">住宿資訊</h2>
- <article class="card">
-  <h3>⭐ 游ㄚ嬤的鄰家民宿</h3>
-  <p><b>訂房狀態：</b>2026/10/06 已下定三間四人房</p>
-  <p><b>房價：</b><span class="price">NT$3,600–3,800</span>／房</p>
-  <p>每房附贈一格免費停車位，步行即可抵達碼頭。</p>
-  <p><a class="tap" href="https://maps.app.goo.gl/W7vNWcFWioVmrj1r5" target="_blank" rel="noopener">開啟民宿 Google 地圖 ↗</a></p>
- </article>
+ </div>
 </section>
 <section id="mystery">
  <a class="old-anchor" id="werewolf" aria-hidden="true" tabindex="-1"></a>
@@ -237,15 +230,22 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
  </article>
  <a class="game-entry" href="https://yuiliou.github.io/mama-last-hour/" target="_blank" rel="noopener"><span><b>一個人玩：最後一小時</b><span>手機、電腦都能玩，可以分次玩完。</span></span><span class="game-cast" aria-hidden="true"><i style="background-image:url(images/pixel/kucha.png)"></i><i style="background-image:url(images/pixel/huajiang.png)"></i><i style="background-image:url(images/pixel/alu.png)"></i><i style="background-image:url(images/pixel/afu.png)"></i></span><span class="game-go">開始調查 ↗</span></a>
 </section>
-<section id="newyear">
- <h2 class="section-title">2027/01/01 元旦特別節目</h2>
- <p class="muted">行程將依照團員體力滾動式調整，保留彈性，開心玩最重要！</p>
+<section id="transport">
+ <h2 class="section-title">交通方案</h2>
  <div class="grid">
-  <article class="card"><h3>🌅 05:30｜元日初旭</h3><p>預計 05:30 抵達<strong>朝霧碼頭</strong>卡位，曙光時間約 06:10。距離民宿約一公里。</p></article>
-  <article class="card"><h3>🚢 11:00｜舟遊湖光</h3><p>與好友乘船遊訪日月潭。傳聞網紅馬馬喜歡在湖上吟詩作對。</p><p><b>路線：</b>水社碼頭 → 玄光寺碼頭 → 伊達邵碼頭 → 水社碼頭</p><p><b>船票：</b>NT$180</p></article>
-  <article class="card"><h3>🍡 12:00｜美食巡禮</h3><p>前往日月潭美食一級戰區「伊達邵碼頭」。</p><p><b>網紅推薦：</b>烤小米麻糬、小米甜甜圈、小米酒、清蒸鱸魚、紅茶冰淇淋。</p></article>
-  <article class="card"><h3>🚴 15:00｜御風而行</h3><p>使用新台幣的力量，乘風欣賞午後日月潭美景。</p><p><b>松錳租車參考價格：</b></p><p>普通跑車：NT$150<br>電動力單人車：NT$400<br>電動協力車：NT$600</p></article>
+  <article class="card"><h3>🚄 大部隊｜高鐵＋共乘</h3><p>搭乘左營出發高鐵抵達台中，<b>13:00 台中高鐵站集合</b>，再共乘前往民宿。</p><span class="pill">建議方案</span></article>
+  <article class="card"><h3>🚌 備案｜大眾運輸</h3><p>台中高鐵站轉搭南投客運 6670「台灣好行－日月潭線」，車程約 2 小時。</p><p class="muted">建議 15:00 前搭車，並出發前再次確認班次。</p></article>
  </div>
+</section>
+<section id="stay">
+ <h2 class="section-title">住宿資訊</h2>
+ <article class="card">
+  <h3>⭐ 游ㄚ嬤的鄰家民宿</h3>
+  <p><b>訂房狀態：</b>2026/10/06 已下定三間四人房</p>
+  <p><b>房價：</b><span class="price">NT$3,600–3,800</span>／房</p>
+  <p>每房附贈一格免費停車位，步行即可抵達碼頭。</p>
+  <p><a class="tap" href="https://maps.app.goo.gl/W7vNWcFWioVmrj1r5" target="_blank" rel="noopener">開啟民宿 Google 地圖 ↗</a></p>
+ </article>
 </section>
 </main>
 <dialog class="game-box" id="gameBox" aria-label="小遊戲：三分鐘停電"><div class="game-wait"><p id="gameWait" role="status">遊戲載入中…</p><button type="button" id="gameQuit">關閉</button></div></dialog>
