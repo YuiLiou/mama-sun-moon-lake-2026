@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 .nobr{display:inline-block}
 @media(max-width:680px){nav .wrap{width:100%;padding:0 6px;gap:0}nav a{flex:1 1 auto;padding:0 4px}nav a:first-child{margin-left:0}.grid{grid-template-columns:1fr}.hero{padding:56px 0 42px}.event{grid-template-columns:70px 1fr;gap:10px}.card{padding:17px}}
 @media(max-width:425px){nav a{padding:0 2px;font-size:.86rem}}@media(max-width:355px){nav a{padding:0 1px;font-size:.8rem}}
-@media print{nav,#recap{display:none}body{background:#fff;color:#111}.card,.highlight{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.muted,.event p,footer{color:#444}}
+@media print{nav,#recap,.bgm-float{display:none}body{background:#fff;color:#111}.card,.highlight{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.muted,.event p,footer{color:#444}}
 /* 跨年回顧：轉盤的尺寸都從半徑 --R 推出來，跟著區塊大小縮放；recap.js 只改角度、天色和日月的顏色。標題字型只含站名用到的字，改站名要重新產生 */
 @font-face{font-family:"Recap Serif";font-weight:900;font-display:swap;src:url(https://fonts.gstatic.com/l/font?kit=XLYzIZb5bJNDGYxLBibeHZ0BnHwmuanx8cUaGX_zN-pGOWYMrluPuO1bhJHNm9oPDeniV5prEibArPoWmfm0qwvUrRhKcr_i5P-6JrSknyUeqiOMUJz2i7XeKFO9MNlKhNAWGvCqToeDk3hkpyj0SHr1rlsbzelyAwMHJhj5yl77gBSdAoNxwlH7bqqnB_O-eAzSF55WtO_L6lNttoXfkrDmZJmM0ySuQdcLdJ_UDslazgE&skey=dafe25338141b30f&v=v37) format("woff2")}
 #recap{--sky:#14508f;--orb:#f6c96b;--serif:"Recap Serif","Songti TC","PMingLiU",serif;position:relative;height:clamp(340px,calc(100vh - 47px),960px);padding:0;overflow:hidden;background:var(--sky);color:#fff;line-height:1.6}@supports(height:1svh){#recap{height:clamp(340px,calc(100svh - 47px),960px)}}
@@ -104,7 +104,9 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 .rc-cap{min-height:3.3em;display:flex;align-items:baseline;gap:18px;font-size:1.06rem}.rc-cap time{flex:none;font:900 1.5rem/1.2 var(--serif)}.rc-cap p{margin:0;flex:1}
 /* 文案只在逗號後面換行 */
 .rc-cap p span{display:inline-block}.rc-cap .long{text-wrap:balance}
-.rc-hint{flex:none;font-size:.9rem;opacity:.85;transition:opacity .5s}.used .rc-hint{opacity:0}.rc-hint .tall{display:none}.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rc-hint{flex:none;font-size:.9rem;opacity:.85;transition:opacity .5s}.used .rc-hint{opacity:0}.rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bgm{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}#recap .bgm{flex:none;align-self:center;height:40px;padding:0 16px;border-radius:20px;background:#ffffff2b;font-size:.95rem;touch-action:manipulation}#recap .bgm:hover{background:#ffffff42}#recap .bgm:focus-visible{border-radius:20px}.bgm svg{fill:currentColor}.bgm .pa,.bgm.on .pl{display:none}.bgm.on .pa{display:inline}
+.bgm-float{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));height:46px;padding:0 18px;border:1px solid var(--line);border-radius:23px;background:var(--panel);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 6px 20px #0006}.bgm-float[hidden]{display:none}.bgm-float.up{bottom:calc(64px + env(safe-area-inset-bottom))}.bgm-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.credit{margin:18px 0 44px;font-size:.82rem}
 /* 直式畫面：轉盤移到下緣，選中的行程在最上方；左右滑轉盤，上下滑照常捲動網頁 */
 @container(max-aspect-ratio:1/1){.rc-dial,.rc-show,.rc-hub{--band:150px;--R:clamp(270px,76cqw,520px)}
 .rc-dial{inset:auto 0 0;width:auto;height:calc(var(--band) + 24px);overflow:hidden;touch-action:pan-y;--cx:50cqw;--cy:calc(var(--R) + 24px)}
@@ -114,9 +116,9 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 .rc-steps{position:absolute;inset:auto 0 12px;display:flex;justify-content:center;gap:12px;pointer-events:none}#recap .rc-step{min-width:112px;height:48px;border-radius:24px;background:#ffffff2b;pointer-events:auto;touch-action:manipulation}#recap .rc-step:active{background:#ffffff52}
 .rc-hub{left:16px;top:14px;width:auto;height:auto;background:none;color:var(--orb);border-radius:0}.rc-hub h2{font-size:1.65rem}.rc-hub h2 span{display:inline}
 .rc-show{inset:0 0 calc(var(--band) + 24px);padding:62px 12px 6px;gap:12px}.rc-cap{min-height:3.2em;gap:12px;font-size:1rem;padding:0 4px}.rc-cap time{font-size:1.3rem}
-.rc-hint{position:absolute;right:16px;top:20px}.rc-hint .tall{display:inline}.rc-hint .wide{display:none}}
+.rc-hint{display:none}#recap .bgm{position:absolute;right:16px;top:12px}}
 @container(max-width:430px){.rc-cap .long{font-size:.9rem}}
-@container(max-height:430px) and (min-aspect-ratio:1/1){.rc-show{padding:14px 16px 10px 14px;gap:8px}.rc-cap{min-height:1.6em;font-size:.9rem}.rc-cap time{font-size:1.1rem}.rc-hint{display:none}}
+@container(max-height:430px) and (min-aspect-ratio:1/1){.rc-show{padding:14px 16px 10px 14px;gap:8px}.rc-cap{min-height:1.6em;font-size:.9rem}.rc-cap time{font-size:1.1rem}.rc-hint{display:none}#recap .bgm{height:32px;font-size:.88rem}}
 .rc-box{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060a11f2;color:#fff;touch-action:pinch-zoom}.rc-box[open]{display:grid;place-items:center}.rc-box::backdrop{background:none}html:has(.rc-box[open]){overflow:hidden}
 .rc-box img{grid-area:1/1;max-width:calc(100vw - 24px);max-height:calc(100vh - 128px);object-fit:contain}.rc-box button{position:fixed;min-width:48px;height:48px;padding:0 16px;border:0;border-radius:24px;background:#ffffff24;color:inherit;font:inherit;cursor:pointer}.rc-box button:hover{background:#ffffff3d}.rc-box button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .rc-x{top:calc(12px + env(safe-area-inset-top));right:12px}.rc-pv,.rc-nx{bottom:calc(14px + env(safe-area-inset-bottom))}.rc-pv{left:calc(50% - 126px)}.rc-nx{left:calc(50% + 38px)}.rc-ct{position:fixed;bottom:calc(25px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-variant-numeric:tabular-nums}.rc-box.one :is(.rc-pv,.rc-nx,.rc-ct){display:none}
@@ -136,7 +138,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 <section id="recap" aria-label="跨年回顧"><div class="rc"><div class="rc-w">
  <div class="rc-dial" role="group" aria-label="選擇行程"><div class="rc-disk"></div><ol class="rc-stops"></ol><div class="rc-needle"></div><div class="rc-steps"><button type="button" class="rc-step" data-d="-1">上一站</button><button type="button" class="rc-step" data-d="1">下一站</button></div></div>
  <div class="rc-hub"><h2 aria-label="跨年回顧"><span>跨年</span><span>回顧</span></h2></div>
- <div class="rc-show"><div class="rc-stage"></div><div class="rc-cap"><time></time><p></p><span class="rc-hint"><span class="wide">在轉盤上滾動選行程，點照片放大</span><span class="tall">左右滑換站，點照片放大</span></span></div></div>
+ <div class="rc-show"><div class="rc-stage"></div><div class="rc-cap"><time></time><p></p><span class="rc-hint">在轉盤上滾動選行程，點照片放大</span><button type="button" class="bgm"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pl" d="M4 2l10 6-10 6z"/><path class="pa" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg><span>播放音樂</span></button></div></div>
  <div class="rc-sr" role="status"></div>
 </div></div></section>
 <dialog class="rc-box" id="recapBox" aria-label="放大照片"><img alt=""><button type="button" class="rc-x">關閉</button><button type="button" class="rc-pv">上一張</button><span class="rc-ct"></span><button type="button" class="rc-nx">下一張</button></dialog>
@@ -251,7 +253,8 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 <dialog class="game-box" id="gameBox" aria-label="小遊戲：三分鐘停電"><div class="game-wait"><p id="gameWait" role="status">遊戲載入中…</p><button type="button" id="gameQuit">關閉</button></div></dialog>
 <dialog class="lightbox" id="lightbox" aria-label="放大照片"><button type="button" class="lb-close" aria-label="關閉">✕</button><img id="lbImg" alt=""><div class="lb-name" id="lbName"></div></dialog>
 
-<footer><div class="wrap">馬馬娛樂公司 · 明潭跨年企劃<br>一起在日月潭，把 2026 的最後一夜變成回憶。</div></footer>
+<button type="button" class="bgm bgm-float" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pl" d="M4 2l10 6-10 6z"/><path class="pa" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg><span>播放音樂</span></button>
+<footer><div class="wrap">馬馬娛樂公司 · 明潭跨年企劃<br>一起在日月潭，把 2026 的最後一夜變成回憶。<p class="credit">背景音樂：<a href="https://www.free-stock-music.com/alexander-nakarada-auld-lang-syne.html" target="_blank" rel="noopener">Auld Lang Syne</a>，作者 <a href="https://creatorchords.com" target="_blank" rel="noopener">Alexander Nakarada (CreatorChords)</a>，以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權使用，音量與頭尾經過調整。</p></div></footer>
 <script>
 (()=>{const cards=[...document.querySelectorAll('#suspectGrid .flip')],count=document.getElementById('markedCount');
 const set=(c,on)=>{c.classList.toggle('open',on);c.setAttribute('aria-pressed',on);const f=c.querySelector('.front'),b=c.querySelector('.back');f.toggleAttribute('inert',on);f.setAttribute('aria-hidden',on);b.toggleAttribute('inert',!on);b.setAttribute('aria-hidden',!on)};
@@ -308,5 +311,6 @@ document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('
 if(playing()){if(!(history.state&&history.state.game)){history.replaceState(null,'',location.pathname+location.search);history.pushState({game:1},'','#game')}open()}})();
 </script>
 <script src="recap.js" defer></script>
+<script src="bgm.js" defer></script>
 <script src="unstick.js" defer></script>
 </body></html>
