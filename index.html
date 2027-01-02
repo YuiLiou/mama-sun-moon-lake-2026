@@ -254,7 +254,7 @@ footer{text-align:center;color:var(--muted);padding:35px 0 55px;border-top:1px s
 <dialog class="lightbox" id="lightbox" aria-label="放大照片"><button type="button" class="lb-close" aria-label="關閉">✕</button><img id="lbImg" alt=""><div class="lb-name" id="lbName"></div></dialog>
 
 <button type="button" class="bgm bgm-float" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pl" d="M4 2l10 6-10 6z"/><path class="pa" d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg><span>播放音樂</span></button>
-<footer><div class="wrap">馬馬娛樂公司 · 明潭跨年企劃<br>一起在日月潭，把 2026 的最後一夜變成回憶。<p class="credit">背景音樂：<a href="https://www.free-stock-music.com/alexander-nakarada-auld-lang-syne.html" target="_blank" rel="noopener">Auld Lang Syne</a>，作者 <a href="https://creatorchords.com" target="_blank" rel="noopener">Alexander Nakarada (CreatorChords)</a>，以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權使用，音量與頭尾經過調整。</p></div></footer>
+<footer><div class="wrap">馬馬娛樂公司 · 明潭跨年企劃<br>一起在日月潭，把 2026 的最後一夜變成回憶。<p class="credit">背景音樂：<a href="https://www.free-stock-music.com/alex-productions-happy-new-year.html" target="_blank" rel="noopener">Happy New Year</a>，作者 <a href="https://onsound.eu/" target="_blank" rel="noopener">Alex-Productions</a>，由 <a href="https://www.free-stock-music.com" target="_blank" rel="noopener">Free-Stock-Music.com</a> 提供，以 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 授權使用，音量與頭尾經過調整。</p></div></footer>
 <script>
 (()=>{const cards=[...document.querySelectorAll('#suspectGrid .flip')],count=document.getElementById('markedCount');
 const set=(c,on)=>{c.classList.toggle('open',on);c.setAttribute('aria-pressed',on);const f=c.querySelector('.front'),b=c.querySelector('.back');f.toggleAttribute('inert',on);f.setAttribute('aria-hidden',on);b.toggleAttribute('inert',!on);b.setAttribute('aria-hidden',!on)};
@@ -311,6 +311,6 @@ document.querySelectorAll('a[href="game.html"]').forEach(a=>a.addEventListener('
 if(playing()){if(!(history.state&&history.state.game)){history.replaceState(null,'',location.pathname+location.search);history.pushState({game:1},'','#game')}open()}})();
 </script>
 <script src="recap.js" defer></script>
-<script src="bgm.js" defer></script>
+<script src="bgm.js?v=2" defer></script>
 <script src="unstick.js" defer></script>
 </body></html>

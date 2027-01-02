@@ -1,7 +1,7 @@
 /* 背景音樂：一進網頁就播放並循環。瀏覽器若擋住自動播放，就等使用者第一次點畫面或按鍵時開始。
    回顧區有一顆開關，在其他位置時右下角會出現同一顆 */
 (()=>{const btns=[...document.querySelectorAll('.bgm')],sec=document.getElementById('recap'),hero=document.querySelector('.hero'),fl=document.querySelector('.bgm-float'),game=document.getElementById('gameBox');if(!btns.length)return;
-const a=new Audio('audio/auld-lang-syne.m4a');a.loop=true;a.volume=.55;
+const a=new Audio('audio/happy-new-year.m4a');a.loop=true;a.volume=.55;
 /* want：使用者要不要聽；ok：瀏覽器已經讓我們出聲 */
 let want=true,ok=false,inRecap=false;
 const held=()=>document.hidden||!!(game&&game.open);
